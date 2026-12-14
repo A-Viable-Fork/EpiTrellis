@@ -2,7 +2,7 @@
 Type: specification
 Purpose: "Defines the typed header every document carries, the four document types, and the two checks that keep the dependency graph honest."
 Depends on: []
-Depended on by: [docs/status-ledger.md, docs/compost-ledger.md, docs/departure-from-epistack.md, docs/corpus-index.md, CLAUDE.md, docs/design/workflow-spec-v0.1.md, trellises/parent-decomposition-v1.5.md, trellises/child-receiver-substrate-v0.1.md, trellises/child-capture-dynamics-v0.1.md, trellises/phone-v1.md]
+Depended on by: [docs/status-ledger.md, docs/compost-ledger.md, docs/departure-from-epistack.md, docs/corpus-index.md, CLAUDE.md, docs/design/workflow-spec-v0.1.md, trellises/parent-decomposition-v1.5.md, trellises/child-receiver-substrate-v0.1.md, trellises/child-capture-dynamics-v0.1.md, trellises/phone-v1.md, docs/design/optional-vocabularies-v0.1.md]
 ---
 
 # Document Style Guide

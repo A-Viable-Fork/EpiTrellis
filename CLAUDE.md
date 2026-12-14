@@ -1,7 +1,7 @@
 ---
 Type: specification
 Purpose: "Standing rules binding on anyone or anything editing this repository, including the privacy gate, the append-only discipline, and what is deliberately deferred."
-Depends on: [spec/function.md, docs/document-style-guide.md]
+Depends on: [spec/function.md, docs/document-style-guide.md, docs/design/optional-vocabularies-v0.1.md]
 Depended on by: []
 ---
 
@@ -23,7 +23,9 @@ The exception is `probe.py purge`, added 2026-08-15, and it is the only code any
 
 **Functions must tolerate unknown event types.** The journal grows and functions do not update in lockstep. A function that crashes on an event it does not recognize is broken. `verify-functions.py` tests this by feeding every function a synthetic unknown event.
 
-**Do not add a manifest format, a registry, or a function vocabulary.** These are deliberately deferred. What a function should declare about itself will be learned from the functions people write, not designed in advance. If a task seems to require one, say so and stop rather than inventing one.
+**No vocabulary is required.** The waist carries no vocabulary, and no manifest format, registry, or vocabulary may be required for a function to run, be discovered, or join. Vocabularies may be offered as optional, swappable typed layers: each unlocks capabilities, and a function or receiver that declines one falls to the untyped floor and still runs. A vocabulary is admitted once real functions exercise it, and functions that predate this repository count. Registries and distribution stay deferred. Conditions and the remaining capture risk are in `docs/design/optional-vocabularies-v0.1.md`.
+
+*Superseded 2026-12-14, kept visible:* "Do not add a manifest format, a registry, or a function vocabulary. These are deliberately deferred. What a function should declare about itself will be learned from the functions people write, not designed in advance. If a task seems to require one, say so and stop rather than inventing one." Narrowed by the operator's ruling of 2026-12-14, because it forbade the optional layer `spec/function.md` already describes, and three pieces of work were each heading for a separate exception to it.
 
 **Do not add dependencies.** Python standard library only, in the kernel, the functions, the probe, and the scripts. The probe runs in Termux on a phone, and every dependency is a reason it stops running there.
 
@@ -76,7 +78,7 @@ Entrypoints are named for the act, not the code. Reading the list of targets sho
 ## What is unfinished, deliberately
 
 - Recomputing every number cited in `docs/` and `trellises/` from fixtures, so documents cannot drift from artifacts. `scripts/verify-docs.py` reads typed headers and dependency reciprocity and does not read cited figures, which it says in its own output. Number checking needs a findings pipeline nobody has built.
-- Function distribution, registries, manifests. Local loading only for now.
+- Function distribution and registries. Local loading only for now. Manifests and other vocabularies may exist as optional layers (see the vocabulary rule above).
 - The self-governance tier: an operator's policy over their own device. Probably a sixth tier in the decomposition, currently unrecorded.
 
 ## Style
