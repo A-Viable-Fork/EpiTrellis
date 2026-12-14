@@ -2,7 +2,7 @@
 Type: reference
 Purpose: "The function decomposition, its stratified core, and its open sorries."
 Depends on: [docs/document-style-guide.md]
-Depended on by: [docs/corpus-index.md, docs/departure-from-epistack.md]
+Depended on by: [docs/corpus-index.md, docs/departure-from-epistack.md, docs/design/optional-vocabularies-v0.1.md]
 ---
 
 # EPISTEMIC SUBSTRATE DECOMPOSITION TRELLIS

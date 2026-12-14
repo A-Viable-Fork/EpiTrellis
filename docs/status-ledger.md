@@ -75,7 +75,7 @@ The competition field these measurements answer to (twenty-two public repositori
 | Thing | Where |
 |---|---|
 | Function manifest and type signatures | `spec/function.md`, deliberately deferred |
-| Vocabulary bundles and translators | design only |
+| Vocabulary bundles and translators | design only; optional, never required (`docs/design/optional-vocabularies-v0.1.md`) |
 | Capability precondition graph | parent trellis S-10 |
 | Capture dependency closure over providers | child B, B-1. Algorithm exists in EpiStack |
 | Learning-residue instrument | child B, B-2 |

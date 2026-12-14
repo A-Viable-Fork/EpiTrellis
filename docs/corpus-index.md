@@ -1,7 +1,7 @@
 ---
 Type: reference
 Purpose: "Every document under docs/, trellises/ and spec/, plus README.md and CLAUDE.md, with its type and what it is for, so a reader can find the source of truth for any claim."
-Depends on: [docs/document-style-guide.md, docs/findings/join-intersects-the-wrong-field.md, docs/findings/verdict-is-per-encounter.md, docs/findings/foreign-method-composition.md, docs/findings/foreign-method-input-shapes.md, spec/function.md, docs/design/pocket-revised-v0.2.md, docs/design/workflow-spec-v0.1.md, trellises/parent-decomposition-v1.5.md, trellises/child-receiver-substrate-v0.1.md, trellises/child-capture-dynamics-v0.1.md, trellises/phone-v1.md]
+Depends on: [docs/document-style-guide.md, docs/findings/join-intersects-the-wrong-field.md, docs/findings/verdict-is-per-encounter.md, docs/findings/foreign-method-composition.md, docs/findings/foreign-method-input-shapes.md, spec/function.md, docs/design/pocket-revised-v0.2.md, docs/design/workflow-spec-v0.1.md, trellises/parent-decomposition-v1.5.md, trellises/child-receiver-substrate-v0.1.md, trellises/child-capture-dynamics-v0.1.md, trellises/phone-v1.md, docs/design/optional-vocabularies-v0.1.md]
 Depended on by: [README.md]
 ---
 
@@ -30,6 +30,7 @@ system, and it carries no typed header.
 | `docs/findings/foreign-method-input-shapes.md` | finding | What five competition methods consume, and whether the journal could supply it |
 | `docs/design/pocket-revised-v0.2.md` | design | The phone application after measurement |
 | `docs/design/workflow-spec-v0.1.md` | design | Licensing, layout, and the recalibration loop |
+| `docs/design/optional-vocabularies-v0.1.md` | design | Why vocabularies became optional rather than forbidden, and what admits one |
 | `trellises/parent-decomposition-v1.5.md` | reference | The function decomposition and its open sorries |
 | `trellises/child-receiver-substrate-v0.1.md` | reference | Implementation program |
 | `trellises/child-capture-dynamics-v0.1.md` | reference | Contestability program |
