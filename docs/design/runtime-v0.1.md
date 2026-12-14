@@ -7,7 +7,7 @@ Depended on by: [docs/corpus-index.md]
 
 # Design: EpiTrellis's Runtime, v0.1
 
-Generation, written 2026-12-14 by an agent for the owner, from the owner's brief v2 and its two addenda of that day. A design carries no authority over a finding and is expected to be overturned. Nothing here is built. Rulings are marked where they bind; everything else is proposal.
+Generation, written 2026-12-14 by an agent for the owner, from the owner's brief v3 of that day, which replaces brief v2 and its two addenda. A design carries no authority over a finding and is expected to be overturned. Nothing here is built. Rulings are marked where they bind; everything else is proposal.
 
 ## Why it lives here
 
@@ -15,12 +15,16 @@ The owner ruled on 2026-12-14 that the runtime's mechanism lives in EpiTrellis a
 
 | Layer | Home | Holds |
 |---|---|---|
-| Mechanism | EpiTrellis | the loader, the function contract, the grab verb, typing degrees and binding files, the coupling and its adapters, drivers, leases, the record writer |
+| Mechanism | EpiTrellis | the loader, the function contract, the grab verb, typing degrees and binding files, the coupling and its adapters, drivers, leases, and a record function slot: the runtime emits events and owns no record [ruling: the owner, 2026-12-14, brief v3] |
 | Type vocabulary | EpiStack, as the default and swappable | claim kinds, the gate kernel |
-| Policy | the instance (Research_OS first) | roles, rulings, the root and its fixed evaluation set, the gate of record, scheduler parameters, node profiles, its system modules |
+| Policy | the instance (Research_OS first) | the default record function (Research_OS `src/record.mjs`, whose journal's convergence is proved in Lean), roles, rulings, the root and its fixed evaluation set, the gate of record, scheduler parameters, node profiles, its system modules |
 | Interface | Knowledge-Game | the review screen, the ruling queue |
 
 The runtime imports nothing from an instance. Research_OS's scheduler, egress policy, record and gate reach it as functions under the contract, so someone with neither EpiStack nor Research_OS can run it with functions of their own. The working name is "EpiTrellis's runtime"; the name stays the owner's to choose.
+
+## Scope of the first build
+
+Brief v3 puts the coupling and typing degrees for outside MCP servers, the grab verb, the `vendor` driver and the `train` driver under "Later". The first build (milestone 3) is the loader extended with leases, the `batch` and `fake` drivers, the record function slot and the node profile, tested against the fake driver; the first job (milestone 4) runs on it. The sections on the coupling, typing and grab below are design for later, kept so the first build leaves room for them.
 
 ## Built on the function contract
 
@@ -34,7 +38,7 @@ Two constraints carry over from this repository's hard rules. The mechanism is P
 
 A job reads items, one ndjson line each: `{ v, event: "runtime.item", id, job, origin: { repo, commit, producer }, target, context: { repo, commit, paths }, budget: { attempts, max_tokens } }`. The id is the SHA-256 of the item's canonical JSON with `id` removed (keys sorted, no whitespace, UTF-8). Context is by reference, never pasted text. The runtime never writes the queue it reads.
 
-The runtime asks the instance's scheduler function to open a lease, builds the prompt with the job's function (fixed prefix first, item last, so a model server's prompt cache carries the prefix), hands it to a driver, runs the job's validators, and writes one record per attempt. A `runtime.start` line is written at spawn and a `runtime.record` line at the end, so an attempt that dies between them shows as a start with no record.
+The runtime asks the instance's scheduler function to open a lease, builds the prompt with the job's function (fixed prefix first, item last, so a model server's prompt cache carries the prefix), hands it to a driver, runs the job's validators, and emits events. It writes nothing itself: every event goes to the record function the instance supplies in the record slot, and Research_OS supplies `src/record.mjs`, so attempts land in its signed, append-only journal. A `runtime.start` event is emitted at spawn and a `runtime.record` event at the end, so an attempt that dies between them shows as a start with no record. A record function is a function like any other, ndjson in, identified by `sha256(run)`; someone without Research_OS supplies their own, and the `fake` tests supply one that appends to a file.
 
 | Driver | Drives | Tools | When |
 |---|---|---|---|
@@ -43,7 +47,9 @@ The runtime asks the instance's scheduler function to open a lease, builds the p
 | `vendor` | Claude Code or Codex CLI under a role file | the vendor's own | after the instance has the account and role files for it |
 | `train` | a long lease that emits a checkpoint | n/a | reserved in the contract, not built |
 
-The record, one per attempt: `{ v, event: "runtime.record", run, lease, item, attempt, job, node, epitrellis, functions: [{ name, sha256 }], pins, prompt_sha256, output_sha256, model: { backend, name, quant, file_sha256, server_build }, sampling, tokens, ms, checks: [{ name, verdict, detail }], verdict, grade, lineage }`. `node` is a label from the instance's node profile, never a hostname. `pins` are the job's (for Math_Map's formal links: Math_Map and Mathlib). `verdict` is PASS, FAIL or ERROR, mechanical, from `checks` alone. `grade` is null unless a person grades it, and then carries who, the regime and the date. `lineage` holds the parent weights hash and the training-data manifest hash, null for a base model. A node profile, owned by the instance, lists devices, model servers with their concurrency, and enabled drivers; hardware is configuration, so the same code runs on one GPU or many.
+The `runtime.record` event, one per attempt: `{ v, event: "runtime.record", run, lease, item, attempt, job, node, epitrellis, functions: [{ name, sha256 }], pins, prompt_sha256, output_sha256, model: { backend, name, quant, file_sha256, server_build }, sampling, tokens, ms, checks: [{ name, verdict, detail }], verdict, grade, lineage }`. `node` is a label from the instance's node profile, never a hostname. `pins` are the job's (for Math_Map's formal links: Math_Map and Mathlib). `verdict` is PASS, FAIL or ERROR, mechanical, from `checks` alone. `grade` is null unless a person grades it, and then carries who, the regime and the date. `lineage` holds the parent weights hash and the training-data manifest hash, null for a base model. A node profile, owned by the instance, lists devices, model servers with their concurrency, and enabled drivers; hardware is configuration, so the same code runs on one GPU or many.
+
+The `batch` driver against llama-server, as its documentation reads on upstream `master` on 2026-12-14 (`tools/server/README.md`, SHA-256 `0de6f9409d1c02b0b8e855a03c581cf14d965d507c939671f5aa0705c4c63ac1`; secondary, and the forge's build is unread): on `/v1/chat/completions`, output is constrained by `response_format: { type: "json_schema", schema }`, and on `/completion` by `json_schema`; thinking is turned off per request by `chat_template_kwargs: { enable_thinking: false }` (honoured only by chat templates that read it) or `reasoning_effort: "none"`, and for the whole server by `--reasoning-budget 0`. These names move between builds, so the driver reads the forge's build (`llama-server --version` and `--help`) and its first test request checks both fields take effect before any item runs.
 
 ## The coupling
 
@@ -94,4 +100,4 @@ Internal has two kinds: the environment (a tab, an app, a screen, which needs ca
 
 ## Open
 
-The owner rules on: the name; whether the hard rule above is lifted, and for which vocabulary, once the findings exist; whether the lander's commit or a signing service is the signed act for a round; and a GPU grant per device where a node has more than one. Owed before code: the first functions as above, and Research_OS's pin of EpiTrellis moved to the commit that carries them.
+The owner rules on: the name; whether the hard rule above is lifted, and for which vocabulary, once the findings exist; whether the lander's commit or a signing service is the signed act for a round; and a GPU grant per device where a node has more than one. Owed before code: the forge's llama-server build read and both request fields checked against it; the first functions as above, and Research_OS's pin of EpiTrellis moved to the commit that carries them.
