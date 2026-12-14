@@ -9,6 +9,12 @@ Depended on by: []
 
 Your phone's apps each hold your stuff in their own walled garden: your reading, your notes, and what other people thought about the same article all live in separate boxes that don't talk to each other. This turns that around. The things you encounter belong to you, on your own device, and anyone can add a tool that does something useful with them, without needing permission from the app it came from.
 
+<!-- layers:begin -->
+## Where this fits
+
+EpiTrellis is a calling convention for small programs that work over a personal journal kept on a person's own device. A function is any executable that reads and writes typed events, found by being present in a directory and identified by the hash of its file, so anyone can add one without asking the app the data came from.
+<!-- layers:end -->
+
 The bet is that if that works well enough, the phone stops being a set of apps you visit and starts being something that holds your world.
 
 EpiTrellis is the substrate for that: a calling convention for functions that read and write a journal of encounters kept on the device, a loader that discovers functions by presence and identifies each by the hash of its file, an instrument that captures what the person meets through the share sheet, and a research structure that names the jobs a federated commons performs and what is still open about each.
@@ -41,6 +47,50 @@ python3 scripts/verify-functions.py
 ```
 
 The probe runs on Android under Termux with no app, no signing key, and no store. See `probe/MANUAL.md`.
+
+## Two worked examples
+
+**Read a journal.** The `report` function summarizes what the instrument found across a synthetic journal of 27 events:
+
+```
+$ cat fixtures/synthetic/journal.ndjson | functions/report/run
+captures: 9   findings: 9
+
+verdicts
+  stable_referent              2   22.2%
+  soft_refusal                 1   11.1%
+  client_rendered              1   11.1%
+  producer_refused             1   11.1%
+  ...
+```
+
+Each verdict says what happened when a shared link was followed: the content was there and stable, the site refused, the page needed a browser to render, and so on.
+
+**Add a function.** Save this as an executable file named `run` in a new directory `hosts` under `functions/`. It counts which sites the journal's findings came from:
+
+```python
+#!/usr/bin/env python3
+import sys, json, collections
+c = collections.Counter(json.loads(l).get("host") for l in sys.stdin if l.strip())
+c.pop(None, None)
+for host, n in c.most_common():
+    print(json.dumps({"event": "host_count", "host": host, "n": n}))
+```
+
+```
+$ python3 kernel/loader.py
+6 function(s) available:
+  bundle       d4c741e3541a  Apache License 2.0
+  concentration a71188ed88df  MIT License
+  hosts        459ce094b43a  NO LICENSE
+  ...
+$ cd functions && hosts/run < ../fixtures/synthetic/journal.ndjson
+{"event": "host_count", "host": "lesswrong.com", "n": 1}
+{"event": "host_count", "host": "arxiv.org", "n": 1}
+...
+```
+
+The loader found it by its presence alone and named it by the first digits of its hash; nothing was registered. The checks hold it back until it carries a `LICENSE` file beside `run`.
 
 ## A function
 
