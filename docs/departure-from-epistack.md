@@ -2,7 +2,7 @@
 Type: reference
 Purpose: "The record of what changed between the EpiStack competition submission and EpiTrellis, with the evidence that forced each change, maintained as further changes occur."
 Depends on: [docs/findings/probe-referent-stability.md, trellises/parent-decomposition-v1.5.md, docs/document-style-guide.md, docs/status-ledger.md]
-Depended on by: [README.md, docs/design/pocket-revised-v0.2.md, docs/compost-ledger.md]
+Depended on by: [README.md, docs/design/pocket-revised-v0.2.md, docs/compost-ledger.md, docs/design/runtime-v0.1.md]
 ---
 
 # Departure from EpiStack
