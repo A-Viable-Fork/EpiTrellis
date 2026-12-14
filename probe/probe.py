@@ -186,7 +186,6 @@ def referent_key(url):
         u = urllib.parse.urlsplit(url)
     except ValueError:
         return url
-    scheme = "https"
     host = (u.netloc or "").lower()
     if host.startswith("www."):
         host = host[4:]
@@ -197,7 +196,10 @@ def referent_key(url):
     q = urllib.parse.urlencode(
         sorted((k, v) for k, v in urllib.parse.parse_qsl(u.query, keep_blank_values=True)
                if k.lower() not in NOISE_PARAMS))
-    return urllib.parse.urlunsplit((scheme, host, path, q, ""))
+    # Joined by hand as Python 3.11's urlunsplit joins an https address, which CI pins: 3.12 and
+    # 3.13 each changed how urlunsplit treats an empty host, so the key for a string that is not
+    # a URL differed by version. This keeps it the same on every version; the fixture is unchanged.
+    return "https://" + host + (path if path[:1] == "/" else "/" + path) + ("?" + q if q else "")
 
 
 def refhash(url):

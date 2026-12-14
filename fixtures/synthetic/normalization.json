@@ -109,6 +109,12 @@
    "key": "https:///not a url",
    "why": "KNOWN DEFECT: urlsplit accepts this, so the ValueError guard never fires and a garbage key is produced",
    "status": "defect"
+  },
+  {
+   "in": "https:////no-host/x/",
+   "key": "https:////no-host/x",
+   "why": "no host and a path that starts with //: Python 3.12 and 3.13 urlunsplit each join this differently from 3.11, so both copies join the key by hand; this case catches a copy that goes back to urlunsplit",
+   "status": "defect"
   }
  ]
 }
