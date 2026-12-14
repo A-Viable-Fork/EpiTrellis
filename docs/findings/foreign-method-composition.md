@@ -2,7 +2,7 @@
 Type: finding
 Purpose: "What vendoring an independently designed competition method established about this substrate, which is that the vendoring mechanism works and composition remains untested because the journal had nothing to offer it."
 Depends on: [functions/concentration/GAP.md, functions/concentration/ATTRIBUTION.md]
-Depended on by: [docs/corpus-index.md, docs/status-ledger.md, docs/findings/foreign-method-input-shapes.md]
+Depended on by: [docs/corpus-index.md, docs/status-ledger.md, docs/findings/foreign-method-input-shapes.md, docs/design/runtime-v0.1.md]
 ---
 
 # Finding: Foreign Method Composition

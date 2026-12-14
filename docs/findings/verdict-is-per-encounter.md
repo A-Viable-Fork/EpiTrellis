@@ -2,7 +2,7 @@
 Type: finding
 Purpose: "That a verdict describes one encounter with an object rather than the object itself, established from a single object encountered four times, and what that costs a join between two parties."
 Depends on: [docs/findings/probe-referent-stability.md]
-Depended on by: [docs/corpus-index.md, docs/findings/join-intersects-the-wrong-field.md]
+Depended on by: [docs/corpus-index.md, docs/findings/join-intersects-the-wrong-field.md, docs/design/runtime-v0.1.md]
 ---
 
 # Finding: A Verdict Is A Property Of An Encounter
