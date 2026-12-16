@@ -106,9 +106,8 @@
   },
   {
    "in": "not a url",
-   "key": "https:///not a url",
-   "why": "KNOWN DEFECT: urlsplit accepts this, so the ValueError guard never fires and a garbage key is produced",
-   "status": "defect"
+   "key": null,
+   "why": "A string with no host is not an address, so it has no key. urlsplit accepts it and the ValueError guard never fires, so the old code built one anyway, and the key it built changed with the Python version (https:///not a url on 3.11, https:not a url on 3.12.16 and later). A key that depends on the interpreter cannot join, so referent_key now returns null when there is no host and refhash returns null with it; a finding with no hash is counted under excluded in the bundle, never dropped. [ruling: the owner, 2026-12-16]"
   }
  ]
 }

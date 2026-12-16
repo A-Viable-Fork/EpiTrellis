@@ -41,10 +41,15 @@ NOISE_PARAMS = {
 
 
 def referent_key(url):
+    # A string with no host is not an address, so it has no key. Kept in step
+    # with probe/probe.py by scripts/verify-parity.py.
+    # [ruling: the owner, 2026-12-16]
     try:
         u = urllib.parse.urlsplit(url)
     except ValueError:
         return url
+    if not u.netloc:
+        return None
     host = (u.netloc or "").lower()
     if host.startswith("www."):
         host = host[4:]
@@ -59,7 +64,10 @@ def referent_key(url):
 
 
 def refhash(url):
-    return hashlib.sha256(referent_key(url).encode()).hexdigest()[:16]
+    key = referent_key(url)
+    if key is None:
+        return None
+    return hashlib.sha256(key.encode()).hexdigest()[:16]
 
 
 # A short, literal list of addresses where possession of the link is the access.
