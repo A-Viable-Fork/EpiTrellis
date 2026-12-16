@@ -259,6 +259,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/design/firefox-constraints-notes-v0.1.md` | names | `README.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `CLAUDE.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/corpus-index.md` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/design/firefox-constraints-notes-v0.1.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/design/optional-vocabularies-v0.1.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/status-ledger.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `hosts/conformance/run.py` |
