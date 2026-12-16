@@ -181,6 +181,10 @@ they get today.
 
 ## Rulings
 
+In Firefox the Worker runner lives in a sandboxed extension page, with no
+extension API access; the rest of the extension keeps the strict default policy
+[ruling: the operator, 2026-12-16].
+
 The Android app that holds the layer lives in this repository under `app/`
 (AGPL-3.0, the reserved row), reusing Trellising_App's phone build scripts
 [ruling: the operator, 2026-12-16].
