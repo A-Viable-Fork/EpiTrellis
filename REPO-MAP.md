@@ -44,6 +44,7 @@
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases` | The undeclared-fetch fixture's one case. |
 | `hosts/firefox` | The Firefox host. |
 | `hosts/firefox/background` | The Firefox host's runtime code: the address function port and its test. |
+| `hosts/firefox/content` | The Firefox host's content scripts: the selection capture button. |
 | `hosts/firefox/helper` | Native messaging helper: runs the functions folder for Firefox, with its test. |
 | `hosts/firefox/scripts` | JavaScript tooling for the Firefox host only: tests run under Node. |
 | `kernel` | The loader. |
@@ -104,12 +105,15 @@
 | `functions/concentration/vendor/src/concentration.py` | The vendored concentration diagnostic, deterministic. |
 | `functions/concentration/vendor/src/warrant.py` | The vendored warrant numbers. |
 | `hosts/conformance/run.py` | Runs each function's cases through every adapter its header names, plus identity and tolerance checks per adapter. |
+| `hosts/firefox/background/capture.mjs` | The background half of selection capture: the page address through referent.mjs, one capture event appended. |
 | `hosts/firefox/background/referent.mjs` | JavaScript port of referent_key and capability_reason, matching Python 3.11. |
 | `hosts/firefox/background/referent.test.mjs` | Plain Node test of the JavaScript port against both parity fixtures. |
 | `hosts/firefox/background/worker-host.mjs` | The host half of the Worker runner: posts the run, checks every fetch against the exact egress list. |
 | `hosts/firefox/background/worker-runner.js` | The Worker runner: runs one JavaScript function with no capability but a fetch the host grants by message. |
+| `hosts/firefox/content/selection.js` | Content script: a floating button beside a text selection; reads and sends the text only when pressed. |
 | `hosts/firefox/helper/helper.py` | Native messaging helper: answers list and run requests from Firefox with the loader's discover() and invoke(). |
 | `hosts/firefox/helper/test_helper.py` | Test of the native messaging helper with synthetic frames and the synthetic journal. |
+| `hosts/firefox/scripts/test-capture.mjs` | Tests selection capture: the capture event and its senders, and the content script in a stand-in DOM. |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | Tests the Worker runner under Node: output, egress, the must-fail fixture, and escapes. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
 | `probe/probe.py` | The referent stability probe. |
@@ -209,6 +213,7 @@
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases/fixture.in.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases/fixture.out.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/run` | A synthetic JavaScript fixture function, with its contract header. |
+| `hosts/firefox/MANUAL-TESTS.md` | Manual tests of selection capture in desktop Firefox and Firefox for Android. |
 | `infra.json` | Which of the shared kit's checks this repository runs. |
 | `infra.lock.json` | Pins the vendored kit in .infra/ to a Repo-Infrastructure commit; written by its vendor tool. |
 | `probe/MANUAL.md` | The probe's operator manual. |
@@ -378,6 +383,9 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/conformance/run.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `hosts/conformance/run.py` | names | `kernel/loader.py` |
 | `hosts/conformance/run.py` | names | `scripts/verify-functions.py` |
+| `hosts/firefox/background/capture.mjs` | imports | `hosts/firefox/background/referent.mjs` |
+| `hosts/firefox/background/capture.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/background/capture.mjs` | names | `spec/function.md` |
 | `hosts/firefox/background/referent.mjs` | names | `fixtures/synthetic/normalization.json` |
 | `hosts/firefox/background/referent.mjs` | names | `probe/probe.py` |
 | `hosts/firefox/background/referent.test.mjs` | imports | `hosts/firefox/background/referent.mjs` |
@@ -389,8 +397,13 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/background/worker-runner.js` | names | `docs/design/firefox-constraints-notes-v0.1.md` |
 | `hosts/firefox/background/worker-runner.js` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `hosts/firefox/background/worker-runner.js` | names | `hosts/LICENSE` |
+| `hosts/firefox/content/selection.js` | names | `hosts/LICENSE` |
 | `hosts/firefox/helper/helper.py` | names | `kernel/loader.py` |
 | `hosts/firefox/helper/test_helper.py` | names | `fixtures/synthetic/journal.ndjson` |
+| `hosts/firefox/MANUAL-TESTS.md` | names | `docs/design/firefox-constraints-notes-v0.1.md` |
+| `hosts/firefox/scripts/test-capture.mjs` | imports | `hosts/firefox/background/capture.mjs` |
+| `hosts/firefox/scripts/test-capture.mjs` | imports | `hosts/firefox/background/referent.mjs` |
+| `hosts/firefox/scripts/test-capture.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | imports | `hosts/firefox/background/worker-host.mjs` |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | names | `hosts/firefox/background/worker-runner.js` |
 | `kernel/loader.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |
