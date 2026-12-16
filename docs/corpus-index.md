@@ -31,7 +31,7 @@ system, and it carries no typed header.
 | `docs/design/pocket-revised-v0.2.md` | design | The phone application after measurement |
 | `docs/design/workflow-spec-v0.1.md` | design | Licensing, layout, and the recalibration loop |
 | `docs/design/optional-vocabularies-v0.1.md` | design | Why vocabularies became optional rather than forbidden, and what admits one |
-| `docs/design/firefox-constraints-notes-v0.1.md` | reference | What Firefox and addons.mozilla.org allow a browser host, each answer marked read with its source |
+| `docs/design/firefox-constraints-notes-v0.1.md` | reference | What Firefox and addons.mozilla.org allow a browser host, including installing, signing and API support on Firefox for Android, each answer marked read, inferred or unknown |
 | `docs/design/firefox-host-proposals-v0.1.md` | design | The Firefox host: the overview checked against code, and four proposals for ruling |
 | `trellises/parent-decomposition-v1.5.md` | reference | The function decomposition and its open sorries |
 | `trellises/child-receiver-substrate-v0.1.md` | reference | Implementation program |
