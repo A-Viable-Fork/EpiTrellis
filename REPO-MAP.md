@@ -28,6 +28,9 @@
 | `functions/join` | Function: compare a bundle from elsewhere against this journal. |
 | `functions/recent` | Function: the last N findings. |
 | `functions/report` | Function: verdict distribution and the A-1 reading. |
+| `hosts` | Hosts of the personal epistemic layer, one folder each (AGPL-3.0). |
+| `hosts/firefox` | The Firefox host. |
+| `hosts/firefox/background` | The Firefox host's runtime code: the address function port and its test. |
 | `kernel` | The loader. |
 | `probe` | The referent stability probe and its manual. |
 | `scripts` | The verify scripts CI runs. |
@@ -83,6 +86,8 @@
 | `functions/concentration/vendor/src/__init__.py` | Package marker. |
 | `functions/concentration/vendor/src/concentration.py` | The vendored concentration diagnostic, deterministic. |
 | `functions/concentration/vendor/src/warrant.py` | The vendored warrant numbers. |
+| `hosts/firefox/background/referent.mjs` | JavaScript port of referent_key and capability_reason, matching Python 3.11. |
+| `hosts/firefox/background/referent.test.mjs` | Plain Node test of the JavaScript port against both parity fixtures. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
 | `probe/probe.py` | The referent stability probe. |
 | `scripts/verify-docs.py` | Every document has a well-formed typed header and the dependency graph agrees with itself. |
@@ -151,6 +156,7 @@
 | `functions/recent/run` | The recent function. |
 | `functions/report/LICENSE` | The function's license. |
 | `functions/report/run` | The report function. |
+| `hosts/LICENSE` | AGPL-3.0 for the hosts folder, the application layer. |
 | `infra.json` | Which of the shared kit's checks this repository runs. |
 | `infra.lock.json` | Pins the vendored kit in .infra/ to a Repo-Infrastructure commit; written by its vendor tool. |
 | `probe/MANUAL.md` | The probe's operator manual. |
@@ -170,6 +176,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | From | Edge | To |
 |---|---|---|
 | `CLAUDE.md` | names | `docs/compost-ledger.md` |
+| `CLAUDE.md` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `CLAUDE.md` | names | `docs/design/optional-vocabularies-v0.1.md` |
 | `CLAUDE.md` | names | `docs/document-style-guide.md` |
 | `CLAUDE.md` | names | `fixtures/synthetic/capability-urls.json` |
@@ -309,6 +316,13 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/status-ledger.md` | names | `spec/function.md` |
 | `functions/concentration/ATTRIBUTION.md` | names | `LICENSE` |
 | `functions/concentration/ATTRIBUTION.md` | names | `scripts/verify-vendor.py` |
+| `hosts/firefox/background/referent.mjs` | names | `fixtures/synthetic/normalization.json` |
+| `hosts/firefox/background/referent.mjs` | names | `probe/probe.py` |
+| `hosts/firefox/background/referent.test.mjs` | imports | `hosts/firefox/background/referent.mjs` |
+| `hosts/firefox/background/referent.test.mjs` | names | `fixtures/synthetic/capability-urls.json` |
+| `hosts/firefox/background/referent.test.mjs` | names | `fixtures/synthetic/normalization.json` |
+| `hosts/firefox/background/referent.test.mjs` | names | `hosts/firefox/background/referent.mjs` |
+| `hosts/firefox/background/referent.test.mjs` | names | `scripts/verify-parity.py` |
 | `kernel/loader.py` | names | `LICENSE` |
 | `probe/probe.py` | names | `scripts/verify-privacy.py` |
 | `README.md` | names | `docs/corpus-index.md` |

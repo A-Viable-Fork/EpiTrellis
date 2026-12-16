@@ -164,7 +164,7 @@ writes the header, a `LICENSE` and one case for P4.
 
 Each function may carry cases: `functions/<name>/cases/<case>.in.ndjson`, an
 optional `.args.json`, and `<case>.out.ndjson`, all synthetic and marked. The
-suite (`hosts/conformance/run.py`) runs every case through every adapter the
+suite (`hosts/conformance/run.py`, not yet built) runs every case through every adapter the
 function's `runtimes` names and compares outputs after canonical JSON
 (sorted keys, no whitespace). An adapter is a command:
 `adapter <function-dir> <input> [args]` printing the output, so a new host joins
@@ -180,6 +180,9 @@ until an accept event). Functions without cases still get the tolerance checks
 they get today.
 
 ## Rulings
+
+Folder layout: P1 accepted as proposed, including AGPL-3.0 for `hosts/` and
+JavaScript and Node allowed under `hosts/<name>/` only [ruling: the operator, 2026-12-16].
 
 Where it lives: inside this repository, hosts under `hosts/`, `hosts/firefox/`
 first [ruling: the operator, 2026-12-16, in the startup brief for the Phone project].

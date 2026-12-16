@@ -27,7 +27,7 @@ The exception is `probe.py purge`, added 2026-08-15, and it is the only code any
 
 *Superseded 2026-12-14, kept visible:* "Do not add a manifest format, a registry, or a function vocabulary. These are deliberately deferred. What a function should declare about itself will be learned from the functions people write, not designed in advance. If a task seems to require one, say so and stop rather than inventing one." Narrowed by the operator's ruling of 2026-12-14, because it forbade the optional layer `spec/function.md` already describes, and three pieces of work were each heading for a separate exception to it.
 
-**Do not add dependencies.** Python standard library only, in the kernel, the functions, the probe, and the scripts. The probe runs in Termux on a phone, and every dependency is a reason it stops running there.
+**Do not add dependencies.** Python standard library only, in the kernel, the functions, the probe, and the scripts. The probe runs in Termux on a phone, and every dependency is a reason it stops running there. A browser host is JavaScript, so JavaScript and Node are allowed under `hosts/<name>/` and nowhere else; a host's own tooling lives with the host, never in `scripts/` (ruled 2026-12-16).
 
 ## The rule the project runs on
 
@@ -47,6 +47,7 @@ Licensing is segmented by capture risk, not chosen once.
 | `fixtures/` | CC-BY-4.0 | Data wants reuse with attribution |
 | `trellises/`, `docs/` | CC-BY-SA-4.0 | Methodology should propagate and stay open |
 | `app/` when it exists | AGPL-3.0 | The layer where a provider could host a closed fork |
+| `hosts/` | AGPL-3.0 | Hosts are the application layer; one folder per host (ruled 2026-12-16, `docs/design/firefox-host-proposals-v0.1.md`) |
 
 Root `LICENSE` is Apache-2.0 and covers anything not otherwise marked. Every new function directory needs its own `LICENSE`; `verify-license.py` fails without it.
 
