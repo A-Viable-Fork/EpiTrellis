@@ -24,7 +24,13 @@
     "probe": "The referent stability probe and its manual.",
     "scripts": "The verify scripts CI runs.",
     "spec": "The function calling convention.",
-    "trellises": "The research trellises the work follows."
+    "trellises": "The research trellises the work follows.",
+    "hosts/conformance": "The conformance suite: every host runs every function's cases and tolerance checks the same way (Python stdlib).",
+    "hosts/conformance/adapters": "One adapter per runtime; native calls the loader itself.",
+    "functions/bundle/cases": "Conformance cases for bundle.",
+    "functions/join/cases": "Conformance cases for join.",
+    "functions/recent/cases": "Conformance cases for recent.",
+    "functions/report/cases": "Conformance cases for report."
   },
   "docs": {
     "README.md": "What EpiTrellis is and how it runs.",
@@ -90,10 +96,13 @@
     "infra.lock.json": "Pins the vendored kit in .infra/ to a Repo-Infrastructure commit; written by its vendor tool.",
     "CLAUDE.md": "Instructions for coding agents working in this repository.",
     "scripts/new-function.py": "Starts a new function: run with its contract header, a LICENSE, and one empty case.",
-    "scripts/verify-header.py": "Checks the contract header reader and the new-function scaffold; a function without a header is unchanged."
+    "scripts/verify-header.py": "Checks the contract header reader and the new-function scaffold; a function without a header is unchanged.",
+    "hosts/conformance/run.py": "Runs each function's cases through every adapter its header names, plus identity and tolerance checks per adapter.",
+    "hosts/conformance/adapters/native": "The native adapter: runs a function and computes its identity with kernel/loader.py."
   },
   "families": {
     "functions/*/LICENSE": "The function's license.",
-    "trellises/*.md": "A research trellis."
+    "trellises/*.md": "A research trellis.",
+    "functions/*/cases/*": "A function's conformance case: input, optional arguments, expected output; synthetic."
   }
 }

@@ -1,0 +1,101 @@
+{
+ "synthetic": true,
+ "v": 0,
+ "objects": [
+  {
+   "h": "95d4c22dab7a2715",
+   "ref": null,
+   "seen": 1,
+   "kinds": [
+    "no_reference"
+   ],
+   "alt": {}
+  },
+  {
+   "h": "98a45bdcdea9ac04",
+   "ref": null,
+   "seen": 1,
+   "kinds": [
+    "payload_no_referent"
+   ],
+   "alt": {}
+  },
+  {
+   "h": "aed6397d7cb383fd",
+   "ref": null,
+   "seen": 1,
+   "kinds": [
+    "payload_with_embedded_referent"
+   ],
+   "alt": {
+    "2fae86740f046c3e": "doi:10.1000/synthetic"
+   }
+  },
+  {
+   "h": "7ef662bded922c8a",
+   "ref": "https://arxiv.org/item/1",
+   "seen": 1,
+   "kinds": [
+    "stable_referent"
+   ],
+   "alt": {}
+  },
+  {
+   "h": "c3b28834b597d5a0",
+   "ref": "https://example.org/item/8",
+   "seen": 1,
+   "kinds": [
+    "recovered_from_archive"
+   ],
+   "alt": {}
+  },
+  {
+   "h": "28e9e3212d06ddb6",
+   "ref": "https://lesswrong.com/item/0",
+   "seen": 1,
+   "kinds": [
+    "stable_referent"
+   ],
+   "alt": {}
+  },
+  {
+   "h": "bd0b2d4fb2b77b6d",
+   "ref": "https://nytimes.com/item/4",
+   "seen": 1,
+   "kinds": [
+    "producer_refused"
+   ],
+   "alt": {}
+  },
+  {
+   "h": "2d6548fa06419a30",
+   "ref": "https://reddit.com/item/2",
+   "seen": 1,
+   "kinds": [
+    "soft_refusal"
+   ],
+   "alt": {}
+  },
+  {
+   "h": "205b33d4f7699f46",
+   "ref": "https://tiktok.com/item/3",
+   "seen": 1,
+   "kinds": [
+    "client_rendered"
+   ],
+   "alt": {}
+  }
+ ],
+ "findings": 9,
+ "excluded": {
+  "no_address": 0,
+  "no_reference_row": 0,
+  "redacted": 0,
+  "total": 0
+ },
+ "verdicts": {
+  "multi_kind": 0,
+  "conflicting": 0,
+  "conflict_rule": "stable_referent with producer_refused"
+ }
+}

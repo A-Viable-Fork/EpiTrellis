@@ -49,3 +49,8 @@ jobs:
       # function passes the function check like any other.
       - name: header
         run: python3 scripts/verify-header.py
+
+      # Every host runs every function the same way: cases through each adapter
+      # the header names, identity, and the tolerance cases per adapter.
+      - name: conformance
+        run: python3 hosts/conformance/run.py && python3 hosts/conformance/run.py --selftest
