@@ -22,13 +22,19 @@
 | `fixtures/synthetic` | Synthetic journals and inputs; no real capture data. |
 | `functions` | Functions, one directory each, each with its own license. |
 | `functions/bundle` | Function: what travels between parties, referent hashes without payload. |
+| `functions/bundle/cases` | Conformance cases for bundle. |
 | `functions/concentration` | Function: a foreign concentration method, vendored unmodified, with its attribution and gap. |
 | `functions/concentration/vendor` | The vendored foreign code. |
 | `functions/concentration/vendor/src` | The vendored method's source. |
 | `functions/join` | Function: compare a bundle from elsewhere against this journal. |
+| `functions/join/cases` | Conformance cases for join. |
 | `functions/recent` | Function: the last N findings. |
+| `functions/recent/cases` | Conformance cases for recent. |
 | `functions/report` | Function: verdict distribution and the A-1 reading. |
+| `functions/report/cases` | Conformance cases for report. |
 | `hosts` | Hosts of the personal epistemic layer, one folder each (AGPL-3.0). |
+| `hosts/conformance` | The conformance suite: every host runs every function's cases and tolerance checks the same way (Python stdlib). |
+| `hosts/conformance/adapters` | One adapter per runtime; native calls the loader itself. |
 | `hosts/firefox` | The Firefox host. |
 | `hosts/firefox/background` | The Firefox host's runtime code: the address function port and its test. |
 | `hosts/firefox/helper` | Native messaging helper: runs the functions folder for Firefox, with its test. |
@@ -89,14 +95,17 @@
 | `functions/concentration/vendor/src/__init__.py` | Package marker. |
 | `functions/concentration/vendor/src/concentration.py` | The vendored concentration diagnostic, deterministic. |
 | `functions/concentration/vendor/src/warrant.py` | The vendored warrant numbers. |
+| `hosts/conformance/run.py` | Runs each function's cases through every adapter its header names, plus identity and tolerance checks per adapter. |
 | `hosts/firefox/background/referent.mjs` | JavaScript port of referent_key and capability_reason, matching Python 3.11. |
 | `hosts/firefox/background/referent.test.mjs` | Plain Node test of the JavaScript port against both parity fixtures. |
 | `hosts/firefox/helper/helper.py` | Native messaging helper: answers list and run requests from Firefox with the loader's discover() and invoke(). |
 | `hosts/firefox/helper/test_helper.py` | Test of the native messaging helper with synthetic frames and the synthetic journal. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
 | `probe/probe.py` | The referent stability probe. |
+| `scripts/new-function.py` | Starts a new function: run with its contract header, a LICENSE, and one empty case. |
 | `scripts/verify-docs.py` | Every document has a well-formed typed header and the dependency graph agrees with itself. |
 | `scripts/verify-functions.py` | Every function runs against the synthetic fixture. |
+| `scripts/verify-header.py` | Checks the contract header reader and the new-function scaffold; a function without a header is unchanged. |
 | `scripts/verify-license.py` | Every function directory declares a license. |
 | `scripts/verify-parity.py` | The two copies of two behaviours agree with fixed answers. |
 | `scripts/verify-privacy.py` | No real capture data enters the repository. |
@@ -151,18 +160,32 @@
 | `fixtures/synthetic/normalization.json` | Fixed answers for the parity check. |
 | `fixtures/synthetic/sorting-sentences.json` | Sixty invented sentences for a sorting game, labelled under epistack's kinds and the overview's five types. |
 | `functions/bundle/LICENSE` | The function's license. |
+| `functions/bundle/cases/fixture.in.ndjson` | A function's conformance case: input, optional arguments, expected output; synthetic. |
+| `functions/bundle/cases/fixture.out.ndjson` | A function's conformance case: input, optional arguments, expected output; synthetic. |
 | `functions/bundle/run` | The bundle function. |
 | `functions/concentration/ATTRIBUTION.md` | Attribution for the vendored method. |
 | `functions/concentration/GAP.md` | What the method needs that the journal does not carry. |
 | `functions/concentration/LICENSE` | The function's license. |
 | `functions/concentration/run` | The concentration function's entry point. |
 | `functions/join/LICENSE` | The function's license. |
+| `functions/join/cases/fixture.args.json` | A function's conformance case: input, optional arguments, expected output; synthetic. |
+| `functions/join/cases/fixture.bundle.json` | A function's conformance case: input, optional arguments, expected output; synthetic. |
+| `functions/join/cases/fixture.in.ndjson` | A function's conformance case: input, optional arguments, expected output; synthetic. |
+| `functions/join/cases/fixture.out.ndjson` | A function's conformance case: input, optional arguments, expected output; synthetic. |
 | `functions/join/run` | The join function. |
 | `functions/recent/LICENSE` | The function's license. |
+| `functions/recent/cases/fixture.in.ndjson` | A function's conformance case: input, optional arguments, expected output; synthetic. |
+| `functions/recent/cases/fixture.out.ndjson` | A function's conformance case: input, optional arguments, expected output; synthetic. |
+| `functions/recent/cases/last-three.args.json` | A function's conformance case: input, optional arguments, expected output; synthetic. |
+| `functions/recent/cases/last-three.in.ndjson` | A function's conformance case: input, optional arguments, expected output; synthetic. |
+| `functions/recent/cases/last-three.out.ndjson` | A function's conformance case: input, optional arguments, expected output; synthetic. |
 | `functions/recent/run` | The recent function. |
 | `functions/report/LICENSE` | The function's license. |
+| `functions/report/cases/fixture.in.ndjson` | A function's conformance case: input, optional arguments, expected output; synthetic. |
+| `functions/report/cases/fixture.out.ndjson` | A function's conformance case: input, optional arguments, expected output; synthetic. |
 | `functions/report/run` | The report function. |
 | `hosts/LICENSE` | AGPL-3.0 for the hosts folder, the application layer. |
+| `hosts/conformance/adapters/native` | The native adapter: runs a function and computes its identity with kernel/loader.py. |
 | `infra.json` | Which of the shared kit's checks this repository runs. |
 | `infra.lock.json` | Pins the vendored kit in .infra/ to a Repo-Infrastructure commit; written by its vendor tool. |
 | `probe/MANUAL.md` | The probe's operator manual. |
@@ -243,6 +266,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/corpus-index.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/design/optional-vocabularies-v0.1.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/status-ledger.md` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `hosts/conformance/run.py` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `kernel/loader.py` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `LICENSE` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `probe/MANUAL.md` |
@@ -325,6 +349,9 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/status-ledger.md` | names | `spec/function.md` |
 | `functions/concentration/ATTRIBUTION.md` | names | `LICENSE` |
 | `functions/concentration/ATTRIBUTION.md` | names | `scripts/verify-vendor.py` |
+| `hosts/conformance/run.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |
+| `hosts/conformance/run.py` | names | `kernel/loader.py` |
+| `hosts/conformance/run.py` | names | `scripts/verify-functions.py` |
 | `hosts/firefox/background/referent.mjs` | names | `fixtures/synthetic/normalization.json` |
 | `hosts/firefox/background/referent.mjs` | names | `probe/probe.py` |
 | `hosts/firefox/background/referent.test.mjs` | imports | `hosts/firefox/background/referent.mjs` |
@@ -334,6 +361,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/background/referent.test.mjs` | names | `scripts/verify-parity.py` |
 | `hosts/firefox/helper/helper.py` | names | `kernel/loader.py` |
 | `hosts/firefox/helper/test_helper.py` | names | `fixtures/synthetic/journal.ndjson` |
+| `kernel/loader.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `kernel/loader.py` | names | `LICENSE` |
 | `probe/probe.py` | names | `scripts/verify-privacy.py` |
 | `README.md` | names | `docs/corpus-index.md` |
@@ -348,8 +376,16 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `README.md` | names | `scripts/verify-functions.py` |
 | `README.md` | names | `scripts/verify-privacy.py` |
 | `README.md` | names | `spec/function.md` |
+| `scripts/new-function.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |
+| `scripts/new-function.py` | names | `LICENSE` |
+| `scripts/new-function.py` | names | `scripts/verify-header.py` |
 | `scripts/verify-docs.py` | names | `CLAUDE.md` |
 | `scripts/verify-docs.py` | names | `README.md` |
+| `scripts/verify-header.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |
+| `scripts/verify-header.py` | names | `kernel/loader.py` |
+| `scripts/verify-header.py` | names | `LICENSE` |
+| `scripts/verify-header.py` | names | `scripts/new-function.py` |
+| `scripts/verify-header.py` | names | `scripts/verify-functions.py` |
 | `scripts/verify-license.py` | names | `LICENSE` |
 | `scripts/verify-parity.py` | names | `functions/bundle/run` |
 | `scripts/verify-parity.py` | names | `probe/probe.py` |

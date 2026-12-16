@@ -164,7 +164,7 @@ writes the header, a `LICENSE` and one case for P4.
 
 Each function may carry cases: `functions/<name>/cases/<case>.in.ndjson`, an
 optional `.args.json`, and `<case>.out.ndjson`, all synthetic and marked. The
-suite (`hosts/conformance/run.py`, not yet built) runs every case through every adapter the
+suite (`hosts/conformance/run.py`, built 2026-12-16 with the Python loader as its first adapter) runs every case through every adapter the
 function's `runtimes` names and compares outputs after canonical JSON
 (sorted keys, no whitespace). An adapter is a command:
 `adapter <function-dir> <input> [args]` printing the output, so a new host joins
