@@ -29,6 +29,8 @@
 | `functions/recent` | Function: the last N findings. |
 | `functions/report` | Function: verdict distribution and the A-1 reading. |
 | `kernel` | The loader. |
+| `ports` | Ports of instrument code to other languages, at a provisional path until folder layout is ruled. |
+| `ports/js` | JavaScript port of referent_key and capability_reason, with its test. |
 | `probe` | The referent stability probe and its manual. |
 | `scripts` | The verify scripts CI runs. |
 | `spec` | The function calling convention. |
@@ -84,6 +86,8 @@
 | `functions/concentration/vendor/src/concentration.py` | The vendored concentration diagnostic, deterministic. |
 | `functions/concentration/vendor/src/warrant.py` | The vendored warrant numbers. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
+| `ports/js/referent.mjs` | JavaScript port of referent_key and capability_reason, matching Python 3.11. |
+| `ports/js/referent.test.mjs` | Plain Node test of the JavaScript port against both parity fixtures. |
 | `probe/probe.py` | The referent stability probe. |
 | `scripts/verify-docs.py` | Every document has a well-formed typed header and the dependency graph agrees with itself. |
 | `scripts/verify-functions.py` | Every function runs against the synthetic fixture. |
@@ -293,6 +297,13 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `functions/concentration/ATTRIBUTION.md` | names | `LICENSE` |
 | `functions/concentration/ATTRIBUTION.md` | names | `scripts/verify-vendor.py` |
 | `kernel/loader.py` | names | `LICENSE` |
+| `ports/js/referent.mjs` | names | `fixtures/synthetic/normalization.json` |
+| `ports/js/referent.mjs` | names | `probe/probe.py` |
+| `ports/js/referent.test.mjs` | imports | `ports/js/referent.mjs` |
+| `ports/js/referent.test.mjs` | names | `fixtures/synthetic/capability-urls.json` |
+| `ports/js/referent.test.mjs` | names | `fixtures/synthetic/normalization.json` |
+| `ports/js/referent.test.mjs` | names | `ports/js/referent.mjs` |
+| `ports/js/referent.test.mjs` | names | `scripts/verify-parity.py` |
 | `probe/probe.py` | names | `scripts/verify-privacy.py` |
 | `README.md` | names | `docs/corpus-index.md` |
 | `README.md` | names | `docs/departure-from-epistack.md` |
