@@ -5,11 +5,17 @@ on: [push, pull_request]
 jobs:
   verify:
     runs-on: ubuntu-latest
+    # Every check runs under each version. A version-only failure shows up as
+    # one red cell instead of passing unseen on the single version CI ran.
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.python-version }}
 
       # Privacy runs first and alone. Nothing else matters if real capture
       # data has entered the tree, and git history is not deletable in practice.

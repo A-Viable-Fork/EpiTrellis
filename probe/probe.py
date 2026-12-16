@@ -181,11 +181,20 @@ def referent_key(url):
     This is a local convention, not a protocol floor: a receiver that
     normalizes differently simply fails to join, which costs a match and
     breaks nothing. The join is an unlocked capability rather than a
-    condition of participation."""
+    condition of participation.
+
+    A string with no host is not an address, so it has no key and returns
+    None. urlsplit accepts almost anything, and before this rule a hostless
+    string came back as a key that depended on the Python version: 3.11 gave
+    `https:///not a url`, 3.12.16 and later give `https:not a url`. A key
+    that changes with the interpreter cannot join, so none is produced.
+    [ruling: the owner, 2026-12-16]"""
     try:
         u = urllib.parse.urlsplit(url)
     except ValueError:
         return url
+    if not u.netloc:
+        return None
     scheme = "https"
     host = (u.netloc or "").lower()
     if host.startswith("www."):
@@ -201,7 +210,12 @@ def referent_key(url):
 
 
 def refhash(url):
-    return sha256(referent_key(url).encode())[:16]
+    """The object hash of `url`, or None when it has no key. No identifier
+    exists for a string that is not an address, and none may be invented."""
+    key = referent_key(url)
+    if key is None:
+        return None
+    return sha256(key.encode())[:16]
 
 
 def alt_referents(final_url, meta):
@@ -211,8 +225,14 @@ def alt_referents(final_url, meta):
     alts = {}
     for k in ("canonical", "og_url"):
         v = meta.get(k)
-        if v and referent_key(v) != referent_key(final_url):
-            alts[k] = {"url": v, "hash": refhash(v)}
+        if not v:
+            continue
+        vk = referent_key(v)
+        # An alternate with no key is not an address, so it cannot name the
+        # same work by hash. Skip it rather than record a null.
+        if vk is None or vk == referent_key(final_url):
+            continue
+        alts[k] = {"url": v, "hash": refhash(v)}
     if meta.get("doi"):
         d = "doi:" + meta["doi"].lower()
         alts["doi"] = {"url": d, "hash": sha256(d.encode())[:16]}

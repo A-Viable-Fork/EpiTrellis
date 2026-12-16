@@ -39,6 +39,7 @@
     "docs/status-ledger.md": "What is built and what is open.",
     "docs/design/optional-vocabularies-v0.1.md": "Design: optional vocabularies.",
     "docs/design/firefox-constraints-notes-v0.1.md": "Reference: Firefox constraints for a browser host.",
+    "docs/design/firefox-host-proposals-v0.1.md": "Design: the Firefox host, verification and proposals for ruling.",
     "docs/design/pocket-revised-v0.2.md": "Design: the pocket, revised.",
     "docs/design/workflow-spec-v0.1.md": "Design: the workflow specification.",
     "docs/findings/foreign-method-composition.md": "Finding: composing a foreign method.",
