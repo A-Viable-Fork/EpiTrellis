@@ -181,8 +181,23 @@ they get today.
 
 ## Rulings
 
+Where it lives: inside this repository, hosts under `hosts/`, `hosts/firefox/`
+first [ruling: the operator, 2026-12-16, in the startup brief for the Phone project].
+
 Default ontology: epistack's shared kinds are the default, and more than one
 default pack may ship [ruling: the operator, 2026-12-16].
+
+## Kind and support are two axes
+
+Agreed by the operator 2026-12-16 as a direction; the shapes stay proposals.
+A claim's kind (what sort of claim it is) comes from a type pack, epistack's
+shared kinds by default. Its support (how well grounded it is) is the grade the
+kernel computes. Math_Map's evidence levels (contradicted, unsupported,
+unchecked, imprecise, tested, sourced, formal) are a support ladder, the same
+axis as epistack's grades, so they enter through a translation pack into grades,
+never as kinds. A journal then composes with Math_Map and the Atlas at the seam
+the design already has. The grounding profile shows both: colour by kind, a
+mark for support.
 
 ## What stays with the operator
 
