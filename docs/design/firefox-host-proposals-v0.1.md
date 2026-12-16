@@ -181,6 +181,11 @@ they get today.
 
 ## Rulings
 
+Slots file: P2 accepted as proposed. Contract header: inside the `run` file, as
+in P3. Conformance suite: P4 accepted as proposed. A Worker that talks only by
+newline-delimited JSON messages counts as subprocess isolation, so the Worker
+runtime keeps both reasons for that rule [ruling: the operator, 2026-12-16, all four].
+
 Folder layout: P1 accepted as proposed, including AGPL-3.0 for `hosts/` and
 JavaScript and Node allowed under `hosts/<name>/` only [ruling: the operator, 2026-12-16].
 
