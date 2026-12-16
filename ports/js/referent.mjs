@@ -328,6 +328,9 @@ export function referent_key(url) {
     if (e instanceof PyValueError) return url;
     throw e;
   }
+  // A string with no host is not an address, so it has no key, as in both
+  // Python copies [ruling: the owner, 2026-12-16].
+  if (!u.netloc) return null;
   const scheme = "https";
   let host = (u.netloc || "").toLowerCase();
   if (host.startsWith("www.")) host = host.slice(4);
