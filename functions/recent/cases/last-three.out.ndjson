@@ -1,0 +1,3 @@
+"payload_no_referent    payload_present,media_kind:image   photo.png"
+"payload_with_embedded  embedded_doi                       paper.pdf"
+"recovered_from_archiv  payload_from_archive               Archived Post"
