@@ -2,7 +2,7 @@
 Type: specification
 Purpose: "The function calling convention: an executable over stdin and stdout, identified by the hash of its file, discovered by presence."
 Depends on: []
-Depended on by: [README.md, CLAUDE.md, docs/corpus-index.md, docs/design/optional-vocabularies-v0.1.md]
+Depended on by: [README.md, CLAUDE.md, docs/corpus-index.md, docs/design/optional-vocabularies-v0.1.md, docs/design/firefox-host-proposals-v0.1.md]
 ---
 
 # The Function Contract
