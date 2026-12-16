@@ -400,7 +400,6 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/content/selection.js` | names | `hosts/LICENSE` |
 | `hosts/firefox/helper/helper.py` | names | `kernel/loader.py` |
 | `hosts/firefox/helper/test_helper.py` | names | `fixtures/synthetic/journal.ndjson` |
-| `hosts/firefox/MANUAL-TESTS.md` | names | `docs/design/firefox-constraints-notes-v0.1.md` |
 | `hosts/firefox/scripts/test-capture.mjs` | imports | `hosts/firefox/background/capture.mjs` |
 | `hosts/firefox/scripts/test-capture.mjs` | imports | `hosts/firefox/background/referent.mjs` |
 | `hosts/firefox/scripts/test-capture.mjs` | names | `hosts/LICENSE` |

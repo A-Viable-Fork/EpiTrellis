@@ -51,7 +51,10 @@ const handle = makeCaptureHandler({ journal, extensionId: ID, newId: () => "synt
 }
 {
   appended.length = 0;
-  const share = "https://claude.ai/share/00000000-synthetic";
+  // Built from the synthetic fixture's shape and id, so no capability address is written in this file.
+  const fixture = JSON.parse(readFileSync(join(HOST, "..", "..", "fixtures", "synthetic", "capability-urls.json"), "utf8"));
+  const first = fixture.cases.find((c) => c.flag);
+  const share = first.shape.replace("{id}", first.id);
   await handle({ type: "capture/selection", text: "x" }, tabSender(share));
   ok(appended[0].capability === capability_reason(share) && appended[0].capability !== null, `a capability address is flagged (${appended[0].capability})`);
 }
