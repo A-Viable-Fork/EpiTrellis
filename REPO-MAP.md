@@ -154,6 +154,7 @@
 | `docs/departure-from-epistack.md` | Where and why this repository departs from EpiStack. |
 | `docs/design/firefox-constraints-notes-v0.1.md` | Reference: Firefox constraints for a browser host. |
 | `docs/design/firefox-host-proposals-v0.1.md` | Design: the Firefox host, verification and proposals for ruling. |
+| `docs/design/geckoview-build-notes-v0.1.md` | Reference: embedding GeckoView in the Android app without Gradle. |
 | `docs/design/optional-vocabularies-v0.1.md` | Design: optional vocabularies. |
 | `docs/design/pocket-revised-v0.2.md` | Design: the pocket, revised. |
 | `docs/design/workflow-spec-v0.1.md` | Design: the workflow specification. |
@@ -256,6 +257,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/corpus-index.md` | names | `docs/departure-from-epistack.md` |
 | `docs/corpus-index.md` | names | `docs/design/firefox-constraints-notes-v0.1.md` |
 | `docs/corpus-index.md` | names | `docs/design/firefox-host-proposals-v0.1.md` |
+| `docs/corpus-index.md` | names | `docs/design/geckoview-build-notes-v0.1.md` |
 | `docs/corpus-index.md` | names | `docs/design/optional-vocabularies-v0.1.md` |
 | `docs/corpus-index.md` | names | `docs/design/pocket-revised-v0.2.md` |
 | `docs/corpus-index.md` | names | `docs/design/workflow-spec-v0.1.md` |
@@ -299,6 +301,8 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `probe/probe.py` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `spec/function.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `vocabularies/slots/slots-v0.json` |
+| `docs/design/geckoview-build-notes-v0.1.md` | names | `docs/corpus-index.md` |
+| `docs/design/geckoview-build-notes-v0.1.md` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `CLAUDE.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `docs/corpus-index.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `docs/departure-from-epistack.md` |
