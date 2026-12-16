@@ -26,15 +26,15 @@ Commits read: EpiTrellis `3dde88a`, epistack `1a8f187`, Knowledge-Game `e233ed5`
 | Device capture and a journal under stable addresses; probe runs on Android under Termux | `probe/probe.py`, `probe/MANUAL.md`; finding `probe-referent-stability.md`: 11 of 13 objects gave a verified referent | read | confirmed |
 | `docs/status-ledger.md` is build truth | It is, and it lists function manifests and type signatures as specified, not built | read | confirmed |
 | All checks pass | Every `scripts/verify-*.py` passes under Python 3.11 and 3.12 (CI runs 3.11, green on `main` 2026-12-15) and the kit gate passes; `verify-parity.py` fails under Python 3.13 on `referent_key('not a url')`, because `urllib.parse` changed. Termux ships a current Python, so the phone may fail where CI passes | read | needs refinement |
-| epistack is the claim protocol and kernel, standing recomputable from support | The kernel is pure ES modules, "kernel imports only kernel", with a vendored pure-JS SHA-256 | read | confirmed |
-| The epistack kernel can run in a browser | No `node:` imports in `kernel/` found; the gaps module in its analysis folder has a CommonJS fallback branch. Not run in a browser | inferred | plausible |
+| epistack is the claim protocol and kernel, standing recomputable from support | The gate and analysis closure (17 files) is pure ES modules with a vendored pure-JS SHA-256; across all of `kernel/`, 16 of 50 files are classic scripts and 11 carry CommonJS exports (rechecked by a second session, 2026-12-16) | read | needs refinement |
+| The epistack kernel can run in a browser | The gate gives identical receipts in a worker and on the main thread; the gate and analysis closure uses nothing Node-only (epistack draft PR #170). The api layer is not yet covered | read | plausible, for the gate |
 | Worked cases: COVID origins (the Rootclaim debate), eggs, LHC | `corpora/covid`, `corpora/eggs` (nutrition, environment, economics, composite), `corpora/lhc`; `vendor/eggs/reading.json` is a build-time reading | read | confirmed |
 | Grounding types: proof, measurement, result, conjecture, assertion | epistack's shared kinds are measurement, forum, declaration, comment, attribution, question; cases add their own (derivation, transformation, direct-study). Only measurement overlaps. Grades are a separate axis: ungraded, asserted, supported, corroborated, checked, independently rechecked, constitutive | read | needs refinement |
 | Knowledge-Game skins are token sets under a contract (the skins phase, `api/skins.js`) | Confirmed; the token roles include seven grade roles and no kind roles. Colouring claims by type needs new token roles, a change to the skin contract in Knowledge-Game | read | needs refinement |
 | Knowledge-Game claim lens | `periphery/root-lens.js`: reads only `api/community.js`, moves no grade by construction | read | confirmed |
 | Invariants: no grade computed in the periphery; ranking moves no grade | Knowledge-Game binds them with `check-ranking-separation` and the import boundary check | read | confirmed |
 | Knowledge-Game is the UI bundle, ruled 2026-12-09 | Its README opens "A set of interfaces over the EpiStack protocol: each way of reading, ranking, mapping or writing against a typed, graded claim graph is one surface among several, over one vendored kernel and one membrane", and it holds the feed, the starfield and the writing desk. No dated ruling text found on any of its 33 branches, epistack or Repo-Infrastructure (searched 2026-12-16) | read (role); unknown (date) | confirmed as the interface home; the 2026-12-09 date is unsourced |
-| (not in the overview) | Knowledge-Game `api/extension-sandbox.js` already runs untrusted code in a Worker with DOM absent and `fetch` limited to an exact list of declared destinations; `manifests/network.json` plus `check-egress` declare and test egress | read | reuse candidate |
+| (not in the overview) | Knowledge-Game `api/extension-sandbox.js` runs code in a Worker with DOM absent and `fetch` limited to declared destinations; `manifests/network.json` plus `check-egress` declare and test egress. Corrected 2026-12-16 after a second session's recheck: candidate code is spliced into the scope that holds the saved real fetch and can call it directly, reaching any address, and under Node it can load `child_process`. The destination list is no boundary as built | read, reproduced | refuted as a reuse candidate until fixed |
 
 ### Rules in this repository the plan must meet
 
@@ -151,7 +151,7 @@ header cannot change without the function's identity changing:
 
 Any comment syntax (`#` or `//`); the host reads lines after `epitrellis:` until
 the block ends. `egress` lists exact destinations or `none`; the Worker runtime
-enforces it (the Knowledge-Game sandbox pattern), the native runtime shows it as
+enforces it (the Knowledge-Game sandbox pattern, once its escape is fixed), the native runtime shows it as
 declared and unenforced until the helper sandboxes processes. `runtimes` is
 `native`, `worker` or both, which is what P4 tests. A function with no block runs
 as before; it fills a slot only by the person's hand, and the Contracts panel
