@@ -125,6 +125,8 @@
 | `docs/compost-ledger.md` | Ideas set aside, with what would revive them. |
 | `docs/corpus-index.md` | Index of the documents. |
 | `docs/departure-from-epistack.md` | Where and why this repository departs from EpiStack. |
+| `docs/design/firefox-constraints-notes-v0.1.md` | Reference: Firefox constraints for a browser host. |
+| `docs/design/firefox-host-proposals-v0.1.md` | Design: the Firefox host, verification and proposals for ruling. |
 | `docs/design/optional-vocabularies-v0.1.md` | Design: optional vocabularies. |
 | `docs/design/pocket-revised-v0.2.md` | Design: the pocket, revised. |
 | `docs/design/workflow-spec-v0.1.md` | Design: the workflow specification. |
@@ -140,6 +142,7 @@
 | `fixtures/synthetic/journal-all-event-types.ndjson` | A synthetic journal with every event type. |
 | `fixtures/synthetic/journal.ndjson` | The synthetic journal the functions run against. |
 | `fixtures/synthetic/normalization.json` | Fixed answers for the parity check. |
+| `fixtures/synthetic/sorting-sentences.json` | Sixty invented sentences for a sorting game, labelled under epistack's kinds and the overview's five types. |
 | `functions/bundle/LICENSE` | The function's license. |
 | `functions/bundle/run` | The bundle function. |
 | `functions/concentration/ATTRIBUTION.md` | Attribution for the vendored method. |
@@ -194,6 +197,8 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/corpus-index.md` | names | `CLAUDE.md` |
 | `docs/corpus-index.md` | names | `docs/compost-ledger.md` |
 | `docs/corpus-index.md` | names | `docs/departure-from-epistack.md` |
+| `docs/corpus-index.md` | names | `docs/design/firefox-constraints-notes-v0.1.md` |
+| `docs/corpus-index.md` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `docs/corpus-index.md` | names | `docs/design/optional-vocabularies-v0.1.md` |
 | `docs/corpus-index.md` | names | `docs/design/pocket-revised-v0.2.md` |
 | `docs/corpus-index.md` | names | `docs/design/workflow-spec-v0.1.md` |
@@ -221,9 +226,21 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/departure-from-epistack.md` | names | `README.md` |
 | `docs/departure-from-epistack.md` | names | `scripts/verify-docs.py` |
 | `docs/departure-from-epistack.md` | names | `trellises/parent-decomposition-v1.5.md` |
+| `docs/design/firefox-constraints-notes-v0.1.md` | names | `docs/corpus-index.md` |
+| `docs/design/firefox-constraints-notes-v0.1.md` | names | `README.md` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `CLAUDE.md` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/corpus-index.md` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/design/optional-vocabularies-v0.1.md` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/status-ledger.md` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `kernel/loader.py` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `LICENSE` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `probe/MANUAL.md` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `probe/probe.py` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `spec/function.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `CLAUDE.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `docs/corpus-index.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `docs/departure-from-epistack.md` |
+| `docs/design/optional-vocabularies-v0.1.md` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `docs/document-style-guide.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `spec/function.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `trellises/parent-decomposition-v1.5.md` |
@@ -332,5 +349,6 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `scripts/verify-vendor.py` | names | `LICENSE` |
 | `spec/function.md` | names | `CLAUDE.md` |
 | `spec/function.md` | names | `docs/corpus-index.md` |
+| `spec/function.md` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `spec/function.md` | names | `docs/design/optional-vocabularies-v0.1.md` |
 | `spec/function.md` | names | `README.md` |
