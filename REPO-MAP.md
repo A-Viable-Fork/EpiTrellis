@@ -31,6 +31,7 @@
 | `hosts` | Hosts of the personal epistemic layer, one folder each (AGPL-3.0). |
 | `hosts/firefox` | The Firefox host. |
 | `hosts/firefox/background` | The Firefox host's runtime code: the address function port and its test. |
+| `hosts/firefox/helper` | Native messaging helper: runs the functions folder for Firefox, with its test. |
 | `kernel` | The loader. |
 | `probe` | The referent stability probe and its manual. |
 | `scripts` | The verify scripts CI runs. |
@@ -88,6 +89,8 @@
 | `functions/concentration/vendor/src/warrant.py` | The vendored warrant numbers. |
 | `hosts/firefox/background/referent.mjs` | JavaScript port of referent_key and capability_reason, matching Python 3.11. |
 | `hosts/firefox/background/referent.test.mjs` | Plain Node test of the JavaScript port against both parity fixtures. |
+| `hosts/firefox/helper/helper.py` | Native messaging helper: answers list and run requests from Firefox with the loader's discover() and invoke(). |
+| `hosts/firefox/helper/test_helper.py` | Test of the native messaging helper with synthetic frames and the synthetic journal. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
 | `probe/probe.py` | The referent stability probe. |
 | `scripts/verify-docs.py` | Every document has a well-formed typed header and the dependency graph agrees with itself. |
@@ -323,6 +326,8 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/background/referent.test.mjs` | names | `fixtures/synthetic/normalization.json` |
 | `hosts/firefox/background/referent.test.mjs` | names | `hosts/firefox/background/referent.mjs` |
 | `hosts/firefox/background/referent.test.mjs` | names | `scripts/verify-parity.py` |
+| `hosts/firefox/helper/helper.py` | names | `kernel/loader.py` |
+| `hosts/firefox/helper/test_helper.py` | names | `fixtures/synthetic/journal.ndjson` |
 | `kernel/loader.py` | names | `LICENSE` |
 | `probe/probe.py` | names | `scripts/verify-privacy.py` |
 | `README.md` | names | `docs/corpus-index.md` |
