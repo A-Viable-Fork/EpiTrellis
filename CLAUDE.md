@@ -47,7 +47,7 @@ Licensing is segmented by capture risk, not chosen once.
 | `functions/*/` | author's choice | A function is a separate work; the loader imposes nothing |
 | `fixtures/` | CC-BY-4.0 | Data wants reuse with attribution |
 | `trellises/`, `docs/` | CC-BY-SA-4.0 | Methodology should propagate and stay open |
-| `app/` when it exists | AGPL-3.0 | The layer where a provider could host a closed fork |
+| `app/` when it exists | AGPL-3.0 | The layer where a provider could host a closed fork; the Android app that holds the layer goes here (ruled 2026-12-16) |
 | `hosts/` | AGPL-3.0 | Hosts are the application layer; one folder per host (ruled 2026-12-16, `docs/design/firefox-host-proposals-v0.1.md`) |
 
 Root `LICENSE` is Apache-2.0 and covers anything not otherwise marked. Every new function directory needs its own `LICENSE`; `verify-license.py` fails without it.
