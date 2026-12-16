@@ -33,7 +33,7 @@ Commits read: EpiTrellis `3dde88a`, epistack `1a8f187`, Knowledge-Game `e233ed5`
 | Knowledge-Game skins are token sets under a contract (the skins phase, `api/skins.js`) | Confirmed; the token roles include seven grade roles and no kind roles. Colouring claims by type needs new token roles, a change to the skin contract in Knowledge-Game | read | needs refinement |
 | Knowledge-Game claim lens | `periphery/root-lens.js`: reads only `api/community.js`, moves no grade by construction | read | confirmed |
 | Invariants: no grade computed in the periphery; ranking moves no grade | Knowledge-Game binds them with `check-ranking-separation` and the import boundary check | read | confirmed |
-| Knowledge-Game is the UI bundle, ruled 2026-12-09 | No ruling text found in Knowledge-Game or epistack | unknown | needs refinement |
+| Knowledge-Game is the UI bundle, ruled 2026-12-09 | No ruling text found on any of Knowledge-Game's 33 branches, on epistack's default, or on any Repo-Infrastructure branch (searched 2026-12-16); it may live in another project's thread | unknown | needs refinement |
 | (not in the overview) | Knowledge-Game `api/extension-sandbox.js` already runs untrusted code in a Worker with DOM absent and `fetch` limited to an exact list of declared destinations; `manifests/network.json` plus `check-egress` declare and test egress | read | reuse candidate |
 
 ### Rules in this repository the plan must meet
@@ -179,9 +179,13 @@ that fetches an undeclared destination must fail on the Worker runtime); and
 until an accept event). Functions without cases still get the tolerance checks
 they get today.
 
+## Rulings
+
+Default ontology: epistack's shared kinds are the default, and more than one
+default pack may ship [ruling: the operator, 2026-12-16].
+
 ## What stays with the operator
 
-The default ontology (Part 1 shows the overview's five types and epistack's
-shared kinds disagree), the pilot community, what leaves the device by default,
+The pilot community, what leaves the device by default,
 the name, and rulings on P1 to P4 and on rule 4 (does a Worker count as
 subprocess isolation).
