@@ -84,7 +84,7 @@ $ python3 kernel/loader.py
   concentration a71188ed88df  MIT License
   hosts        459ce094b43a  NO LICENSE
   ...
-$ cd functions && hosts/run < ../fixtures/synthetic/journal.ndjson
+$ cd functions && ./hosts/run < ../fixtures/synthetic/journal.ndjson
 {"event": "host_count", "host": "lesswrong.com", "n": 1}
 {"event": "host_count", "host": "arxiv.org", "n": 1}
 ...

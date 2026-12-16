@@ -28,6 +28,9 @@
 | `functions/join` | Function: compare a bundle from elsewhere against this journal. |
 | `functions/recent` | Function: the last N findings. |
 | `functions/report` | Function: verdict distribution and the A-1 reading. |
+| `hosts` | Hosts that run functions from somewhere other than the command line; the owner ruled hosts live here, Firefox first. |
+| `hosts/firefox` | The Firefox host; its inner layout is not yet ruled. |
+| `hosts/firefox/helper` | Native messaging helper at a provisional path, with its test. |
 | `kernel` | The loader. |
 | `probe` | The referent stability probe and its manual. |
 | `scripts` | The verify scripts CI runs. |
@@ -83,6 +86,8 @@
 | `functions/concentration/vendor/src/__init__.py` | Package marker. |
 | `functions/concentration/vendor/src/concentration.py` | The vendored concentration diagnostic, deterministic. |
 | `functions/concentration/vendor/src/warrant.py` | The vendored warrant numbers. |
+| `hosts/firefox/helper/helper.py` | Native messaging helper: answers list and run requests from Firefox with the loader's discover() and invoke(). |
+| `hosts/firefox/helper/test_helper.py` | Test of the native messaging helper with synthetic frames and the synthetic journal. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
 | `probe/probe.py` | The referent stability probe. |
 | `scripts/verify-docs.py` | Every document has a well-formed typed header and the dependency graph agrees with itself. |
@@ -292,6 +297,8 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/status-ledger.md` | names | `spec/function.md` |
 | `functions/concentration/ATTRIBUTION.md` | names | `LICENSE` |
 | `functions/concentration/ATTRIBUTION.md` | names | `scripts/verify-vendor.py` |
+| `hosts/firefox/helper/helper.py` | names | `kernel/loader.py` |
+| `hosts/firefox/helper/test_helper.py` | names | `fixtures/synthetic/journal.ndjson` |
 | `kernel/loader.py` | names | `LICENSE` |
 | `probe/probe.py` | names | `scripts/verify-privacy.py` |
 | `README.md` | names | `docs/corpus-index.md` |
