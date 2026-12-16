@@ -8,8 +8,7 @@ Run: python3 hosts/firefox/helper/test_helper.py
 
 Starts helper.py as Firefox would, writes framed requests to its stdin and
 reads framed replies from its stdout. The events come from
-fixtures/synthetic/journal.ndjson; no real journal is read. Provisional path,
-like the helper: hosts/firefox/'s inner layout is not ruled.
+fixtures/synthetic/journal.ndjson; no real journal is read.
 """
 
 import io

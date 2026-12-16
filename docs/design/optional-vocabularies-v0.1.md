@@ -2,7 +2,7 @@
 Type: design
 Purpose: "Why the standing rule against vocabularies was narrowed on 2026-12-14 from forbidding any vocabulary to forbidding a required one, what an optional vocabulary must satisfy to be admitted, and the capture risk that remains."
 Depends on: [spec/function.md, docs/departure-from-epistack.md, trellises/parent-decomposition-v1.5.md, docs/document-style-guide.md]
-Depended on by: [CLAUDE.md, docs/corpus-index.md]
+Depended on by: [CLAUDE.md, docs/corpus-index.md, docs/design/firefox-host-proposals-v0.1.md]
 ---
 
 # Optional Vocabularies

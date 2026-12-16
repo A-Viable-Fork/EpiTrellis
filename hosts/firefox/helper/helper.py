@@ -4,9 +4,6 @@ Native messaging helper for the Firefox host.
 
 License: Apache-2.0
 
-Provisional path: hosts/firefox/ is where the owner ruled the Firefox host
-lives, but its inner layout is not ruled, so this file may move.
-
 Firefox starts this program and talks to it over stdin and stdout. Each
 message, both ways, is a 32-bit length in the machine's native byte order
 followed by that many bytes of UTF-8 JSON. The helper answers two requests
