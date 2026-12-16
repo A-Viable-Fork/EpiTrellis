@@ -54,6 +54,7 @@
     "fixtures/synthetic/journal-all-event-types.ndjson": "A synthetic journal with every event type.",
     "fixtures/synthetic/journal.ndjson": "The synthetic journal the functions run against.",
     "fixtures/synthetic/normalization.json": "Fixed answers for the parity check.",
+    "fixtures/synthetic/sorting-sentences.json": "Sixty invented sentences for a sorting game, labelled under epistack's kinds and the overview's five types.",
     "functions/bundle/run": "The bundle function.",
     "functions/join/run": "The join function.",
     "functions/recent/run": "The recent function.",
