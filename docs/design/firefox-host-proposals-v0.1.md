@@ -195,6 +195,28 @@ first [ruling: the operator, 2026-12-16, in the startup brief for the Phone proj
 Default ontology: epistack's shared kinds are the default, and more than one
 default pack may ship [ruling: the operator, 2026-12-16].
 
+## Firefox for Android
+
+The extension also runs on Firefox for Android [ruling: the operator, 2026-12-16,
+addendum handed to the build]. Android has no native messaging, no context
+menus, no sidebars and no keyboard-shortcut commands (Mozilla's extension
+workshop page on desktop and Android differences, secondary; native messaging
+read in `docs/design/firefox-constraints-notes-v0.1.md`). So the message-only
+Worker is the primary runtime and the native helper in `hosts/firefox/helper/`
+is a desktop extra. Capture is a floating button a content script shows on text
+selection, with shortcuts as a desktop extra. The Contracts panel, the journal
+and the grounding profile are extension pages that open as tabs, with a sidebar
+only on desktop. A function that needs a local process on Android goes through
+the Termux probe as a later Android host. The conformance suite runs the Worker
+runtime on desktop and Android Firefox.
+
+Two gaps follow. Running an unpacked or unsigned extension on Firefox for
+Android usually needs a desktop computer driving the phone over USB, or a
+signed package (recalled, unchecked), which matters for a phone-first workflow.
+And an app that embeds GeckoView can bundle its own extension and receive its
+native messages in the app (constraints note, inferred there), which is a later
+route to a local process on Android without Termux.
+
 ## Kind and support are two axes
 
 Agreed by the operator 2026-12-16 as a direction; the shapes stay proposals.
