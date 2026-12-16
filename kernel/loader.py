@@ -64,6 +64,70 @@ def discover():
     return found
 
 
+HEADER_FIELDS = ("slot", "consumes", "emits", "egress", "model", "runtimes")
+HEADER_LISTS = ("consumes", "emits", "egress", "runtimes")
+
+
+def read_header(path):
+    """Read a function's optional contract header, the comment block inside
+    `run` that starts with a comment line `epitrellis:` (marker `#` or `//`),
+    as ruled 2026-12-16 (docs/design/firefox-host-proposals-v0.1.md). Being
+    inside `run`, it is covered by the function's hash.
+
+    Returns (fields, problems). Lines after the start line that use the same
+    comment marker are read as `key: value` until the block ends: a line with
+    another marker, a blank comment line, or code. The list fields (consumes,
+    emits, egress, runtimes) split on commas, and the word `none` gives an empty
+    list; slot and model stay strings. An unknown key, a repeated key or a line
+    without `key: value` is a problem and is left out of fields.
+
+    A function with no header gives ({}, []). Nothing else in the loader reads
+    a header: discover, hash and invoke work the same with or without one,
+    because the waist needs no vocabulary."""
+    try:
+        lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
+    except OSError as e:
+        return {}, ["cannot read %s: %s" % (path, e)]
+    start, marker = None, None
+    for i, raw in enumerate(lines):
+        s = raw.strip()
+        for m in ("#", "//"):
+            if s.startswith(m) and s[len(m):].strip() == "epitrellis:":
+                start, marker = i, m
+                break
+        if start is not None:
+            break
+    if start is None:
+        return {}, []
+    fields, problems = {}, []
+    for raw in lines[start + 1:]:
+        s = raw.strip()
+        if not s.startswith(marker) or (marker == "#" and s.startswith("#!")):
+            break
+        body = s[len(marker):].strip()
+        if not body:
+            break
+        key, sep, value = body.partition(":")
+        key, value = key.strip(), value.strip()
+        if not sep or not key or " " in key:
+            problems.append("not key: value: %r" % body)
+            continue
+        if key not in HEADER_FIELDS:
+            problems.append("unknown key %r" % key)
+            continue
+        if key in fields:
+            problems.append("repeated key %r" % key)
+            continue
+        if key in HEADER_LISTS:
+            items = [x.strip() for x in value.split(",") if x.strip()]
+            fields[key] = [] if items == ["none"] else items
+        else:
+            fields[key] = value
+    if not fields and not problems:
+        problems.append("an epitrellis: line with no fields under it")
+    return fields, problems
+
+
 def read_journal(path=None):
     p = path or JOURNAL
     if not os.path.exists(p):
@@ -121,7 +185,8 @@ def main():
         print("epitrellis loader\n")
         print("  loader.py list")
         print("  loader.py run <name> [args...]")
-        print("  loader.py hash <name>\n")
+        print("  loader.py hash <name>")
+        print("  loader.py header <name>\n")
         print("%d function(s) available:" % len(fns))
         for f in fns.values():
             print("  %-12s %s  %s" % (f["name"], f["hash"][:12],
@@ -142,6 +207,16 @@ def main():
             return 2
         print(fns[sys.argv[2]]["hash"])
         return 0
+
+    if cmd == "header":
+        if len(sys.argv) < 3 or sys.argv[2] not in fns:
+            print("unknown function", file=sys.stderr)
+            return 2
+        fields, problems = read_header(fns[sys.argv[2]]["path"])
+        print(json.dumps(fields, sort_keys=True))
+        for p in problems:
+            print("header: %s" % p, file=sys.stderr)
+        return 1 if problems else 0
 
     if cmd == "run":
         if len(sys.argv) < 3:

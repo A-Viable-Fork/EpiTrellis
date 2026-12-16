@@ -93,8 +93,10 @@
 | `hosts/firefox/helper/test_helper.py` | Test of the native messaging helper with synthetic frames and the synthetic journal. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
 | `probe/probe.py` | The referent stability probe. |
+| `scripts/new-function.py` | Starts a new function: run with its contract header, a LICENSE, and one empty case. |
 | `scripts/verify-docs.py` | Every document has a well-formed typed header and the dependency graph agrees with itself. |
 | `scripts/verify-functions.py` | Every function runs against the synthetic fixture. |
+| `scripts/verify-header.py` | Checks the contract header reader and the new-function scaffold; a function without a header is unchanged. |
 | `scripts/verify-license.py` | Every function directory declares a license. |
 | `scripts/verify-parity.py` | The two copies of two behaviours agree with fixed answers. |
 | `scripts/verify-privacy.py` | No real capture data enters the repository. |
@@ -328,6 +330,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/background/referent.test.mjs` | names | `scripts/verify-parity.py` |
 | `hosts/firefox/helper/helper.py` | names | `kernel/loader.py` |
 | `hosts/firefox/helper/test_helper.py` | names | `fixtures/synthetic/journal.ndjson` |
+| `kernel/loader.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `kernel/loader.py` | names | `LICENSE` |
 | `probe/probe.py` | names | `scripts/verify-privacy.py` |
 | `README.md` | names | `docs/corpus-index.md` |
@@ -342,8 +345,16 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `README.md` | names | `scripts/verify-functions.py` |
 | `README.md` | names | `scripts/verify-privacy.py` |
 | `README.md` | names | `spec/function.md` |
+| `scripts/new-function.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |
+| `scripts/new-function.py` | names | `LICENSE` |
+| `scripts/new-function.py` | names | `scripts/verify-header.py` |
 | `scripts/verify-docs.py` | names | `CLAUDE.md` |
 | `scripts/verify-docs.py` | names | `README.md` |
+| `scripts/verify-header.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |
+| `scripts/verify-header.py` | names | `kernel/loader.py` |
+| `scripts/verify-header.py` | names | `LICENSE` |
+| `scripts/verify-header.py` | names | `scripts/new-function.py` |
+| `scripts/verify-header.py` | names | `scripts/verify-functions.py` |
 | `scripts/verify-license.py` | names | `LICENSE` |
 | `scripts/verify-parity.py` | names | `functions/bundle/run` |
 | `scripts/verify-parity.py` | names | `probe/probe.py` |

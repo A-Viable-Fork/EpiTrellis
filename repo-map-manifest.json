@@ -88,7 +88,9 @@
     "spec/function.md": "The function calling convention.",
     "infra.json": "Which of the shared kit's checks this repository runs.",
     "infra.lock.json": "Pins the vendored kit in .infra/ to a Repo-Infrastructure commit; written by its vendor tool.",
-    "CLAUDE.md": "Instructions for coding agents working in this repository."
+    "CLAUDE.md": "Instructions for coding agents working in this repository.",
+    "scripts/new-function.py": "Starts a new function: run with its contract header, a LICENSE, and one empty case.",
+    "scripts/verify-header.py": "Checks the contract header reader and the new-function scaffold; a function without a header is unchanged."
   },
   "families": {
     "functions/*/LICENSE": "The function's license.",
