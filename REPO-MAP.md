@@ -43,6 +43,8 @@
 | `scripts` | The verify scripts CI runs. |
 | `spec` | The function calling convention. |
 | `trellises` | The research trellises the work follows. |
+| `vocabularies` | Optional vocabularies (CC0): typed layers a function or host may use and may decline; none is required. |
+| `vocabularies/slots` | The slots vocabulary: the places a host can put a function, which are filled today and which are only named. |
 
 ## 2. Code
 
@@ -108,6 +110,7 @@
 | `scripts/verify-parity.py` | The two copies of two behaviours agree with fixed answers. |
 | `scripts/verify-privacy.py` | No real capture data enters the repository. |
 | `scripts/verify-selfdescription.py` | Documents about this repository are checked against it. |
+| `scripts/verify-slots.py` | Checks the slots file: its shape, unique ids, real fillers, and that no waist code reads it. |
 | `scripts/verify-vendor.py` | Vendored foreign code is byte-identical to what was vendored. |
 
 ## 3. Documents and data
@@ -194,6 +197,8 @@
 | `trellises/child-receiver-substrate-v0.1.md` | A research trellis. |
 | `trellises/parent-decomposition-v1.5.md` | A research trellis. |
 | `trellises/phone-v1.md` | A research trellis. |
+| `vocabularies/LICENSE` | CC0 for the optional vocabularies. |
+| `vocabularies/slots/slots-v0.json` | The ten slots, each with what it consumes and emits, whether its output is a proposal, and which functions fill it today. |
 
 ## 4. Edges
 
@@ -268,6 +273,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `probe/MANUAL.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `probe/probe.py` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `spec/function.md` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `vocabularies/slots/slots-v0.json` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `CLAUDE.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `docs/corpus-index.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `docs/departure-from-epistack.md` |
@@ -387,6 +393,8 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `scripts/verify-selfdescription.py` | names | `.gitignore` |
 | `scripts/verify-selfdescription.py` | names | `CLAUDE.md` |
 | `scripts/verify-selfdescription.py` | names | `README.md` |
+| `scripts/verify-slots.py` | names | `CLAUDE.md` |
+| `scripts/verify-slots.py` | names | `vocabularies/slots/slots-v0.json` |
 | `scripts/verify-vendor.py` | names | `functions/concentration/ATTRIBUTION.md` |
 | `scripts/verify-vendor.py` | names | `functions/concentration/vendor/src/__init__.py` |
 | `scripts/verify-vendor.py` | names | `functions/concentration/vendor/src/concentration.py` |

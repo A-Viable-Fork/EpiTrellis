@@ -42,6 +42,7 @@ Licensing is segmented by capture risk, not chosen once.
 | Path | License | Why |
 |---|---|---|
 | `spec/` | CC0 | A format nobody can freely implement is not a waist |
+| `vocabularies/` | CC0 | Optional typed layers, free to implement like the waist; the slots file is the first (accepted 2026-12-16, `docs/design/firefox-host-proposals-v0.1.md`) |
 | `kernel/`, `scripts/`, `probe/` | Apache-2.0 | Embeddable, with a patent grant |
 | `functions/*/` | author's choice | A function is a separate work; the loader imposes nothing |
 | `fixtures/` | CC-BY-4.0 | Data wants reuse with attribution |

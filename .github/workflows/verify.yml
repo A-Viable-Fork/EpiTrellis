@@ -45,6 +45,11 @@ jobs:
       - name: parity
         run: python3 scripts/verify-parity.py
 
+      # The slots vocabulary is optional: well formed, honest about its fillers,
+      # and read by no waist code.
+      - name: slots
+        run: python3 scripts/verify-slots.py && python3 scripts/verify-slots.py --selftest
+
       # The contract header is read as ruled and stays optional; a scaffolded
       # function passes the function check like any other.
       - name: header

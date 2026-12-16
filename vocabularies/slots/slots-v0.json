@@ -1,0 +1,12 @@
+[
+  {"id": "address", "label": "Address", "consumes": ["reference", "finding", "redaction"], "emits": ["bundle"], "fill": "one", "proposes": false, "status": "exercised", "exercised_by": ["bundle"]},
+  {"id": "capture", "label": "Capture", "consumes": [], "emits": ["capture", "reference"], "fill": "one", "proposes": false, "status": "proposed", "exercised_by": []},
+  {"id": "extract_claims", "label": "Extract claims", "consumes": ["capture"], "emits": ["claim"], "fill": "many", "proposes": true, "status": "proposed", "exercised_by": []},
+  {"id": "type_claims", "label": "Type claims", "consumes": ["claim"], "emits": ["claim_kind"], "fill": "one", "proposes": true, "status": "proposed", "exercised_by": []},
+  {"id": "link", "label": "Link", "consumes": ["claim"], "emits": ["link"], "fill": "many", "proposes": true, "status": "proposed", "exercised_by": []},
+  {"id": "find_support", "label": "Find support", "consumes": ["claim"], "emits": ["link"], "fill": "many", "proposes": true, "status": "proposed", "exercised_by": []},
+  {"id": "standing", "label": "Standing", "consumes": ["claim", "link"], "emits": ["standing"], "fill": "one", "proposes": false, "status": "proposed", "exercised_by": []},
+  {"id": "notes_source", "label": "Notes source", "consumes": [], "emits": ["capture"], "fill": "many", "proposes": false, "status": "proposed", "exercised_by": []},
+  {"id": "producer", "label": "Producer", "consumes": ["claim", "link", "standing"], "emits": ["contribution"], "fill": "many", "proposes": false, "status": "proposed", "exercised_by": []},
+  {"id": "report", "label": "Report", "consumes": ["finding", "capture"], "emits": ["display"], "fill": "many", "proposes": false, "status": "exercised", "exercised_by": ["recent", "report"]}
+]
