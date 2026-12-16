@@ -1,17 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 // License: Apache-2.0
 //
-// JavaScript port of referent_key and capability_reason from probe/probe.py.
+// JavaScript port of referent_key and capability_reason from probe/probe.py,
+// for the Firefox host's address function.
 //
-// Provisional path: ports/js/ is a working location. Where JavaScript ports
-// live is the owner's decision on folder layout, so this file may move.
-//
-// The target is the Python 3.11 behaviour of probe.py, including the three
-// fixture cases marked "defect" in fixtures/synthetic/normalization.json. Those
-// defects are reproduced on purpose: a port that silently fixed them would
-// produce keys that do not join with keys the probe has already written.
-// Python 3.13 changed urllib.parse.urlunsplit so that "not a url" no longer
-// gains "//"; this port follows 3.11, which is what the parity check passes on.
+// It reproduces the cases fixtures/synthetic/normalization.json marks "defect",
+// on purpose: a port that silently fixed them would produce keys that do not
+// join with keys the probe has already written. A string with no host gets no
+// key (null), as in both Python copies [ruling: the owner, 2026-12-16], so the
+// result is the same whichever Python version wrote the journal.
 //
 // To match Python byte for byte, the parts of urllib.parse that referent_key
 // touches are ported here as well: urlsplit (with its netloc checks),

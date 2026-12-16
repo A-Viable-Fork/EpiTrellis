@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // License: Apache-2.0
 //
-// Plain Node test for ports/js/referent.mjs, with no packages. Run it with
-//   node ports/js/referent.test.mjs
+// Plain Node test for hosts/firefox/background/referent.mjs, with no packages. Run it with
+//   node hosts/firefox/background/referent.test.mjs
 // It reads the same two fixtures that scripts/verify-parity.py pins the
 // Python copies to, and checks every case, the ones marked "defect" included,
 // because the port has to match Python 3.11 rather than be correct.
 //
-// Provisional path: ports/js/ may move once the owner rules on folder layout.
 // This test is deliberately not wired into scripts/verify-parity.py, which is
 // stdlib Python only.
 
@@ -16,7 +15,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { referent_key, capability_reason } from "./referent.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const load = (rel) => JSON.parse(readFileSync(join(root, rel), "utf8"));
 
 const failures = [];
