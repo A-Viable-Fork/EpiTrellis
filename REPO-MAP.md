@@ -45,6 +45,7 @@
 | `hosts/firefox` | The Firefox host. |
 | `hosts/firefox/background` | The Firefox host's runtime code: the address function port and its test. |
 | `hosts/firefox/helper` | Native messaging helper: runs the functions folder for Firefox, with its test. |
+| `hosts/firefox/pages` | The Firefox host's extension pages, opened as tabs. |
 | `hosts/firefox/scripts` | JavaScript tooling for the Firefox host only: tests run under Node. |
 | `kernel` | The loader. |
 | `probe` | The referent stability probe and its manual. |
@@ -110,6 +111,10 @@
 | `hosts/firefox/background/worker-runner.js` | The Worker runner: runs one JavaScript function with no capability but a fetch the host grants by message. |
 | `hosts/firefox/helper/helper.py` | Native messaging helper: answers list and run requests from Firefox with the loader's discover() and invoke(). |
 | `hosts/firefox/helper/test_helper.py` | Test of the native messaging helper with synthetic frames and the synthetic journal. |
+| `hosts/firefox/pages/sorting-game.mjs` | The sorting game's rules: packs, the default pack, one sort, the saved shape, and a count that grades nothing. |
+| `hosts/firefox/pages/sorting.mjs` | The sorting game page's script: draws the rules and saves the person's own readings to storage.local. |
+| `hosts/firefox/scripts/package-data.mjs` | Turns repository data the pages read into JavaScript modules for the package, each naming its source's SHA-256. |
+| `hosts/firefox/scripts/test-sorting.mjs` | Tests the sorting game's rules and saved shape against the synthetic sentences, and its data module. |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | Tests the Worker runner under Node: output, egress, the must-fail fixture, and escapes. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
 | `probe/probe.py` | The referent stability probe. |
@@ -209,6 +214,8 @@
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases/fixture.in.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases/fixture.out.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/run` | A synthetic JavaScript fixture function, with its contract header. |
+| `hosts/firefox/pages/sorting.css` | Layout for the sorting game; colors from the pages' shared tokens. |
+| `hosts/firefox/pages/sorting.html` | The sorting game: one sentence at a time, sorted into epistack's kinds or the overview's five types. |
 | `infra.json` | Which of the shared kit's checks this repository runs. |
 | `infra.lock.json` | Pins the vendored kit in .infra/ to a Repo-Infrastructure commit; written by its vendor tool. |
 | `probe/MANUAL.md` | The probe's operator manual. |
@@ -391,6 +398,18 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/background/worker-runner.js` | names | `hosts/LICENSE` |
 | `hosts/firefox/helper/helper.py` | names | `kernel/loader.py` |
 | `hosts/firefox/helper/test_helper.py` | names | `fixtures/synthetic/journal.ndjson` |
+| `hosts/firefox/pages/sorting-game.mjs` | names | `fixtures/synthetic/sorting-sentences.json` |
+| `hosts/firefox/pages/sorting-game.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/pages/sorting.mjs` | imports | `hosts/firefox/pages/sorting-game.mjs` |
+| `hosts/firefox/pages/sorting.mjs` | names | `fixtures/synthetic/sorting-sentences.json` |
+| `hosts/firefox/pages/sorting.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/package-data.mjs` | names | `fixtures/LICENSE` |
+| `hosts/firefox/scripts/package-data.mjs` | names | `fixtures/synthetic/sorting-sentences.json` |
+| `hosts/firefox/scripts/package-data.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/test-sorting.mjs` | imports | `hosts/firefox/pages/sorting-game.mjs` |
+| `hosts/firefox/scripts/test-sorting.mjs` | imports | `hosts/firefox/scripts/package-data.mjs` |
+| `hosts/firefox/scripts/test-sorting.mjs` | names | `fixtures/synthetic/sorting-sentences.json` |
+| `hosts/firefox/scripts/test-sorting.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | imports | `hosts/firefox/background/worker-host.mjs` |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | names | `hosts/firefox/background/worker-runner.js` |
 | `kernel/loader.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |

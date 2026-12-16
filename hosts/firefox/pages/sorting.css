@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Layout for the sorting game. Its colors are style.css's tokens, declared there in both themes. */
+
+.packs { border: 1px solid var(--line); border-radius: var(--radius); padding: 0.5rem 1rem 0.75rem; margin: 1rem 0; }
+.packs label { display: block; padding: 0.25rem 0; }
+.packs input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.card { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; background: var(--surface); }
+.sentence { font-size: 1.2rem; margin: 0.5rem 0 1rem; }
+.labels { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.labels button { min-height: 44px; }
+.labels button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--ink); }
+.after { min-height: 1.5em; }
+.nav { display: flex; justify-content: space-between; margin-top: 1rem; }

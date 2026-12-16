@@ -19,3 +19,6 @@ node_modules/
 # otherwise swallow them, leaving CI with no fixture to run the functions
 # against. verify-privacy.py is what actually guards this directory.
 !fixtures/synthetic/*.ndjson
+
+# Data modules for the Firefox host, written by hosts/firefox/scripts/package-data.mjs.
+hosts/firefox/data/
