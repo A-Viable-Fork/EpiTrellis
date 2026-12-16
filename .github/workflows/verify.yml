@@ -44,3 +44,8 @@ jobs:
       # cannot drift apart silently.
       - name: parity
         run: python3 scripts/verify-parity.py
+
+      # The slots vocabulary is optional: well formed, honest about its fillers,
+      # and read by no waist code.
+      - name: slots
+        run: python3 scripts/verify-slots.py && python3 scripts/verify-slots.py --selftest

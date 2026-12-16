@@ -24,7 +24,9 @@
     "probe": "The referent stability probe and its manual.",
     "scripts": "The verify scripts CI runs.",
     "spec": "The function calling convention.",
-    "trellises": "The research trellises the work follows."
+    "trellises": "The research trellises the work follows.",
+    "vocabularies": "Optional vocabularies (CC0): typed layers a function or host may use and may decline; none is required.",
+    "vocabularies/slots": "The slots vocabulary: the places a host can put a function, which are filled today and which are only named."
   },
   "docs": {
     "README.md": "What EpiTrellis is and how it runs.",
@@ -88,7 +90,10 @@
     "spec/function.md": "The function calling convention.",
     "infra.json": "Which of the shared kit's checks this repository runs.",
     "infra.lock.json": "Pins the vendored kit in .infra/ to a Repo-Infrastructure commit; written by its vendor tool.",
-    "CLAUDE.md": "Instructions for coding agents working in this repository."
+    "CLAUDE.md": "Instructions for coding agents working in this repository.",
+    "vocabularies/LICENSE": "CC0 for the optional vocabularies.",
+    "vocabularies/slots/slots-v0.json": "The ten slots, each with what it consumes and emits, whether its output is a proposal, and which functions fill it today.",
+    "scripts/verify-slots.py": "Checks the slots file: its shape, unique ids, real fillers, and that no waist code reads it."
   },
   "families": {
     "functions/*/LICENSE": "The function's license.",
