@@ -181,6 +181,10 @@ they get today.
 
 ## Rulings
 
+The Android app that holds the layer lives in this repository under `app/`
+(AGPL-3.0, the reserved row), reusing Trellising_App's phone build scripts
+[ruling: the operator, 2026-12-16].
+
 Slots file: P2 accepted as proposed. Contract header: inside the `run` file, as
 in P3. Conformance suite: P4 accepted as proposed. A Worker that talks only by
 newline-delimited JSON messages counts as subprocess isolation, so the Worker
