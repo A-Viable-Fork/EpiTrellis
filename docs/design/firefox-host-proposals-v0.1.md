@@ -195,27 +195,43 @@ first [ruling: the operator, 2026-12-16, in the startup brief for the Phone proj
 Default ontology: epistack's shared kinds are the default, and more than one
 default pack may ship [ruling: the operator, 2026-12-16].
 
-## Firefox for Android
+## Android: the app holds the layer, three ways in
 
-The extension also runs on Firefox for Android [ruling: the operator, 2026-12-16,
-addendum handed to the build]. Android has no native messaging, no context
-menus, no sidebars and no keyboard-shortcut commands (Mozilla's extension
-workshop page on desktop and Android differences, secondary; native messaging
-read in `docs/design/firefox-constraints-notes-v0.1.md`). So the message-only
-Worker is the primary runtime and the native helper in `hosts/firefox/helper/`
-is a desktop extra. Capture is a floating button a content script shows on text
-selection, with shortcuts as a desktop extra. The Contracts panel, the journal
-and the grounding profile are extension pages that open as tabs, with a sidebar
-only on desktop. A function that needs a local process on Android goes through
-the Termux probe as a later Android host. The conformance suite runs the Worker
-runtime on desktop and Android Firefox.
+Revised by the operator 2026-12-16 [ruling: the operator, 2026-12-16, revised
+addendum handed to the build]. On Android a phone app holds the layer: the
+journal, the contracts and the functions folder. Browsers are windows onto it,
+and all three ways in get built. The share sheet files an item from any app
+under its stable address, capture only. An embedded browser (the app embeds
+GeckoView and ships a built-in extension that messages the app natively) gives
+the full experience, in-page marking included, with every function the app
+holds. The standalone extension in regular Firefox for Android is the desktop
+code; it cannot reach the app, so it runs functions in its own Worker, keeps its
+own journal, and syncs with the app's journal by export and import first and a
+shared sync later.
 
-Two gaps follow. Running an unpacked or unsigned extension on Firefox for
-Android usually needs a desktop computer driving the phone over USB, or a
-signed package (recalled, unchecked), which matters for a phone-first workflow.
-And an app that embeds GeckoView can bundle its own extension and receive its
-native messages in the app (constraints note, inferred there), which is a later
-route to a local process on Android without Termux.
+One extension codebase serves desktop Firefox, the GeckoView built-in and
+regular Firefox for Android. The Worker runtime is common to all three; native
+messaging on desktop and GeckoView messaging in the app are bridges to the full
+functions folder. Firefox for Android has no native messaging, context menus,
+sidebars or keyboard-shortcut commands (Mozilla's extension workshop page on
+desktop and Android differences, secondary), so capture is a floating button a
+content script shows on text selection and panels open as tabs, with shortcuts
+and the sidebar as desktop extras. The conformance suite runs the same functions
+on every way in, the app included, and requires the same outputs. Order: the
+desktop extension stays the first milestone, then the GeckoView built-in, with
+regular Firefox for Android following from the shared code.
+
+What the code says against this, read at EpiTrellis main on 2026-12-16. No
+Android app exists in this repository; `app/` is only a reserved row in the
+licensing table. Share-sheet capture today is the probe running under Termux's
+share receiver (`probe/MANUAL.md`), not an app, so "already works" holds for
+the capture and not for an app. GeckoView ships as an Android library with
+native code, normally pulled in through Gradle (recalled), while the operator's
+phone builds (Trellising_App and Unattested) use no Gradle and no SDK download,
+so embedding it on the phone is an open build question, and it adds tens of
+megabytes to the app (recalled).
+
+*Superseded 2026-12-16 by the section above, kept visible:* The extension also runs on Firefox for Android [ruling: the operator, 2026-12-16, addendum handed to the build]. Android has no native messaging, no context menus, no sidebars and no keyboard-shortcut commands (Mozilla's extension workshop page on desktop and Android differences, secondary; native messaging read in `docs/design/firefox-constraints-notes-v0.1.md`). So the message-only Worker is the primary runtime and the native helper in `hosts/firefox/helper/` is a desktop extra. Capture is a floating button a content script shows on text selection, with shortcuts as a desktop extra. The Contracts panel, the journal and the grounding profile are extension pages that open as tabs, with a sidebar only on desktop. A function that needs a local process on Android goes through the Termux probe as a later Android host. The conformance suite runs the Worker runtime on desktop and Android Firefox.  Two gaps follow. Running an unpacked or unsigned extension on Firefox for Android usually needs a desktop computer driving the phone over USB, or a signed package (recalled, unchecked), which matters for a phone-first workflow. And an app that embeds GeckoView can bundle its own extension and receive its native messages in the app (constraints note, inferred there), which is a later route to a local process on Android without Termux.
 
 ## Kind and support are two axes
 
