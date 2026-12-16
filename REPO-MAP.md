@@ -35,9 +35,17 @@
 | `hosts` | Hosts of the personal epistemic layer, one folder each (AGPL-3.0). |
 | `hosts/conformance` | The conformance suite: every host runs every function's cases and tolerance checks the same way (Python stdlib). |
 | `hosts/conformance/adapters` | One adapter per runtime; native calls the loader itself. |
+| `hosts/conformance/fixtures` | Synthetic JavaScript functions for the suite: ones that must pass, and ones that must fail. |
+| `hosts/conformance/fixtures/functions` | JavaScript functions every adapter they name must run the same way. |
+| `hosts/conformance/fixtures/functions/echo-js` | Echoes JSON-object input lines; runs natively and in the Worker runner. |
+| `hosts/conformance/fixtures/functions/echo-js/cases` | The echo fixture's cases: all lines, and findings only. |
+| `hosts/conformance/fixtures/must-fail` | Functions whose run must fail; test-worker-runner.mjs requires the suite to name them. |
+| `hosts/conformance/fixtures/must-fail/undeclared-fetch` | Fetches an address its header does not declare; the Worker runner must refuse it. |
+| `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases` | The undeclared-fetch fixture's one case. |
 | `hosts/firefox` | The Firefox host. |
 | `hosts/firefox/background` | The Firefox host's runtime code: the address function port and its test. |
 | `hosts/firefox/helper` | Native messaging helper: runs the functions folder for Firefox, with its test. |
+| `hosts/firefox/scripts` | JavaScript tooling for the Firefox host only: tests run under Node. |
 | `kernel` | The loader. |
 | `probe` | The referent stability probe and its manual. |
 | `scripts` | The verify scripts CI runs. |
@@ -98,8 +106,11 @@
 | `hosts/conformance/run.py` | Runs each function's cases through every adapter its header names, plus identity and tolerance checks per adapter. |
 | `hosts/firefox/background/referent.mjs` | JavaScript port of referent_key and capability_reason, matching Python 3.11. |
 | `hosts/firefox/background/referent.test.mjs` | Plain Node test of the JavaScript port against both parity fixtures. |
+| `hosts/firefox/background/worker-host.mjs` | The host half of the Worker runner: posts the run, checks every fetch against the exact egress list. |
+| `hosts/firefox/background/worker-runner.js` | The Worker runner: runs one JavaScript function with no capability but a fetch the host grants by message. |
 | `hosts/firefox/helper/helper.py` | Native messaging helper: answers list and run requests from Firefox with the loader's discover() and invoke(). |
 | `hosts/firefox/helper/test_helper.py` | Test of the native messaging helper with synthetic frames and the synthetic journal. |
+| `hosts/firefox/scripts/test-worker-runner.mjs` | Tests the Worker runner under Node: output, egress, the must-fail fixture, and escapes. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
 | `probe/probe.py` | The referent stability probe. |
 | `scripts/new-function.py` | Starts a new function: run with its contract header, a LICENSE, and one empty case. |
@@ -186,6 +197,18 @@
 | `functions/report/run` | The report function. |
 | `hosts/LICENSE` | AGPL-3.0 for the hosts folder, the application layer. |
 | `hosts/conformance/adapters/native` | The native adapter: runs a function and computes its identity with kernel/loader.py. |
+| `hosts/conformance/adapters/worker` | The worker adapter: runs a JavaScript function in the Firefox Worker runner under node:worker_threads. |
+| `hosts/conformance/fixtures/functions/echo-js/LICENSE` | The fixture function's license (AGPL-3.0, as hosts/). |
+| `hosts/conformance/fixtures/functions/echo-js/cases/findings.args.json` | A fixture function's case: input, optional arguments, expected output; synthetic. |
+| `hosts/conformance/fixtures/functions/echo-js/cases/findings.in.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
+| `hosts/conformance/fixtures/functions/echo-js/cases/findings.out.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
+| `hosts/conformance/fixtures/functions/echo-js/cases/fixture.in.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
+| `hosts/conformance/fixtures/functions/echo-js/cases/fixture.out.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
+| `hosts/conformance/fixtures/functions/echo-js/run` | A synthetic JavaScript fixture function, with its contract header. |
+| `hosts/conformance/fixtures/must-fail/undeclared-fetch/LICENSE` | The fixture function's license (AGPL-3.0, as hosts/). |
+| `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases/fixture.in.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
+| `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases/fixture.out.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
+| `hosts/conformance/fixtures/must-fail/undeclared-fetch/run` | A synthetic JavaScript fixture function, with its contract header. |
 | `infra.json` | Which of the shared kit's checks this repository runs. |
 | `infra.lock.json` | Pins the vendored kit in .infra/ to a Repo-Infrastructure commit; written by its vendor tool. |
 | `probe/MANUAL.md` | The probe's operator manual. |
@@ -267,7 +290,9 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/design/firefox-constraints-notes-v0.1.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/design/optional-vocabularies-v0.1.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/status-ledger.md` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `hosts/conformance/adapters/worker` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `hosts/conformance/run.py` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `hosts/firefox/background/worker-runner.js` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `kernel/loader.py` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `LICENSE` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `probe/MANUAL.md` |
@@ -360,8 +385,14 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/background/referent.test.mjs` | names | `fixtures/synthetic/normalization.json` |
 | `hosts/firefox/background/referent.test.mjs` | names | `hosts/firefox/background/referent.mjs` |
 | `hosts/firefox/background/referent.test.mjs` | names | `scripts/verify-parity.py` |
+| `hosts/firefox/background/worker-host.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/background/worker-runner.js` | names | `docs/design/firefox-constraints-notes-v0.1.md` |
+| `hosts/firefox/background/worker-runner.js` | names | `docs/design/firefox-host-proposals-v0.1.md` |
+| `hosts/firefox/background/worker-runner.js` | names | `hosts/LICENSE` |
 | `hosts/firefox/helper/helper.py` | names | `kernel/loader.py` |
 | `hosts/firefox/helper/test_helper.py` | names | `fixtures/synthetic/journal.ndjson` |
+| `hosts/firefox/scripts/test-worker-runner.mjs` | imports | `hosts/firefox/background/worker-host.mjs` |
+| `hosts/firefox/scripts/test-worker-runner.mjs` | names | `hosts/firefox/background/worker-runner.js` |
 | `kernel/loader.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `kernel/loader.py` | names | `LICENSE` |
 | `probe/probe.py` | names | `scripts/verify-privacy.py` |

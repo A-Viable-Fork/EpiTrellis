@@ -59,3 +59,14 @@ jobs:
       # the header names, identity, and the tolerance cases per adapter.
       - name: conformance
         run: python3 hosts/conformance/run.py && python3 hosts/conformance/run.py --selftest
+
+      # The Worker runner, the Firefox host's JavaScript runtime: Node runs the
+      # same runner file in node:worker_threads. Node 20 has no module resolve
+      # hook, so the escape tests run without that second wall.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: worker runner
+        run: node hosts/firefox/scripts/test-worker-runner.mjs
+      - name: conformance, JavaScript fixtures
+        run: python3 hosts/conformance/run.py --functions hosts/conformance/fixtures/functions

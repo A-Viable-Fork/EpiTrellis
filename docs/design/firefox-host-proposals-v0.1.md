@@ -169,7 +169,7 @@ function's `runtimes` names and compares outputs after canonical JSON
 (sorted keys, no whitespace). An adapter is a command:
 `adapter <function-dir> <input> [args]` printing the output, so a new host joins
 by writing one adapter. First adapters: the Python loader (reference), a Node
-Worker harness (stands in for the browser Worker), and the Firefox helper.
+Worker harness (stands in for the browser Worker; built 2026-12-16 as `hosts/conformance/adapters/worker`, running `hosts/firefox/background/worker-runner.js`), and the Firefox helper.
 
 The suite also asserts, per host: identity (the host computes the same SHA-256
 as `loader.py`); the empty stream; an unknown event type and a known event with
