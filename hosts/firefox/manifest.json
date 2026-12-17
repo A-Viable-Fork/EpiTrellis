@@ -3,10 +3,23 @@
   "name": "EpiTrellis host (working name)",
   "version": "0.0.1",
   "description": "The personal epistemic layer in Firefox: a local, append-only journal and the pages that read it. Nothing leaves the device.",
-  "permissions": ["storage", "activeTab"],
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
   "background": {
-    "scripts": ["background/background.mjs"],
+    "scripts": [
+      "background/background.mjs"
+    ],
     "type": "module"
+  },
+  "sandbox": {
+    "pages": [
+      "pages/runner.html"
+    ]
+  },
+  "content_security_policy": {
+    "sandbox": "sandbox allow-scripts; default-src 'none'; script-src 'self' 'unsafe-eval'; worker-src 'self'"
   },
   "action": {
     "default_title": "Open EpiTrellis"

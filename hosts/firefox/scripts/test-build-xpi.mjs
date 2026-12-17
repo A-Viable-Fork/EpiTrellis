@@ -52,7 +52,8 @@ try {
     ok(e.data.equals(source) && e.size === source.length && e.crc === crc32(source), `${e.name} reads back byte for byte`);
   }
   ok(!entries.some((e) => /\.test\.m?js$/.test(e.name)), "no test is packaged");
-  ok(!entries.some((e) => /worker-(runner|host)/.test(e.name)), "the Worker runner is not packaged");
+  for (const name of ["background/worker-runner.js", "background/worker-host.mjs", "pages/runner.html", "pages/runner-page.js", "pages/sandbox-runner.mjs"])
+    ok(entries.some((e) => e.name === name), `${name} is packaged (the Worker runner in its sandboxed page)`);
   ok(!entries.some((e) => /^(helper|scripts|dist)\//.test(e.name)), "the helper, the scripts and dist/ are not packaged");
 } finally {
   rmSync(dir, { recursive: true, force: true });
