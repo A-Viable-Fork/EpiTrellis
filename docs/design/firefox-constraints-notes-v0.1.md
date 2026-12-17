@@ -2,7 +2,7 @@
 Type: reference
 Purpose: "What Firefox and addons.mozilla.org allow a browser host to do, read from their own pages on 2026-12-16, as reference for the Firefox host proposals; it recommends nothing."
 Depends on: []
-Depended on by: [docs/corpus-index.md]
+Depended on by: [docs/corpus-index.md, docs/design/geckoview-build-notes-v0.1.md]
 ---
 
 # Firefox Constraints: Reference Notes
