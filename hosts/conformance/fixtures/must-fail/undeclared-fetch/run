@@ -1,0 +1,18 @@
+#!/usr/bin/env node
+// epitrellis:
+//   slot: find_support
+//   consumes: none
+//   emits: none
+//   egress: none
+//   model: none
+//   runtimes: worker
+//
+// Synthetic fixture that must fail: it declares no egress and fetches an address anyway. The Worker
+// runner has to refuse the fetch, so the run fails and the conformance suite names this function.
+// hosts/firefox/scripts/test-worker-runner.mjs requires that failure.
+"use strict";
+
+async function epitrellisMain(stdin, args) {
+  var res = await fetch("https://undeclared.example.test/");
+  return JSON.stringify({ synthetic: true, event: "reached", status: res.status }) + "\n";
+}

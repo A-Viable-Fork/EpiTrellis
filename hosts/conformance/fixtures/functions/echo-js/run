@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+// epitrellis:
+//   slot: report
+//   consumes: none
+//   emits: none
+//   egress: none
+//   model: none
+//   runtimes: native, worker
+//
+// Synthetic fixture for the conformance suite (hosts/conformance/run.py): echoes every input line that
+// is a JSON object, or, given one argument, only the events of that type. It runs natively (node runs
+// this file, as the loader runs any executable) and in the Worker runner, so the suite compares the two.
+"use strict";
+
+function epitrellisMain(stdin, args) {
+  var only = args.length ? args[0] : null;
+  var out = [];
+  stdin.split("\n").forEach(function (line) {
+    if (!line.trim()) return;
+    var e;
+    try { e = JSON.parse(line); } catch (err) { return; }
+    if (!e || typeof e !== "object" || Array.isArray(e)) return;
+    if (only !== null && e.event !== only) return;
+    out.push(JSON.stringify(e));
+  });
+  return out.length ? out.join("\n") + "\n" : "";
+}
+
+// native execution only: in the Worker runner, process and require are gone and this does nothing
+if (typeof process === "object" && process && typeof require === "function") {
+  var input = require("fs").readFileSync(0, "utf8");
+  Promise.resolve(epitrellisMain(input, process.argv.slice(2))).then(
+    function (text) { process.stdout.write(text); },
+    function (err) { process.stderr.write(String(err && err.message || err) + "\n"); process.exitCode = 1; }
+  );
+}

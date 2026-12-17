@@ -1,0 +1,81 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The Firefox host's pages. Tokens follow Repo-Infrastructure UI.md: colors are custom properties on
+   :root in both themes, every text role clears 4.5:1 on its surfaces (the kit's tokens check holds this),
+   motion stops under prefers-reduced-motion, and every control shows a visible focus ring. */
+
+:root {
+  --paper: #f7f5f0;
+  --surface: #ffffff;
+  --ink: #1d1b17;
+  --ink-muted: #57534a;
+  --line: #d8d3c7;
+  --focus: #1f4fb5;
+  --on-focus: #ffffff;
+  --radius: 14px;
+  --measure: 42rem;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16171a;
+    --surface: #1f2125;
+    --ink: #ecebe6;
+    --ink-muted: #b6b2a8;
+    --line: #3a3d44;
+    --focus: #9bbcff;
+    --on-focus: #16171a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  max-width: var(--measure);
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+h2 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+
+.lede, .muted { color: var(--ink-muted); }
+
+.list { list-style: none; padding: 0; margin: 0; }
+
+.list li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.list .name { font-weight: 600; color: var(--ink); }
+.list .what { display: block; color: var(--ink-muted); }
+
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  color: var(--on-focus);
+  background: var(--focus);
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
