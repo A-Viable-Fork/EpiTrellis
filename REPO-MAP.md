@@ -43,9 +43,9 @@
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch` | Fetches an address its header does not declare; the Worker runner must refuse it. |
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases` | The undeclared-fetch fixture's one case. |
 | `hosts/firefox` | The Firefox host. |
-| `hosts/firefox/background` | The Firefox host's runtime code: the background script, the append-only journal store, the message handler, the address function port, and the Worker runner (not packaged). |
+| `hosts/firefox/background` | The Firefox host's runtime code: the background script, the append-only journal store, the message handler, the address function port, and the Worker runner. |
 | `hosts/firefox/helper` | Native messaging helper: runs the functions folder for Firefox, with its test. |
-| `hosts/firefox/pages` | The Firefox host's extension pages, opened as tabs; the index lists the pages to come. |
+| `hosts/firefox/pages` | The Firefox host's extension pages, opened as tabs: the index, the runner check, and the sandboxed runner page. |
 | `hosts/firefox/scripts` | JavaScript tooling for the Firefox host only: the package build, the manifest check, and tests run under Node. |
 | `kernel` | The loader. |
 | `probe` | The referent stability probe and its manual. |
@@ -115,11 +115,16 @@
 | `hosts/firefox/helper/helper.py` | Native messaging helper: answers list and run requests from Firefox with the loader's discover() and invoke(). |
 | `hosts/firefox/helper/test_helper.py` | Test of the native messaging helper with synthetic frames and the synthetic journal. |
 | `hosts/firefox/pages/index.mjs` | The index page's script: asks the background how many events the journal holds. |
+| `hosts/firefox/pages/runner-check.mjs` | The runner check page's script: three built-in functions, no fetch granted, each result against what was expected. |
+| `hosts/firefox/pages/runner-page.js` | The sandboxed runner page's script: relays each run to one Worker on the runner, refusing where it finds an extension API or a real origin. |
+| `hosts/firefox/pages/sandbox-runner.mjs` | The extension side of the sandboxed runner: embeds the page, posts runs to it and keeps every fetch decision. |
 | `hosts/firefox/scripts/build-xpi.mjs` | Builds a reproducible .xpi with Node's own zlib and no packages. |
-| `hosts/firefox/scripts/check-manifest.mjs` | Checks the manifest and package: permissions, files named, no inline script, no network call, no Worker runner. |
+| `hosts/firefox/scripts/check-manifest.mjs` | Checks the manifest and package: permissions, the sandbox and its policy, files named, no inline script, no network call, where the Worker runner may be named. |
 | `hosts/firefox/scripts/package-files.mjs` | Which files go into the extension package; shared by the build and the manifest check. |
-| `hosts/firefox/scripts/test-build-xpi.mjs` | Builds the package twice and reads it back: reproducible, byte for byte, no tests or Worker runner inside. |
+| `hosts/firefox/scripts/test-build-xpi.mjs` | Builds the package twice and reads it back: reproducible, byte for byte, no tests inside, the Worker runner and its sandboxed page inside. |
 | `hosts/firefox/scripts/test-journal.mjs` | Tests the journal store and message handler against a storage stub that refuses overwrites. |
+| `hosts/firefox/scripts/test-sandbox-runner.broken-worker.cjs` | A Worker file that throws on load, for the sandboxed runner's failure test. |
+| `hosts/firefox/scripts/test-sandbox-runner.mjs` | Tests the Worker runner behind the sandboxed page, with the page and the extension side stood in: runs, egress, refusals, forged messages, failures. |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | Tests the Worker runner under Node: output, egress, the must-fail fixture, and escapes. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
 | `probe/probe.py` | The referent stability probe. |
@@ -220,8 +225,10 @@
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases/fixture.in.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases/fixture.out.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/run` | A synthetic JavaScript fixture function, with its contract header. |
-| `hosts/firefox/manifest.json` | The Firefox host's Manifest V3 manifest: storage and activeTab only, module background, a toolbar button. |
+| `hosts/firefox/manifest.json` | The Firefox host's Manifest V3 manifest: storage and activeTab only, module background, a toolbar button, and the sandboxed runner page. |
 | `hosts/firefox/pages/index.html` | The index page: the journal's size and the pages to come. |
+| `hosts/firefox/pages/runner-check.html` | The runner check page: runs three built-in functions in the sandboxed runner, for the manual test in Firefox. |
+| `hosts/firefox/pages/runner.html` | The sandboxed runner page: no extension API, no storage; loads only its script. |
 | `hosts/firefox/pages/style.css` | Tokens and styles for the host's pages: both themes, reduced motion, visible focus. |
 | `infra.json` | Which of the shared kit's checks this repository runs. |
 | `infra.lock.json` | Pins the vendored kit in .infra/ to a Repo-Infrastructure commit; written by its vendor tool. |
@@ -416,6 +423,13 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/helper/helper.py` | names | `kernel/loader.py` |
 | `hosts/firefox/helper/test_helper.py` | names | `fixtures/synthetic/journal.ndjson` |
 | `hosts/firefox/pages/index.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/pages/runner-check.mjs` | imports | `hosts/firefox/pages/sandbox-runner.mjs` |
+| `hosts/firefox/pages/runner-check.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/pages/runner-page.js` | names | `docs/design/firefox-host-proposals-v0.1.md` |
+| `hosts/firefox/pages/runner-page.js` | names | `hosts/LICENSE` |
+| `hosts/firefox/pages/sandbox-runner.mjs` | imports | `hosts/firefox/background/worker-host.mjs` |
+| `hosts/firefox/pages/sandbox-runner.mjs` | names | `docs/design/firefox-host-proposals-v0.1.md` |
+| `hosts/firefox/pages/sandbox-runner.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/build-xpi.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
 | `hosts/firefox/scripts/build-xpi.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/check-manifest.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
@@ -428,6 +442,9 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/scripts/test-journal.mjs` | imports | `hosts/firefox/background/messages.mjs` |
 | `hosts/firefox/scripts/test-journal.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
 | `hosts/firefox/scripts/test-journal.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/test-sandbox-runner.mjs` | imports | `hosts/firefox/pages/sandbox-runner.mjs` |
+| `hosts/firefox/scripts/test-sandbox-runner.mjs` | names | `docs/design/firefox-host-proposals-v0.1.md` |
+| `hosts/firefox/scripts/test-sandbox-runner.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | imports | `hosts/firefox/background/worker-host.mjs` |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | names | `hosts/firefox/background/worker-runner.js` |
 | `kernel/loader.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |

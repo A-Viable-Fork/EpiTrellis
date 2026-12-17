@@ -179,7 +179,7 @@ console.log("\n[3] a fetch reaches only an exact declared destination, granted b
   ok(!other.ok && /destination not declared/.test(other.error) && hits.undeclared === 0, `an undeclared destination is refused by name (got ${show(other)})`);
   const yes = await run(`var r = await fetch("${D}"); var j = await r.json(); return JSON.stringify({ status: r.status, echoed: j.echoed });`, [D]);
   ok(yes.ok && yes.stdout === '{"status":200,"echoed":"/declared"}' && hits.declared === 1, `a declared destination answers, once (got ${show(yes)}, server saw ${hits.declared})`);
-  const noGrant = await run(`try { await fetch("${D}"); return "reached"; } catch (e) { return "refused: " + e.message; }`, [D], undefined);
+  const noGrant = await run(`try { await fetch("${D}"); return "reached"; } catch (e) { return "refused: " + e.message; }`, [D], null);
   ok(noGrant.ok && /refused: .*grants no fetch/.test(noGrant.stdout) && hits.declared === 1, `with no fetch granted by the extension page, even a declared destination is refused (got ${show(noGrant)})`);
   sandbox.close();
 }

@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runner check · EpiTrellis</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="runner-check.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Runner check</h1>
+    <p class="lede">Runs three small built-in functions in the sandboxed runner page, to show in this Firefox that the runner starts, answers, and finds no extension API, no storage and no network. Nothing reaches the network and nothing is written to the journal.</p>
+    <button type="button" id="go">Run the checks</button>
+    <ul id="results" class="list" aria-label="Results"></ul>
+    <p id="summary" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
