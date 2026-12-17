@@ -1,6 +1,11 @@
 {
   "checks": {
-    "repomap": {}
+    "repomap": {},
+    "tokens": {
+      "files": [
+        "hosts/firefox/pages/*.css"
+      ]
+    }
   },
   "local": []
 }
