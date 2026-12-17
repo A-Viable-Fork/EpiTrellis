@@ -78,5 +78,12 @@ jobs:
         run: node hosts/firefox/scripts/test-build-xpi.mjs
       - name: contracts page and eggs case
         run: node hosts/firefox/scripts/vendor-lock.mjs && node hosts/firefox/scripts/test-contracts.mjs
+      - name: eggs case matches a fresh export from epistack at the pinned commit
+        run: |
+          commit=$(node -e 'const l=require("./hosts/firefox/vendor/lock.json");const e=l.entries.find(x=>x.file==="epistack-eggs.ndjson");console.log(e.commit)')
+          git init -q "$RUNNER_TEMP/epistack"
+          git -C "$RUNNER_TEMP/epistack" fetch -q --depth 1 https://github.com/A-Viable-Fork/epistack "$commit"
+          git -C "$RUNNER_TEMP/epistack" checkout -q FETCH_HEAD
+          node hosts/firefox/scripts/vendor-lock.mjs --from "epistack-eggs.ndjson=$RUNNER_TEMP/epistack"
       - name: conformance, JavaScript fixtures
         run: python3 hosts/conformance/run.py --functions hosts/conformance/fixtures/functions

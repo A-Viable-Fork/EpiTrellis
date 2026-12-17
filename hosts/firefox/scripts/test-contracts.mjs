@@ -19,7 +19,8 @@ import { readHeader } from "./contract-header.mjs";
 import { contractEntries, discoverFunctions, HOST, readSlots, ROOT } from "./package-contracts.mjs";
 import { checkLock, readLock } from "./vendor-lock.mjs";
 import { declarationOf, egressLines, foldBindings, replaceEvent, rollbackEvent } from "../pages/contracts-model.mjs";
-import { byKind, linksOf, readCase } from "../pages/case-reader.mjs";
+import { byKind, claimMeta, linksOf, readCase } from "../pages/case-reader.mjs";
+import { generate, packageFiles } from "./package-files.mjs";
 
 let failed = 0;
 let passed = 0;
@@ -183,6 +184,17 @@ for (const n of ["contracts.html", "eggs.html"]) {
   const html = src(n);
   ok(!/<script(?![^>]*\bsrc=)/.test(html) && !/\son[a-z]+=/.test(html) && !/https?:\/\//.test(html), `${n} has no inline script, no inline handler and no web address`);
 }
+
+// 9. The page draws each claim's earned grade from the case, and the add-on carries both pages.
+const eggCase = readCase(raw);
+ok(eggCase.claims.length > 0 && eggCase.claims.every((c) => claimMeta(c) === `Earned grade: ${c.earned_grade} \u00b7 store ${c.store}`),
+  "every claim's line under its statement shows its own earned grade and store");
+ok(/claimMeta\(c\)/.test(src("eggs.mjs")) && !/earned_grade/.test(src("eggs.mjs")), "the eggs page draws the grade line only through claimMeta");
+generate();
+const packaged = packageFiles().map((f) => f.name ?? f);
+ok(["data/contracts.mjs", "data/epistack-eggs.mjs"].every((n) => packaged.includes(n)), "the add-on package lists both data modules after generate()");
+const index = src("index.html");
+ok(/href="contracts\.html"/.test(index) && /href="eggs\.html"/.test(index), "the index page links the Contracts page and the eggs case");
 
 rmSync(tmp, { recursive: true, force: true });
 console.log(`\n${passed} passed, ${failed} failed`);

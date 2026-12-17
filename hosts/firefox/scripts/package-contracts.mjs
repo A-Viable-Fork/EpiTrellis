@@ -99,14 +99,21 @@ export function contractEntries(root = ROOT, host = HOST) {
   ].map((e) => ({ ...e, sha256: sha256(e.data) }));
 }
 
+// Writes the modules into hosts/firefox/data/, where the pages import them from. The package build and
+// the manifest check call this first (scripts/package-files.mjs), so neither sees a stale data module.
+export function writeContracts(host = HOST, root = ROOT) {
+  const written = contractEntries(root, host);
+  for (const entry of written) {
+    const target = join(host, entry.name);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, entry.data);
+  }
+  return written;
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes("--check");
-  for (const entry of contractEntries()) {
-    if (!check) {
-      const target = join(HOST, entry.name);
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, entry.data);
-    }
+  for (const entry of check ? contractEntries() : writeContracts()) {
     console.log(`${check ? "built" : "wrote"} ${entry.name}  ${entry.data.length} bytes  sha256 ${entry.sha256}`);
   }
 }

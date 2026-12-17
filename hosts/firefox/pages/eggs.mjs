@@ -6,7 +6,7 @@
 // no network call, no storage.
 
 import packaged from "../data/epistack-eggs.mjs";
-import { byKind, linksOf, readCase } from "./case-reader.mjs";
+import { byKind, claimMeta, linksOf, readCase } from "./case-reader.mjs";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs = {}, ...kids) => {
@@ -23,7 +23,7 @@ let store = "all";
 function claimItem(c) {
   const li = el("li", { class: "claim" });
   li.append(el("p", { class: "statement", text: c.statement }));
-  li.append(el("p", { class: "meta", text: `Earned grade: ${c.earned_grade} · store ${c.store}` }));
+  li.append(el("p", { class: "meta", text: claimMeta(c) }));
   const { outgoing, incoming } = linksOf(data, c.identity);
   if (outgoing.length || incoming.length) {
     const details = el("details");

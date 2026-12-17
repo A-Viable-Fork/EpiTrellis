@@ -453,6 +453,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/scripts/package-contracts.mjs` | names | `LICENSE` |
 | `hosts/firefox/scripts/package-contracts.mjs` | names | `scripts/verify-slots.py` |
 | `hosts/firefox/scripts/package-contracts.mjs` | names | `vocabularies/slots/slots-v0.json` |
+| `hosts/firefox/scripts/package-files.mjs` | imports | `hosts/firefox/scripts/package-contracts.mjs` |
 | `hosts/firefox/scripts/package-files.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | imports | `hosts/firefox/scripts/build-xpi.mjs` |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
@@ -461,6 +462,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/pages/contracts-model.mjs` |
 | `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/scripts/contract-header.mjs` |
 | `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/scripts/package-contracts.mjs` |
+| `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
 | `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/scripts/vendor-lock.mjs` |
 | `hosts/firefox/scripts/test-contracts.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-contracts.mjs` | names | `kernel/loader.py` |

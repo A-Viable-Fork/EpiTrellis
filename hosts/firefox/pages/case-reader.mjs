@@ -11,6 +11,8 @@
 //       refuses a first line that is not this format's header, and a claim or link missing a field;
 //       counts lines of an unknown event type in `skipped` and keeps going
 //   byKind(claims) -> [[kind, [claim]]]      kinds in the order they first appear
+//   claimMeta(claim) -> string               the line the page shows under a statement: the earned grade
+//                                            as epistack printed it, and the store
 //   linksOf(caseData, identity) -> { outgoing: [{ link, other }], incoming: [{ link, other }] }
 
 export const FORMAT = "epistack-case-ndjson/1";
@@ -59,4 +61,8 @@ export function linksOf(caseData, identity) {
     outgoing: caseData.links.filter((l) => l.from_identity === identity).map((link) => ({ link, other: byId.get(link.to_identity) || null })),
     incoming: caseData.links.filter((l) => l.to_identity === identity).map((link) => ({ link, other: byId.get(link.from_identity) || null })),
   };
+}
+
+export function claimMeta(claim) {
+  return `Earned grade: ${claim.earned_grade} · store ${claim.store}`;
 }
