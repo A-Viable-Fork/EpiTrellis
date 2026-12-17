@@ -12,7 +12,8 @@ v0.1 · 16 December 2026, section 7 added the same day · reference only; no des
 These notes answer six questions a Firefox host for this repository runs into,
 and section 7 answers four more about Firefox for Android.
 Each answer carries a mark: **read** (the page was opened on the date given,
-with its URL), **secondary** (a page that reports on the platform rather than
+with its URL, or the behaviour was tested on a device on the date given, with
+who tested it), **secondary** (a page that reports on the platform rather than
 the platform's own page or code, opened the same way), **inferred** (a reading
 of read text, with the step named), or **unknown**. Where the fetch tool served a stored copy, the copy's own date is
 given too. The questions came from the "Risks found" list in the Firefox host
@@ -210,11 +211,15 @@ answers that rest on one are marked inferred.
   times on the About Firefox page, then Settings > Advanced), and on Android
   below 10 it takes ZIP files only. Read 2026-12-16, bug 1876869
   (https://bugzilla.mozilla.org/show_bug.cgi?id=1876869): reproduced on Nightly
-  124. Which channels show the option is not stated in either bug. Secondary:
-  ghacks, 2023-12-18, updated 2026-11-08
+  124. Which channels show the option is not stated in either bug. Read
+  2026-12-16, a test on the owner's Android phone, reported in the project's
+  Phone thread: after the five taps on the About Firefox page, release Firefox
+  for Android shows the install-from-file option in Settings. That test did not
+  install a file, so whether release takes an unsigned one is not shown by it.
+  Secondary: ghacks, 2023-12-18, updated 2026-11-08
   (https://www.ghacks.net/2023/12/18/firefox-nightly-for-android-lets-you-install-add-ons-from-files)
-  says it "works in the regular Firefox release, not only in Nightly" and that
-  the file "must be signed by Mozilla".
+  says it "works in the regular Firefox release, not only in Nightly", which
+  the phone test now confirms, and that the file "must be signed by Mozilla".
 - **Unsigned files.** Secondary: Mozilla Discourse thread "Is add-on loading
   from file possible in Firefox for Android 139.0.4?", reply by dotproto,
   2025-06-25, stored copy 2026-10-26
