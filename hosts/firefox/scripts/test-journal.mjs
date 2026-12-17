@@ -2,9 +2,9 @@
 // License: AGPL-3.0 (hosts/LICENSE)
 //
 // Tests the journal store (background/journal.mjs) and the background's message handler
-// (background/messages.mjs) against a storage.local stub. The stub refuses to overwrite a journal key
-// and counts every remove and clear, so "append-only" is checked by what reached storage, not by what
-// the store reports.
+// (background/messages.mjs) against a storage.local stub. Like the real storage.local, the stub
+// overwrites a key without complaint; it counts every overwrite, remove and clear, so "append-only" is
+// checked by what reached storage, and the store's own refusal is what stops an overwrite.
 //
 //   node hosts/firefox/scripts/test-journal.mjs      exits non-zero naming each failure
 
@@ -36,7 +36,7 @@ function stubArea({ failSetOnce = false } = {}) {
       await tick();
       if (failNext) { failNext = false; throw new Error("stub: storage full"); }
       for (const k of Object.keys(items)) {
-        if (k.startsWith(PREFIX) && k !== HEAD && data.has(k)) { log.overwrites++; throw new Error(`stub: overwrite of ${k}`); }
+        if (k.startsWith(PREFIX) && k !== HEAD && data.has(k)) log.overwrites++;
       }
       for (const [k, v] of Object.entries(items)) data.set(k, structuredClone(v));
       log.sets++;
@@ -113,6 +113,26 @@ function stubArea({ failSetOnce = false } = {}) {
   const j = createJournal(area);
   ok(await rejects(j.append({ event: "newer" })), "with the head lost, append refuses rather than overwrite event 1");
   ok(area.data.get(keyOf(1)).event === "older", "event 1 is unchanged");
+  ok(area.log.overwrites === 0, "no overwrite reached storage, though storage itself would have allowed it");
+}
+
+// 6b. A hole below the head is reported, not hidden.
+{
+  const area = stubArea();
+  const j = createJournal(area);
+  for (const n of [1, 2, 3]) await j.append({ event: "synthetic", n, synthetic: true });
+  area.data.delete(keyOf(2));
+  const events = await j.read();
+  ok(events.length === 2 && events[0].n === 1 && events[1].n === 3, "read returns the events that are there, in order");
+  ok(Array.isArray(events.missing) && JSON.stringify(events.missing) === "[2]", "read names sequence 2 as missing");
+  ok(JSON.stringify(events) === JSON.stringify([events[0], events[1]]), "the missing list does not change how the events serialise");
+  const whole = await createJournal(stubArea()).read();
+  ok(JSON.stringify(whole.missing) === "[]", "a journal with no hole reports none missing");
+  const handle = makeHandler({ journal: j, extensionId: "host@test", extensionOrigin: "moz-extension://0000-test/" });
+  const reply = await handle({ type: "journal/read" }, { id: "host@test", url: "moz-extension://0000-test/pages/index.html" });
+  ok(reply.ok && JSON.stringify(reply.missing) === "[2]", "the read message passes the missing list on to the page");
+  const count = await handle({ type: "journal/count" }, { id: "host@test", url: "moz-extension://0000-test/pages/index.html" });
+  ok(count.ok && count.count === 2 && JSON.stringify(count.missing) === "[2]", "the count message counts what is there and names the hole");
 }
 
 // 7. An empty journal reads as empty.
@@ -145,6 +165,11 @@ function stubArea({ failSetOnce = false } = {}) {
   ok(handle({ type: "journal/read" }, contentScript) === undefined, "a content script gets no answer for read");
   ok(handle({ type: "journal/read" }, otherExtension) === undefined, "another extension gets no answer");
   ok(handle({ type: "journal/read" }, undefined) === undefined, "a message with no sender gets no answer");
+  const longerOrigin = { id: extensionId, url: "moz-extension://0000-testX/pages/index.html" };
+  const noSlash = makeHandler({ journal: j, extensionId, extensionOrigin: "moz-extension://0000-test" });
+  ok(noSlash({ type: "journal/read" }, longerOrigin) === undefined, "a longer origin that starts with the extension's is refused, even with no trailing slash");
+  ok(handle({ type: "journal/read" }, { id: extensionId, url: "not a url" }) === undefined, "a sender address that does not parse is refused");
+  ok(handle({ type: "journal/read" }, { id: extensionId, url: "moz-extension://9999-other/pages/index.html" }) === undefined, "another moz-extension origin is refused, though URL.origin reads \"null\" for both");
   ok(handle({ type: "something/else" }, page) === undefined, "a message that is not for the journal is left to other listeners");
   ok((await j.read()).length === 1, "nothing a refused sender sent reached the journal");
 }
