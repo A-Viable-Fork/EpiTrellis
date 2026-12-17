@@ -22,3 +22,5 @@ node_modules/
 
 # The Firefox host package, built by hosts/firefox/scripts/build-xpi.mjs.
 hosts/firefox/dist/
+# Data modules for the Firefox host pages, written by hosts/firefox/scripts/package-files.mjs before a build.
+hosts/firefox/data/
