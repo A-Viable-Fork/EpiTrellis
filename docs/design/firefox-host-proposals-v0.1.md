@@ -2,7 +2,7 @@
 Type: design
 Purpose: "The personal epistemic layer's first host, a Firefox extension under hosts/firefox/: what the code establishes about the overview it was planned from, and four proposals (folder layout, slots file, contract header, conformance suite) for the operator to rule on."
 Depends on: [spec/function.md, docs/design/optional-vocabularies-v0.1.md]
-Depended on by: [docs/corpus-index.md]
+Depended on by: [docs/corpus-index.md, docs/design/geckoview-build-notes-v0.1.md]
 ---
 
 # Firefox Host: Verification and Proposals
