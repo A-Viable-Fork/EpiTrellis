@@ -28,22 +28,30 @@
   let pending = null;
   let returnFocus = null;
 
+  // The colours are the shared tokens from pages/style.css, copied here because a content script's
+  // closed shadow root cannot link the extension's stylesheet without exposing it to every page.
+  // scripts/test-capture.mjs checks that each value matches style.css in both themes.
   const CSS = `
     :host { all: initial; position: absolute; z-index: 2147483647; }
-    .wrap { font: 14px/1.4 system-ui, sans-serif; }
-    button {
+    .wrap {
       --paper: #f7f5f0; --ink: #1d1b17; --focus: #1f4fb5; --on-focus: #ffffff;
+      font: 14px/1.4 system-ui, sans-serif;
+    }
+    button {
       font: inherit; color: var(--on-focus); background: var(--focus);
       border: 2px solid var(--paper); border-radius: 0.5rem; padding: 0.45rem 0.8rem;
       min-height: 44px; cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
     }
-    button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    /* Two tones, so the ring shows on any page background: paper, then ink, then paper again. */
+    button:focus-visible {
+      outline: 3px solid var(--ink); outline-offset: 2px;
+      box-shadow: 0 0 0 7px var(--paper);
+    }
     .note { display: block; margin-top: 0.25rem; padding: 0.2rem 0.5rem; border-radius: 0.4rem;
-      color: var(--ink, #1d1b17); background: var(--paper, #f7f5f0); }
+      color: var(--ink); background: var(--paper); }
     .note:empty { display: none; }
     @media (prefers-color-scheme: dark) {
-      button { --paper: #16171a; --ink: #ecebe6; --focus: #9bbcff; --on-focus: #16171a; }
-      .note { color: #ecebe6; background: #16171a; }
+      .wrap { --paper: #16171a; --ink: #ecebe6; --focus: #9bbcff; --on-focus: #16171a; }
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   `;

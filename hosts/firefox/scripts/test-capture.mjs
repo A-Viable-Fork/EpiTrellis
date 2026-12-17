@@ -96,7 +96,7 @@ function stage() {
   class El {
     constructor(tag) { this.tag = tag; this.children = []; this.attrs = {}; this.style = {}; this.handlers = {}; this.hidden = false; this.isConnected = false; this.textContent = ""; }
     append(...kids) { for (const k of kids) { this.children.push(k); k.parent = this; } }
-    attachShadow() { this.shadow = new El("#shadow"); return this.shadow; }
+    attachShadow(init) { this.shadowInit = init; this.shadow = new El("#shadow"); return this.shadow; }
     setAttribute(k, v) { this.attrs[k] = v; }
     addEventListener(type, fn) { (this.handlers[type] ||= []).push(fn); }
     fire(type, ev = {}) { const e = { type, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, ...ev }; for (const fn of this.handlers[type] || []) fn(e); return e; }
@@ -184,6 +184,21 @@ const findHost = (s) => s.lastHost;
   ok(/prefers-reduced-motion/.test(css) && !/transition\s*:\s*(?!none\b)\S/.test(css), "no transition, and reduced motion is honored");
   ok(/:focus-visible/.test(css), "the button has a visible focus ring");
   ok(/prefers-color-scheme: dark/.test(css), "the button has a dark variant");
+  // Duet A's check: the ring is two-toned, so it shows on a page background that matches either tone.
+  const ring = css.match(/button:focus-visible\s*\{([^}]*)\}/);
+  ok(ring && /outline:[^;]*var\(--ink\)/.test(ring[1]) && /box-shadow:[^;]*var\(--paper\)/.test(ring[1]), "the focus ring has two tones, ink and paper");
+  // The button's colours are the pages' shared tokens: every hex colour sits in a custom property, and
+  // each one equals style.css's value for the same name in the same theme.
+  const sheet = readFileSync(new URL("../pages/style.css", import.meta.url), "utf8");
+  const props = (block) => Object.fromEntries([...block.matchAll(/(--[a-z-]+)\s*:\s*(#[0-9a-fA-F]{3,8})/g)].map((x) => [x[1], x[2].toLowerCase()]));
+  const pageLight = props(sheet.split("@media")[0]);
+  const pageDark = props(sheet.slice(sheet.indexOf("@media (prefers-color-scheme: dark)")).split("}")[0] + "}");
+  const [lightPart, darkPart] = css.split("@media (prefers-color-scheme: dark)");
+  const ownLight = props(lightPart), ownDark = props(darkPart.split("@media")[0]);
+  const same = (own, page) => Object.keys(own).length > 0 && Object.entries(own).every(([k, v]) => page[k] === v);
+  ok(same(ownLight, pageLight) && same(ownDark, pageDark), "the button's colour values match style.css's tokens in both themes");
+  const loose = css.replace(/--[a-z-]+\s*:\s*#[0-9a-fA-F]{3,8}/g, "");
+  ok(!/#[0-9a-fA-F]{3,8}\b|\bhsla?\(/.test(loose) && !/(?<!box-shadow:[^;]*)rgba?\(/.test(loose), "no colour outside a custom property, except the drop shadow's");
 }
 {
   const s = stage();
@@ -191,6 +206,7 @@ const findHost = (s) => s.lastHost;
   s.documentElement.append = (k) => { hostEl = k; k.isConnected = true; };
   s.select();
   const button = hostEl.shadow.children[1].children[0];
+  ok(hostEl.shadowInit && hostEl.shadowInit.mode === "closed", "the button sits in a closed shadow root");
   s.fireDoc("keydown", { altKey: true, shiftKey: true, code: "KeyJ" });
   button.fire("keydown", { key: "Escape" });
   ok(!hostEl.isConnected && s.sent.length === 0 && s.reads.text === 0, "Escape closes the button, sending and reading nothing");
