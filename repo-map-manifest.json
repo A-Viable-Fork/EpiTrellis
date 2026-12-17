@@ -41,7 +41,8 @@
     "hosts/conformance/fixtures/must-fail/undeclared-fetch": "Fetches an address its header does not declare; the Worker runner must refuse it.",
     "hosts/conformance/fixtures/must-fail/undeclared-fetch/cases": "The undeclared-fetch fixture's one case.",
     "hosts/firefox/scripts": "JavaScript tooling for the Firefox host only: the package build, the manifest check, and tests run under Node.",
-    "hosts/firefox/pages": "The Firefox host's extension pages, opened as tabs; the index lists the pages to come."
+    "hosts/firefox/pages": "The Firefox host's extension pages, opened as tabs; the index lists the pages to come.",
+    "hosts/firefox/content": "The Firefox host's content scripts: the selection capture button."
   },
   "docs": {
     "README.md": "What EpiTrellis is and how it runs.",
@@ -129,7 +130,11 @@
     "hosts/firefox/scripts/build-xpi.mjs": "Builds a reproducible .xpi with Node's own zlib and no packages.",
     "hosts/firefox/scripts/check-manifest.mjs": "Checks the manifest and package: permissions, files named, no inline script, no network call, no Worker runner.",
     "hosts/firefox/scripts/test-journal.mjs": "Tests the journal store and message handler against a storage stub that refuses overwrites.",
-    "hosts/firefox/scripts/test-build-xpi.mjs": "Builds the package twice and reads it back: reproducible, byte for byte, no tests or Worker runner inside."
+    "hosts/firefox/scripts/test-build-xpi.mjs": "Builds the package twice and reads it back: reproducible, byte for byte, no tests or Worker runner inside.",
+    "hosts/firefox/content/selection.js": "Content script: a floating button beside a text selection; reads and sends the text only when pressed.",
+    "hosts/firefox/background/capture.mjs": "The background half of selection capture: the page address through referent.mjs, one capture event appended.",
+    "hosts/firefox/scripts/test-capture.mjs": "Tests selection capture: the capture event and its senders, and the content script in a stand-in DOM.",
+    "hosts/firefox/MANUAL-TESTS.md": "Manual tests of selection capture in desktop Firefox and Firefox for Android."
   },
   "families": {
     "functions/*/LICENSE": "The function's license.",

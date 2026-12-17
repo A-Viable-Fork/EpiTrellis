@@ -76,5 +76,8 @@ jobs:
         run: node hosts/firefox/scripts/check-manifest.mjs
       - name: extension package
         run: node hosts/firefox/scripts/test-build-xpi.mjs
+      # Selection capture: the background's capture event and the content script in a stand-in DOM.
+      - name: selection capture
+        run: node hosts/firefox/scripts/test-capture.mjs
       - name: conformance, JavaScript fixtures
         run: python3 hosts/conformance/run.py --functions hosts/conformance/fixtures/functions
