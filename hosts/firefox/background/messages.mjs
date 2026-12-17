@@ -8,15 +8,26 @@
 //   makeHandler({ journal, extensionId, extensionOrigin }) -> (message, sender) -> Promise | undefined
 //
 //   { type: "journal/append", event }   -> { ok: true, seq } | { ok: false, error }
-//   { type: "journal/read" }            -> { ok: true, events }
-//   { type: "journal/count" }           -> { ok: true, count }
+//   { type: "journal/read" }            -> { ok: true, events, missing }
+//   { type: "journal/count" }           -> { ok: true, count, missing }
+//
+// missing lists the sequence numbers below the journal's head that hold no event (see journal.mjs).
+// A sender counts as one of the extension's own pages only when its id is this extension's and its
+// address has exactly the extension's origin; a prefix match alone would accept a longer origin.
 //
 // Returning undefined means "not answered here", which leaves the message to any other listener.
 
 export function fromOwnPage(sender, extensionId, extensionOrigin) {
   if (!sender || sender.id !== extensionId) return false;
-  const url = typeof sender.url === "string" ? sender.url : "";
-  return url.startsWith(extensionOrigin);
+  // Scheme and host compared directly: URL.origin is the string "null" for a scheme the parser does not
+  // know (Node treats moz-extension: that way), and "null" would then match every such address.
+  const site = (u) => { const p = new URL(u); return p.host ? `${p.protocol}//${p.host}` : null; };
+  try {
+    const own = site(extensionOrigin);
+    return own !== null && site(sender.url) === own;
+  } catch {
+    return false;
+  }
 }
 
 export function makeHandler({ journal, extensionId, extensionOrigin }) {
@@ -28,10 +39,10 @@ export function makeHandler({ journal, extensionId, extensionOrigin }) {
       return journal.append(message.event).then((seq) => ({ ok: true, seq }), fail);
     }
     if (message.type === "journal/read") {
-      return journal.read().then((events) => ({ ok: true, events }), fail);
+      return journal.read().then((events) => ({ ok: true, events, missing: events.missing || [] }), fail);
     }
     if (message.type === "journal/count") {
-      return journal.read().then((events) => ({ ok: true, count: events.length }), fail);
+      return journal.read().then((events) => ({ ok: true, count: events.length, missing: events.missing || [] }), fail);
     }
     return Promise.resolve({ ok: false, error: `unknown message type ${message.type}` });
   };

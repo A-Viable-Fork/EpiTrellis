@@ -19,6 +19,11 @@
 // Each event is a JSON object carrying "event", a non-empty string naming its type, as spec/function.md
 // requires of every line a function's journal holds. The store keeps exactly what JSON keeps of the
 // object (no functions, no undefined) and adds nothing; whoever builds the event stamps its time.
+//
+// read() returns the events in order. If a key between 1 and the head holds no event (storage lost it, or
+// a write half-failed outside this store), read skips it and names it in the array's "missing" property,
+// a list of the missing sequence numbers, so a reader can say the journal has a hole instead of hiding it.
+// "missing" is not enumerable, so the array still compares and serialises as the plain list of events.
 
 export const PREFIX = "journal/";
 export const HEAD = "journal/head";
@@ -72,15 +77,18 @@ export function createJournal(area) {
   async function read() {
     await chain;
     const head = await headOf();
-    if (head === 0) return [];
+    const withMissing = (events, missing) => Object.defineProperty(events, "missing", { value: missing });
+    if (head === 0) return withMissing([], []);
     const keys = [];
     for (let seq = 1; seq <= head; seq++) keys.push(keyOf(seq));
     const got = await area.get(keys);
     const events = [];
-    for (const key of keys) {
+    const missing = [];
+    keys.forEach((key, i) => {
       if (got && got[key] !== undefined) events.push(JSON.parse(JSON.stringify(got[key])));
-    }
-    return events;
+      else missing.push(i + 1);
+    });
+    return withMissing(events, missing);
   }
 
   return Object.freeze({ append, read });
