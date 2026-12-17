@@ -19,7 +19,7 @@
     "kernel": "The loader.",
     "hosts": "Hosts of the personal epistemic layer, one folder each (AGPL-3.0).",
     "hosts/firefox": "The Firefox host.",
-    "hosts/firefox/background": "The Firefox host's runtime code: the address function port and its test.",
+    "hosts/firefox/background": "The Firefox host's runtime code: the background script, the append-only journal store, the message handler, the address function port, and the Worker runner (not packaged).",
     "hosts/firefox/helper": "Native messaging helper: runs the functions folder for Firefox, with its test.",
     "probe": "The referent stability probe and its manual.",
     "scripts": "The verify scripts CI runs.",
@@ -40,7 +40,8 @@
     "hosts/conformance/fixtures/must-fail": "Functions whose run must fail; test-worker-runner.mjs requires the suite to name them.",
     "hosts/conformance/fixtures/must-fail/undeclared-fetch": "Fetches an address its header does not declare; the Worker runner must refuse it.",
     "hosts/conformance/fixtures/must-fail/undeclared-fetch/cases": "The undeclared-fetch fixture's one case.",
-    "hosts/firefox/scripts": "JavaScript tooling for the Firefox host only: tests run under Node."
+    "hosts/firefox/scripts": "JavaScript tooling for the Firefox host only: the package build, the manifest check, and tests run under Node.",
+    "hosts/firefox/pages": "The Firefox host's extension pages, opened as tabs; the index lists the pages to come."
   },
   "docs": {
     "README.md": "What EpiTrellis is and how it runs.",
@@ -115,7 +116,19 @@
     "hosts/conformance/adapters/worker": "The worker adapter: runs a JavaScript function in the Firefox Worker runner under node:worker_threads.",
     "hosts/firefox/background/worker-runner.js": "The Worker runner: runs one JavaScript function with no capability but a fetch the host grants by message.",
     "hosts/firefox/background/worker-host.mjs": "The host half of the Worker runner: posts the run, checks every fetch against the exact egress list.",
-    "hosts/firefox/scripts/test-worker-runner.mjs": "Tests the Worker runner under Node: output, egress, the must-fail fixture, and escapes."
+    "hosts/firefox/scripts/test-worker-runner.mjs": "Tests the Worker runner under Node: output, egress, the must-fail fixture, and escapes.",
+    "hosts/firefox/manifest.json": "The Firefox host's Manifest V3 manifest: storage and activeTab only, module background, a toolbar button.",
+    "hosts/firefox/background/background.mjs": "The background script: opens the index page from the toolbar button and answers the extension's own pages for the journal.",
+    "hosts/firefox/background/journal.mjs": "The journal store over storage.local: append and read only, one key per event, never an overwrite.",
+    "hosts/firefox/background/messages.mjs": "The background's message handler: journal append, read and count, answered only for the extension's own pages.",
+    "hosts/firefox/pages/index.html": "The index page: the journal's size and the pages to come.",
+    "hosts/firefox/pages/index.mjs": "The index page's script: asks the background how many events the journal holds.",
+    "hosts/firefox/pages/style.css": "Tokens and styles for the host's pages: both themes, reduced motion, visible focus.",
+    "hosts/firefox/scripts/package-files.mjs": "Which files go into the extension package; shared by the build and the manifest check.",
+    "hosts/firefox/scripts/build-xpi.mjs": "Builds a reproducible .xpi with Node's own zlib and no packages.",
+    "hosts/firefox/scripts/check-manifest.mjs": "Checks the manifest and package: permissions, files named, no inline script, no network call, no Worker runner.",
+    "hosts/firefox/scripts/test-journal.mjs": "Tests the journal store and message handler against a storage stub that refuses overwrites.",
+    "hosts/firefox/scripts/test-build-xpi.mjs": "Builds the package twice and reads it back: reproducible, byte for byte, no tests or Worker runner inside."
   },
   "families": {
     "functions/*/LICENSE": "The function's license.",
