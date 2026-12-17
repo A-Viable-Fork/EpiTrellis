@@ -39,14 +39,22 @@ export function dataEntries() {
   return COPIES.map(moduleFor);
 }
 
+// Writes the modules into hosts/firefox/data/, where the pages import them from. The package build calls
+// this first (scripts/package-files.mjs), so a built package and an unpacked folder carry the same bytes.
+export function writeData(host = HOST) {
+  const written = [];
+  for (const entry of dataEntries()) {
+    const target = join(host, entry.name);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, entry.data);
+    written.push(entry);
+  }
+  return written;
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes("--check");
-  for (const entry of dataEntries()) {
-    if (!check) {
-      const target = join(HOST, entry.name);
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, entry.data);
-    }
+  for (const entry of check ? dataEntries() : writeData()) {
     console.log(`${check ? "parses" : "wrote"} ${entry.name}  sha256 ${entry.sha256}`);
   }
 }

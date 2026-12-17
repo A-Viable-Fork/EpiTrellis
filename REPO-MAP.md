@@ -431,9 +431,11 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/scripts/build-xpi.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/check-manifest.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
 | `hosts/firefox/scripts/check-manifest.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/check-manifest.mjs` | names | `infra.json` |
 | `hosts/firefox/scripts/package-data.mjs` | names | `fixtures/LICENSE` |
 | `hosts/firefox/scripts/package-data.mjs` | names | `fixtures/synthetic/sorting-sentences.json` |
 | `hosts/firefox/scripts/package-data.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/package-files.mjs` | imports | `hosts/firefox/scripts/package-data.mjs` |
 | `hosts/firefox/scripts/package-files.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | imports | `hosts/firefox/scripts/build-xpi.mjs` |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
@@ -444,6 +446,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/scripts/test-journal.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-sorting.mjs` | imports | `hosts/firefox/pages/sorting-game.mjs` |
 | `hosts/firefox/scripts/test-sorting.mjs` | imports | `hosts/firefox/scripts/package-data.mjs` |
+| `hosts/firefox/scripts/test-sorting.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
 | `hosts/firefox/scripts/test-sorting.mjs` | names | `fixtures/synthetic/sorting-sentences.json` |
 | `hosts/firefox/scripts/test-sorting.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | imports | `hosts/firefox/background/worker-host.mjs` |

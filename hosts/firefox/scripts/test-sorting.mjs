@@ -11,7 +11,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { COPIES, dataEntries, ROOT } from "./package-data.mjs";
 import {
-  defaultPack, emptyRecord, keyFor, loadRecord, readPacks, sentences, sortOne, SOURCE, tally, tallyText,
+  defaultPack, emptyRecord, keyAction, keyFor, loadRecord, readPacks, sentences, sortOne, SOURCE, tally, tallyText,
 } from "../pages/sorting-game.mjs";
 
 let fails = 0;
@@ -106,6 +106,29 @@ const AT = "2026-12-16T23:59:00.000Z";
   ok(/from "\.\.\/data\/sorting-sentences\.mjs"/.test(page) && /from "\.\/sorting-game\.mjs"/.test(page), "the page imports the data module and the rules");
   ok(!/\bfetch\s*\(|XMLHttpRequest|WebSocket/.test(page), "the page makes no network call");
   ok(!/runtime\.sendMessage|journal/.test(page.replace(/\/\/.*$/gm, "")), "the page writes to storage.local only, not the journal");
+}
+
+// Keys: what each press does
+{
+  const k = (key, extra = {}) => keyAction({ key, ...extra }, 6);
+  ok(JSON.stringify(k("1")) === '{"type":"sort","index":0}' && JSON.stringify(k("6")) === '{"type":"sort","index":5}', "number keys 1 to the pack's count sort into that kind");
+  ok(k("7") === null && k("0") === null && keyAction({ key: "6" }, 5) === null, "a number past the pack's count, or 0, does nothing");
+  ok(JSON.stringify(k("ArrowLeft")) === '{"type":"move","step":-1}' && JSON.stringify(k("ArrowRight")) === '{"type":"move","step":1}', "the arrow keys move between sentences");
+  ok(k("1", { ctrlKey: true }) === null && k("ArrowRight", { altKey: true }) === null && k("2", { metaKey: true }) === null, "keys with Ctrl, Alt or Meta held do nothing");
+  ok(k("ArrowRight", { targetType: "radio" }) === null && k("1", { targetType: "radio" }) === null, "keys typed into the pack's radio buttons are left to them");
+  ok(k("a") === null && k("Enter") === null, "other keys do nothing");
+  const page = readFileSync(join(ROOT, "hosts", "firefox", "pages", "sorting.mjs"), "utf8");
+  ok(/keyAction\(/.test(page) && !/Number\(e\.key\)/.test(page), "the page takes its key handling from keyAction");
+  ok(/if \(!\$\("next"\)\.disabled\) \$\("next"\)\.focus\(\);\s*else /.test(page), "after a sort on the last sentence, focus stays on the page, not on the disabled Next button");
+}
+
+// The package carries the data module the page imports
+{
+  const { generate, packageFiles } = await import("./package-files.mjs");
+  generate();
+  ok(packageFiles().includes("data/sorting-sentences.mjs"), "the package lists data/sorting-sentences.mjs once generated");
+  const index = readFileSync(join(ROOT, "hosts", "firefox", "pages", "index.html"), "utf8");
+  ok(/<a [^>]*href="sorting\.html"/.test(index), "the index page links the sorting game");
 }
 
 console.log(fails ? `\n${fails} check(s) failed` : "\nsorting tests pass");

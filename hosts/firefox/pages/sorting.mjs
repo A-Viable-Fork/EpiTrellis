@@ -6,7 +6,7 @@
 // build writes from fixtures/synthetic/sorting-sentences.json (scripts/package-data.mjs).
 
 import fixture from "../data/sorting-sentences.mjs";
-import { defaultPack, keyFor, loadRecord, readPacks, sentences, sortOne, tally, tallyText } from "./sorting-game.mjs";
+import { defaultPack, keyAction, keyFor, loadRecord, readPacks, sentences, sortOne, tally, tallyText } from "./sorting-game.mjs";
 
 const $ = (id) => document.getElementById(id);
 const items = sentences(fixture);
@@ -66,7 +66,10 @@ async function choose(label) {
   sortedHere.add(item.id);
   await browser.storage.local.set({ [keyFor(pack)]: record });
   draw();
-  $("next").focus();
+  // Next is disabled on the last sentence, and focus on a disabled button drops to the page body, so
+  // there the focus stays on the kind just chosen.
+  if (!$("next").disabled) $("next").focus();
+  else ($("labels").querySelector('[aria-pressed="true"]') || $("sentence")).focus();
 }
 
 function move(step) {
@@ -95,12 +98,11 @@ function drawPacks() {
 $("prev").addEventListener("click", () => move(-1));
 $("next").addEventListener("click", () => move(1));
 document.addEventListener("keydown", (e) => {
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.target && e.target.type === "radio") return;
-  const n = Number(e.key);
-  if (Number.isInteger(n) && n >= 1 && n <= labelsOf().length) { e.preventDefault(); choose(labelsOf()[n - 1]); return; }
-  if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
-  if (e.key === "ArrowRight") { e.preventDefault(); move(1); }
+  const action = keyAction({ key: e.key, altKey: e.altKey, ctrlKey: e.ctrlKey, metaKey: e.metaKey, targetType: e.target && e.target.type }, labelsOf().length);
+  if (!action) return;
+  e.preventDefault();
+  if (action.type === "sort") choose(labelsOf()[action.index]);
+  else move(action.step);
 });
 
 drawPacks();

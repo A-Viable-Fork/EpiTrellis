@@ -91,3 +91,20 @@ export function tallyText({ sorted, same, own }) {
   return `${n(sorted, "sentence", "sentences")} sorted here; ${n(same, "matches", "match")} the file's label. ` +
     `${n(own, "sentence carries", "sentences carry")} your own reading, kept as your choice.`;
 }
+
+// What a key press does on the page, decided here so Node can test it: a number from 1 to the pack's
+// count sorts into that kind, the left and right arrow keys move, and anything with Alt, Ctrl or Meta held,
+// or typed into a radio button (where the arrows change the pack), does nothing.
+//   keyAction({ key, altKey, ctrlKey, metaKey, targetType }, labelCount)
+//     -> { type: "sort", index } | { type: "move", step } | null
+export function keyAction(e, labelCount) {
+  if (!e || e.altKey || e.ctrlKey || e.metaKey) return null;
+  if (e.targetType === "radio") return null;
+  if (/^[1-9]$/.test(e.key)) {
+    const n = Number(e.key);
+    return n <= labelCount ? { type: "sort", index: n - 1 } : null;
+  }
+  if (e.key === "ArrowLeft") return { type: "move", step: -1 };
+  if (e.key === "ArrowRight") return { type: "move", step: 1 };
+  return null;
+}
