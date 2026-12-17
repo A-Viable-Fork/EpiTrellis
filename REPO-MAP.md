@@ -43,10 +43,10 @@
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch` | Fetches an address its header does not declare; the Worker runner must refuse it. |
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases` | The undeclared-fetch fixture's one case. |
 | `hosts/firefox` | The Firefox host. |
-| `hosts/firefox/background` | The Firefox host's runtime code: the address function port and its test. |
+| `hosts/firefox/background` | The Firefox host's runtime code: the background script, the append-only journal store, the message handler, the address function port, and the Worker runner (not packaged). |
 | `hosts/firefox/helper` | Native messaging helper: runs the functions folder for Firefox, with its test. |
-| `hosts/firefox/pages` | The extension's own pages, opened as tabs; each page's rules sit in a module with no browser calls so Node can test them. |
-| `hosts/firefox/scripts` | JavaScript tooling for the Firefox host only: tests run under Node. |
+| `hosts/firefox/pages` | The Firefox host's extension pages, opened as tabs; the index lists the pages to come. |
+| `hosts/firefox/scripts` | JavaScript tooling for the Firefox host only: the package build, the manifest check, and tests run under Node. |
 | `hosts/firefox/vendor` | Files from outside this repository carried in the add-on, each pinned by repository, full commit, command and SHA-256 in lock.json. |
 | `kernel` | The loader. |
 | `probe` | The referent stability probe and its manual. |
@@ -106,6 +106,9 @@
 | `functions/concentration/vendor/src/concentration.py` | The vendored concentration diagnostic, deterministic. |
 | `functions/concentration/vendor/src/warrant.py` | The vendored warrant numbers. |
 | `hosts/conformance/run.py` | Runs each function's cases through every adapter its header names, plus identity and tolerance checks per adapter. |
+| `hosts/firefox/background/background.mjs` | The background script: opens the index page from the toolbar button and answers the extension's own pages for the journal. |
+| `hosts/firefox/background/journal.mjs` | The journal store over storage.local: append and read only, one key per event, never an overwrite. |
+| `hosts/firefox/background/messages.mjs` | The background's message handler: journal append, read and count, answered only for the extension's own pages. |
 | `hosts/firefox/background/referent.mjs` | JavaScript port of referent_key and capability_reason, matching Python 3.11. |
 | `hosts/firefox/background/referent.test.mjs` | Plain Node test of the JavaScript port against both parity fixtures. |
 | `hosts/firefox/background/worker-host.mjs` | The host half of the Worker runner: posts the run, checks every fetch against the exact egress list. |
@@ -116,9 +119,15 @@
 | `hosts/firefox/pages/contracts-model.mjs` | The Contracts page's rules: binding event builders, the fold that says which function fills each slot, and how egress is stated per runtime. |
 | `hosts/firefox/pages/contracts.mjs` | Draws the Contracts page from the packaged slots and function list and the journal's binding events; writes only by asking the background to append. |
 | `hosts/firefox/pages/eggs.mjs` | Draws the eggs case page from the packaged case; reads only. |
+| `hosts/firefox/pages/index.mjs` | The index page's script: asks the background how many events the journal holds. |
+| `hosts/firefox/scripts/build-xpi.mjs` | Builds a reproducible .xpi with Node's own zlib and no packages. |
+| `hosts/firefox/scripts/check-manifest.mjs` | Checks the manifest and package: permissions, files named, no inline script, no network call, no Worker runner. |
 | `hosts/firefox/scripts/contract-header.mjs` | A copy of kernel/loader.py's contract header reader for the package build, held to the Python one by test-contracts.mjs. |
 | `hosts/firefox/scripts/package-contracts.mjs` | Builds the data modules for the Contracts and eggs pages: the slots file, every function with its hash and header, and the case once the lock vouches for it. |
+| `hosts/firefox/scripts/package-files.mjs` | Which files go into the extension package; shared by the build and the manifest check. |
+| `hosts/firefox/scripts/test-build-xpi.mjs` | Builds the package twice and reads it back: reproducible, byte for byte, no tests or Worker runner inside. |
 | `hosts/firefox/scripts/test-contracts.mjs` | Checks the header reader against Python, the function list against the loader, the binding fold, the vendor lock, the case reader and the pages' limits. |
+| `hosts/firefox/scripts/test-journal.mjs` | Tests the journal store and message handler against a storage stub that refuses overwrites. |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | Tests the Worker runner under Node: output, egress, the must-fail fixture, and escapes. |
 | `hosts/firefox/scripts/vendor-lock.mjs` | Holds vendor/ to lock.json, and with --from regenerates a vendored file in a local clone at the pinned commit to compare. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
@@ -164,6 +173,7 @@
 | `docs/departure-from-epistack.md` | Where and why this repository departs from EpiStack. |
 | `docs/design/firefox-constraints-notes-v0.1.md` | Reference: Firefox constraints for a browser host. |
 | `docs/design/firefox-host-proposals-v0.1.md` | Design: the Firefox host, verification and proposals for ruling. |
+| `docs/design/geckoview-build-notes-v0.1.md` | Reference: embedding GeckoView in the Android app without Gradle. |
 | `docs/design/optional-vocabularies-v0.1.md` | Design: optional vocabularies. |
 | `docs/design/pocket-revised-v0.2.md` | Design: the pocket, revised. |
 | `docs/design/workflow-spec-v0.1.md` | Design: the workflow specification. |
@@ -219,10 +229,13 @@
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases/fixture.in.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases/fixture.out.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/run` | A synthetic JavaScript fixture function, with its contract header. |
+| `hosts/firefox/manifest.json` | The Firefox host's Manifest V3 manifest: storage and activeTab only, module background, a toolbar button. |
 | `hosts/firefox/pages/contracts.css` | Layout for the Contracts page over the shared tokens. |
 | `hosts/firefox/pages/contracts.html` | The Contracts page: every slot, the function filling it with its hash and declared header, and Replace and Roll back buttons that only append a binding event to the journal. |
 | `hosts/firefox/pages/eggs.css` | Layout for the eggs case page over the shared tokens. |
 | `hosts/firefox/pages/eggs.html` | The preloaded eggs case: epistack's claims grouped by kind, each with the grade epistack's kernel earned for it, filterable by store. |
+| `hosts/firefox/pages/index.html` | The index page: the journal's size and the pages to come. |
+| `hosts/firefox/pages/style.css` | Tokens and styles for the host's pages: both themes, reduced motion, visible focus. |
 | `hosts/firefox/vendor/LICENSE` | Says that each vendored file keeps its own license, named in lock.json; the eggs case is CC-BY-4.0 from epistack. |
 | `hosts/firefox/vendor/epistack-eggs.ndjson` | The eggs worked case as epistack's build/export-ndjson.mjs prints it at the commit lock.json pins; not edited here. |
 | `hosts/firefox/vendor/lock.json` | Pins each vendored file: source repository, full commit, the command run there, format, SHA-256, size and license. |
@@ -273,6 +286,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/corpus-index.md` | names | `docs/departure-from-epistack.md` |
 | `docs/corpus-index.md` | names | `docs/design/firefox-constraints-notes-v0.1.md` |
 | `docs/corpus-index.md` | names | `docs/design/firefox-host-proposals-v0.1.md` |
+| `docs/corpus-index.md` | names | `docs/design/geckoview-build-notes-v0.1.md` |
 | `docs/corpus-index.md` | names | `docs/design/optional-vocabularies-v0.1.md` |
 | `docs/corpus-index.md` | names | `docs/design/pocket-revised-v0.2.md` |
 | `docs/corpus-index.md` | names | `docs/design/workflow-spec-v0.1.md` |
@@ -316,6 +330,8 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `probe/probe.py` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `spec/function.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `vocabularies/slots/slots-v0.json` |
+| `docs/design/geckoview-build-notes-v0.1.md` | names | `docs/corpus-index.md` |
+| `docs/design/geckoview-build-notes-v0.1.md` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `CLAUDE.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `docs/corpus-index.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `docs/departure-from-epistack.md` |
@@ -395,6 +411,13 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/conformance/run.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `hosts/conformance/run.py` | names | `kernel/loader.py` |
 | `hosts/conformance/run.py` | names | `scripts/verify-functions.py` |
+| `hosts/firefox/background/background.mjs` | imports | `hosts/firefox/background/journal.mjs` |
+| `hosts/firefox/background/background.mjs` | imports | `hosts/firefox/background/messages.mjs` |
+| `hosts/firefox/background/background.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/background/journal.mjs` | names | `CLAUDE.md` |
+| `hosts/firefox/background/journal.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/background/journal.mjs` | names | `spec/function.md` |
+| `hosts/firefox/background/messages.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/background/referent.mjs` | names | `fixtures/synthetic/normalization.json` |
 | `hosts/firefox/background/referent.mjs` | names | `probe/probe.py` |
 | `hosts/firefox/background/referent.test.mjs` | imports | `hosts/firefox/background/referent.mjs` |
@@ -415,6 +438,11 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/pages/contracts.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/pages/eggs.mjs` | imports | `hosts/firefox/pages/case-reader.mjs` |
 | `hosts/firefox/pages/eggs.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/pages/index.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/build-xpi.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
+| `hosts/firefox/scripts/build-xpi.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/check-manifest.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
+| `hosts/firefox/scripts/check-manifest.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/contract-header.mjs` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `hosts/firefox/scripts/contract-header.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/contract-header.mjs` | names | `kernel/loader.py` |
@@ -425,6 +453,10 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/scripts/package-contracts.mjs` | names | `LICENSE` |
 | `hosts/firefox/scripts/package-contracts.mjs` | names | `scripts/verify-slots.py` |
 | `hosts/firefox/scripts/package-contracts.mjs` | names | `vocabularies/slots/slots-v0.json` |
+| `hosts/firefox/scripts/package-files.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/test-build-xpi.mjs` | imports | `hosts/firefox/scripts/build-xpi.mjs` |
+| `hosts/firefox/scripts/test-build-xpi.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
+| `hosts/firefox/scripts/test-build-xpi.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/pages/case-reader.mjs` |
 | `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/pages/contracts-model.mjs` |
 | `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/scripts/contract-header.mjs` |
@@ -433,6 +465,10 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/scripts/test-contracts.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-contracts.mjs` | names | `kernel/loader.py` |
 | `hosts/firefox/scripts/test-contracts.mjs` | names | `LICENSE` |
+| `hosts/firefox/scripts/test-journal.mjs` | imports | `hosts/firefox/background/journal.mjs` |
+| `hosts/firefox/scripts/test-journal.mjs` | imports | `hosts/firefox/background/messages.mjs` |
+| `hosts/firefox/scripts/test-journal.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
+| `hosts/firefox/scripts/test-journal.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | imports | `hosts/firefox/background/worker-host.mjs` |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | names | `hosts/firefox/background/worker-runner.js` |
 | `hosts/firefox/scripts/vendor-lock.mjs` | names | `hosts/LICENSE` |
