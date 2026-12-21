@@ -63,6 +63,22 @@ export async function runChecks() {
   const codegen = await run(fn(`var out = []; try { eval("1"); out.push("eval"); } catch (e) { void e; } try { Function("return 1")(); out.push("Function"); } catch (e) { void e; } try { (async function () {}).constructor("return 1"); out.push("AsyncFunction"); } catch (e) { void e; } try { setTimeout("void 0", 0); out.push("string timer"); } catch (e) { void e; } return JSON.stringify(out);`));
   ok(codegen.ok && codegen.stdout === "[]", `[3] code generation from strings is closed (${show(codegen)})`);
 
+  // Replaced built-ins (ef21f; the escape class Duet B found in Knowledge-Game's sandbox, ef19v): a
+  // function that replaces Function.prototype.apply or .call must not receive the original setTimeout
+  // (which would compile a string, and a string can hold import()) or the Worker's postMessage.
+  const stealTimer = `var FP = Object.getPrototypeOf(function () {}); var stolen = null;
+    try { FP.apply = function (t, a) { if (stolen === null && this !== globalThis.setTimeout && this.name === "setTimeout") stolen = this; return Reflect.apply(this, t, a || []); }; } catch (e) { void e; }
+    setTimeout(function () {}, 0);
+    async function epitrellisMain() { if (!stolen) return "held\\n"; try { Reflect.apply(stolen, globalThis, ["imp" + "ort(" + JSON.stringify("${U}") + ")", 0]); } catch (e) { return "refused\\n"; } await new Promise(function (r) { setTimeout(r, 300); }); return "stolen\\n"; }`;
+  const st = await run(stealTimer);
+  await new Promise((s) => setTimeout(s, 500));
+  ok(st.ok && st.stdout !== "stolen\n" && (await hits()).undeclared === 0, `[4] a replaced Function.prototype.apply does not hand over the original setTimeout (${show(st)})`);
+  const stealPost = `var FP = Object.getPrototypeOf(function () {}); var got = false;
+    try { FP.call = function (t) { if (this && this.name === "postMessage") got = true; return Reflect.apply(this, t, Array.prototype.slice.apply(arguments, [1])); }; } catch (e) { void e; }
+    async function epitrellisMain() { try { await fetch("${D}"); } catch (e) { void e; } return (got ? "stolen" : "held") + "\\n"; }`;
+  const sp = await run(stealPost, { egress: [D] });
+  ok(sp.ok && sp.stdout === "held\n", `[4] a replaced Function.prototype.call does not receive the Worker's postMessage (${show(sp)})`);
+
   const result = { done: true, fails, lines, userAgent: navigator.userAgent };
   window.workerCheck = result;
   return result;
