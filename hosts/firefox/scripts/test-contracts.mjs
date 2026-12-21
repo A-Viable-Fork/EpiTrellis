@@ -6,7 +6,7 @@
 //   the slots reader and the function list against kernel/loader.py's discover;
 //   the binding events and how they fold into what fills each slot;
 //   the vendor lock: it vouches for vendor/ as it is, and refuses a changed byte, a missing or an extra file;
-//   the case reader on the vendored eggs case, every grade copied unchanged;
+//   the case reader on the vendored eggs case, every grade copied unchanged, and the eggs page run on a stand-in DOM;
 //   the built modules, and that the pages make no network call and write only by appending to the journal.
 // Run: node hosts/firefox/scripts/test-contracts.mjs
 
@@ -189,7 +189,41 @@ for (const n of ["contracts.html", "eggs.html"]) {
 const eggCase = readCase(raw);
 ok(eggCase.claims.length > 0 && eggCase.claims.every((c) => claimMeta(c) === `Earned grade: ${c.earned_grade} \u00b7 store ${c.store}`),
   "every claim's line under its statement shows its own earned grade and store");
-ok(/claimMeta\(c\)/.test(src("eggs.mjs")) && !/earned_grade/.test(src("eggs.mjs")), "the eggs page draws the grade line only through claimMeta");
+// The eggs page itself, run on a small stand-in DOM written here (queue job ef29f, replacing a check that the page's
+// source never spells the field's name): every grade line it draws, in every store view and again after them, is
+// the grade epistack printed.
+{
+  class Node {
+    constructor(tag) { Object.assign(this, { tagName: tag, children: [], attrs: {}, listeners: {}, textContent: "", className: "", checked: false }); }
+    setAttribute(k, v) { this.attrs[k] = String(v); }
+    addEventListener(t, f) { (this.listeners[t] ||= []).push(f); }
+    append(...xs) { for (const x of xs) this.children.push(x); }
+    replaceChildren() { this.children = []; }
+    all() { return [this, ...this.children.flatMap((c) => (c instanceof Node ? c.all() : []))]; }
+  }
+  const byId = Object.fromEntries(["stores", "count", "kinds", "source"].map((id) => [id, new Node("div")]));
+  globalThis.document = { getElementById: (id) => byId[id] || null, createElement: (t) => new Node(t), createTextNode: (t) => t };
+  const page = src("eggs.mjs")
+    .replace('"../data/epistack-eggs.mjs"', JSON.stringify(pathToFileURL(join(tmp, "data", "epistack-eggs.mjs")).href))
+    .replace('"./case-reader.mjs"', JSON.stringify(pathToFileURL(join(HOST, "pages", "case-reader.mjs")).href));
+  await import(`data:text/javascript;base64,${Buffer.from(page).toString("base64")}`);
+  const line = (c) => `Earned grade: ${c.earned_grade} \u00b7 store ${c.store}`;
+  const drawn = () => byId.kinds.all().filter((n) => n.className === "meta").map((n) => n.textContent).sort();
+  const want = (store) => rawClaims.filter((c) => store === "all" || c.store === store).map(line).sort();
+  const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  const radios = byId.stores.all().filter((n) => n.tagName === "input");
+  const before = drawn();
+  ok(before.length === rawClaims.length && same(before, want("all")), "the eggs page, run, draws every claim's grade line as epistack printed it");
+  let views = 0;
+  for (const r of radios) {
+    r.checked = true;
+    for (const f of r.listeners.change || []) f();
+    if (same(drawn(), want(r.attrs.value))) views++;
+  }
+  ok(radios.length === 4 && views === radios.length, "each store view draws the grades of that store's claims unchanged");
+  for (const f of radios[0].listeners.change || []) f(); // back to all stores
+  ok(same(drawn(), want("all")) && same(drawn(), before), "after every view, the all-stores view draws the same grades as at first");
+}
 generate();
 const packaged = packageFiles().map((f) => f.name ?? f);
 ok(["data/contracts.mjs", "data/epistack-eggs.mjs"].every((n) => packaged.includes(n)), "the add-on package lists both data modules after generate()");
