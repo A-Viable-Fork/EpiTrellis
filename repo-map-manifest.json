@@ -41,7 +41,8 @@
     "hosts/conformance/fixtures/must-fail/undeclared-fetch": "Fetches an address its header does not declare; the Worker runner must refuse it.",
     "hosts/conformance/fixtures/must-fail/undeclared-fetch/cases": "The undeclared-fetch fixture's one case.",
     "hosts/firefox/scripts": "JavaScript tooling for the Firefox host only: the package build, the manifest check, and tests run under Node.",
-    "hosts/firefox/pages": "The Firefox host's extension pages, opened as tabs; the index lists the pages to come."
+    "hosts/firefox/pages": "The Firefox host's extension pages, opened as tabs; the index lists the pages to come.",
+    "hosts/firefox/vendor": "Files from outside this repository carried in the add-on, each pinned by repository, full commit, command and SHA-256 in lock.json."
   },
   "docs": {
     "README.md": "What EpiTrellis is and how it runs.",
@@ -135,7 +136,22 @@
     "hosts/firefox/pages/sorting-game.mjs": "The sorting game's rules: packs, the default pack, one sort, the saved shape, and a count that grades nothing.",
     "hosts/firefox/pages/sorting.css": "Layout for the sorting game; colors from the pages' shared tokens.",
     "hosts/firefox/scripts/package-data.mjs": "Turns repository data the pages read into JavaScript modules for the package, each naming its source's SHA-256.",
-    "hosts/firefox/scripts/test-sorting.mjs": "Tests the sorting game's rules and saved shape against the synthetic sentences, and its data module."
+    "hosts/firefox/scripts/test-sorting.mjs": "Tests the sorting game's rules and saved shape against the synthetic sentences, and its data module.",
+    "hosts/firefox/pages/contracts.html": "The Contracts page: every slot, the function filling it with its hash and declared header, and Replace and Roll back buttons that only append a binding event to the journal.",
+    "hosts/firefox/pages/contracts.mjs": "Draws the Contracts page from the packaged slots and function list and the journal's binding events; writes only by asking the background to append.",
+    "hosts/firefox/pages/contracts-model.mjs": "The Contracts page's rules: binding event builders, the fold that says which function fills each slot, and how egress is stated per runtime.",
+    "hosts/firefox/pages/contracts.css": "Layout for the Contracts page over the shared tokens.",
+    "hosts/firefox/pages/eggs.html": "The preloaded eggs case: epistack's claims grouped by kind, each with the grade epistack's kernel earned for it, filterable by store.",
+    "hosts/firefox/pages/eggs.mjs": "Draws the eggs case page from the packaged case; reads only.",
+    "hosts/firefox/pages/case-reader.mjs": "Reads a case in epistack's newline-delimited export format, refusing another format version and computing no grade.",
+    "hosts/firefox/pages/eggs.css": "Layout for the eggs case page over the shared tokens.",
+    "hosts/firefox/vendor/lock.json": "Pins each vendored file: source repository, full commit, the command run there, format, SHA-256, size and license.",
+    "hosts/firefox/vendor/LICENSE": "Says that each vendored file keeps its own license, named in lock.json; the eggs case is CC-BY-4.0 from epistack.",
+    "hosts/firefox/scripts/contract-header.mjs": "A copy of kernel/loader.py's contract header reader for the package build, held to the Python one by test-contracts.mjs.",
+    "hosts/firefox/scripts/vendor-lock.mjs": "Holds vendor/ to lock.json, and with --from regenerates a vendored file in a local clone at the pinned commit to compare.",
+    "hosts/firefox/scripts/package-contracts.mjs": "Builds the data modules for the Contracts and eggs pages: the slots file, every function with its hash and header, and the case once the lock vouches for it.",
+    "hosts/firefox/scripts/test-contracts.mjs": "Checks the header reader against Python, the function list against the loader, the binding fold, the vendor lock, the case reader and the pages' limits.",
+    "hosts/firefox/vendor/epistack-eggs.ndjson": "The eggs worked case as epistack's build/export-ndjson.mjs prints it at the commit lock.json pins; not edited here."
   },
   "families": {
     "functions/*/LICENSE": "The function's license.",

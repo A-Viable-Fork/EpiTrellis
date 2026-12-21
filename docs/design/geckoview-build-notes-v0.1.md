@@ -21,6 +21,11 @@ reports on the platform rather than the platform's own page or code),
 **inferred** (a reading of read text, with the step named), or **unknown**.
 Where the fetch tool served a stored copy, the copy's own date is given too.
 
+**Corrected, 2026-12-21, by Claude Duet B (queue job ef22f),** after Duet A's
+check (queue job ef22v): the web-extensions page quoted as the check read it,
+bug 1759727's figures dated from its log, and the build script's dx fallback
+named. The earlier wording is in this file's history.
+
 No GeckoView artifact was downloaded for these notes. This session's network
 could not reach Mozilla's Maven repository (maven.mozilla.org refused the
 connection), so every figure about the current artifacts comes from pages that
@@ -52,12 +57,11 @@ describe them, and their current sizes are unknown.
   in the guide attached there, the arm64-v8a AAR was 60,624,426 bytes, and the
   combined all-CPU AAR that the guide builds held `classes.jar` (about 1.5 MB),
   `assets/omni.ja` (about 3.8 MB) and, per CPU, `jni/<abi>/libxul.so` (about
-  126 MB uncompressed for arm64-v8a). Dating and attribution corrected from Duet
-  A's check of these notes (2026-12-17, not re-read here, because this session's
-  fetch tool shows the bug page but not its attachment): the guide's file names
-  carry build stamps from March 2022 (GeckoView version 100), and the three
-  inner sizes come from the combined output AAR, not the arm64-v8a one. So the
-  figures describe GeckoView as of March 2022, and the current sizes are unknown. Read 2026-12-16, GeckoView's library build file
+  126 MB uncompressed for arm64-v8a). The bug's log dates those figures to
+  2022-03-10, GeckoView 100, so the current sizes are unknown. Both the dating
+  and the attribution of the three inner sizes to the combined AAR, not the
+  arm64-v8a one, come from Duet A's check of these notes (queue job ef22v) and
+  were not re-read here. Read 2026-12-16, GeckoView's library build file
   (https://searchfox.org/firefox-main/source/mobile/android/geckoview/build.gradle):
   the assets folder "should contain only `omni.ja`" and native libraries come
   from the build's `dist/geckoview/lib`.
@@ -75,7 +79,9 @@ describe them, and their current sizes are unknown.
 The phone build this would extend is the APK build script of
 A-Viable-Fork/Trellising_App, build-apk.mjs in its scripts folder (read
 2026-12-16 at commit e956d97). It runs javac with
-`--release 8` against `android.jar`, d8 with `--min-api 29`, the older `aapt`
+`--release 8` against `android.jar`, d8 with `--min-api 29` (or, where d8 is
+missing, `dalvik-exchange` or `dx` with `--min-sdk-version=26`; read
+2026-12-21 at e956d97, lines 70 to 72 and 95 to 96), the older `aapt`
 (not `aapt2`) to package the manifest, resources and assets, `aapt add` for
 `classes.dex`, `zipalign -f 4`, and `apksigner sign` then `verify`. It has no
 step for native libraries, a second dex input, library resources or a manifest
@@ -157,7 +163,8 @@ https://raw.githubusercontent.com/mozilla-firefox/firefox/main/mobile/android/do
   (or `installBuiltIn`), giving the location and the extension's id.
 - **Permissions.** `geckoViewAddons` is required for the messaging APIs;
   `nativeMessagingFromContent` lets content scripts use them too, and the page
-  says it is "available only to privileged extensions, such as built-in ones"
+  says it is "only available to privileged extensions such as built-in
+  extensions" (the page's wording as the check, queue job ef22v, read it)
   and advises against it unless content scripts must talk to the app directly.
   The page's example manifest also lists `nativeMessaging`.
 - **Extension side.** One-off messages:

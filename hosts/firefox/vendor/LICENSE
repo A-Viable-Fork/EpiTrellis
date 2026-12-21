@@ -1,0 +1,8 @@
+Files in this folder come from outside this repository. Each one's source, pinned
+commit, SHA-256 and license are recorded in lock.json beside it, and that license,
+not hosts/LICENSE, covers the file.
+
+epistack-eggs.ndjson: the eggs worked case from A-Viable-Fork/epistack, printed by
+its build/export-ndjson.mjs. The case data comes from epistack's corpora/eggs and is
+licensed CC-BY-4.0 (text in LICENSE-CC-BY.txt at this repository's root; attribution:
+A-Viable-Fork/epistack). Quoted third-party text inside it stays its authors'.
