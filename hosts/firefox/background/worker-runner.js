@@ -63,8 +63,11 @@
   var makeFunction = g.Function;
   var ResponseCtor = g.Response;
   var PromiseCtor = g.Promise;
-  var post = port ? function (m) { port.postMessage(m); } : (function (pm) { return function (m) { pm.call(g, m); }; })(g.postMessage);
-  var listen = port ? function (h) { port.on("message", h); } : (function (add) { return function (h) { add.call(g, "message", function (e) { h(e.data); }); }; })(g.addEventListener);
+  // The runner's own calls never go through Function.prototype.apply or .call once a function exists:
+  // it may replace them and receive the original timer or postMessage (ef21f; Knowledge-Game ef19v).
+  var rApply = Reflect.apply;
+  var post = port ? function (m) { port.postMessage(m); } : (function (pm) { return function (m) { rApply(pm, g, [m]); }; })(g.postMessage);
+  var listen = port ? function (h) { port.on("message", h); } : (function (add) { return function (h) { rApply(add, g, ["message", function (e) { h(e.data); }]); }; })(g.addEventListener);
   var egress = null;
   var pending = {};
   var nextId = 1;
@@ -90,7 +93,8 @@
   function routedFetch(url, init) {
     var u = String(url);
     if (!egress || egress.length === 0) { throw new Error("worker-runner: fetch is not available (no egress declared)"); }
-    if (egress.indexOf(u) === -1) { throw new Error("worker-runner: destination not declared: " + u); }
+    var listed = false; for (var ei = 0; ei < egress.length; ei++) { if (egress[ei] === u) { listed = true; break; } }
+    if (!listed) { throw new Error("worker-runner: destination not declared: " + u); }
     var i = init || {};
     var req = { kind: "fetch", id: nextId++, url: u, init: { method: i.method, headers: plainHeaders(i.headers), body: typeof i.body === "string" ? i.body : undefined } };
     return new PromiseCtor(function (resolve, reject) {
@@ -132,7 +136,7 @@
     ["setTimeout", "setInterval"].forEach(function (name) {
       var orig = g[name];
       if (typeof orig !== "function") return;
-      pin(g, name, function (fn) { if (typeof fn !== "function") { throw new Error("worker-runner: " + name + " with a string is not available"); } return orig.apply(g, arguments); });
+      pin(g, name, function (fn) { if (typeof fn !== "function") { throw new Error("worker-runner: " + name + " with a string is not available"); } return rApply(orig, g, arguments); });
     });
   }
   function fail(err) { post({ kind: "done", ok: false, error: String((err && err.message) || err) }); }
