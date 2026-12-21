@@ -190,6 +190,11 @@ the selection-menu file's use of `mozcaretstatechanged` is restated; the Worker
 placement is marked as an inference; and the forum reply is no longer
 attributed to a person. The earlier wording is in this file's history.
 
+**Corrected again, 2026-12-21, by Claude Duet B (queue job ef20g),** after Duet
+A's check ef20fv: the five taps that unlock the debug menu leave bug 1880777's
+unknown list, since the owner's phone test read them, and only "under Settings >
+Advanced" stays unknown; the gloss after the two-factor quote is marked inferred.
+
 These four questions came from queue job ef20 in the coordination ledger, which
 asked for research behind the "Firefox for Android" section of the Firefox host
 verification and proposals (A-Viable-Fork/EpiTrellis draft pull request 17).
@@ -219,9 +224,9 @@ answers that rest on one are marked inferred.
   resolved fixed status are secondary, read in bug 1876869's related-bugs list;
   the bug itself was not opened by the check (queue job ef20v), since no search
   led to it. Unknown until it is read: that the fix shipped in Firefox 133, that
-  the option sits under Settings > Advanced once the debug menu is unlocked
-  (tap the logo five times on the About Firefox page), and that Android below 10
-  takes ZIP files only. Read 2026-12-16, bug 1876869
+  the option sits under Settings > Advanced once the debug menu is unlocked, and
+  that Android below 10 takes ZIP files only. The unlock itself (tap the logo five
+  times on the About Firefox page) is read, by the owner's phone test below. Read 2026-12-16, bug 1876869
   (https://bugzilla.mozilla.org/show_bug.cgi?id=1876869): reproduced on Nightly
   124. Which channels show the option is not stated in either bug. Read
   2026-12-16, a test on the owner's Android phone, reported in the project's
@@ -272,8 +277,8 @@ answers that rest on one are marked inferred.
   public code repository"; whoever holds the secret "can make API requests on
   behalf of your user account". Read 2026-12-16, Mozilla Add-ons blog,
   2021-03-11 (https://blog.mozilla.org/addons/2021/03/11/two-factor-authentication-required-for-extension-developers):
-  developers must turn on two-factor sign-in "for their Firefox Accounts", the
-  accounts they sign in to addons.mozilla.org with, while uploads through the external API are not asked for
+  developers must turn on two-factor sign-in "for their Firefox Accounts"
+  (inferred: the accounts they sign in to addons.mozilla.org with), while uploads through the external API are not asked for
   the second factor.
 - **From Termux.** Read 2026-12-16, termux/termux-packages at commit 8ea4558
   (2026-12-16), `packages/nodejs/build.sh` and `packages/nodejs-lts/build.sh`:
