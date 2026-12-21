@@ -3,7 +3,7 @@
 //
 // Tests the sorting game's rules (pages/sorting-game.mjs) and its data module (scripts/package-data.mjs)
 // against fixtures/synthetic/sorting-sentences.json, with no browser and no packages: which pack is the
-// default, how a sort is counted, the exact shape saved to storage.local, and that nothing reads as a grade.
+// default, how a sort is counted, the exact shape saved to storage.local, and that nothing reads as a grade; and it drives the page itself on a small stand-in DOM to read where focus goes.
 //
 //   node hosts/firefox/scripts/test-sorting.mjs      exits non-zero naming each failure
 
@@ -119,7 +119,58 @@ const AT = "2026-12-16T23:59:00.000Z";
   ok(k("a") === null && k("Enter") === null, "other keys do nothing");
   const page = readFileSync(join(ROOT, "hosts", "firefox", "pages", "sorting.mjs"), "utf8");
   ok(/keyAction\(/.test(page) && !/Number\(e\.key\)/.test(page), "the page takes its key handling from keyAction");
-  ok(/if \(!\$\("next"\)\.disabled\) \$\("next"\)\.focus\(\);\s*else /.test(page), "after a sort on the last sentence, focus stays on the page, not on the disabled Next button");
+}
+
+// Focus after a sort, read by driving the page (queue job ef29f, replacing a check of the page's source text).
+// A small stand-in DOM, written here, holds only what sorting.mjs touches; focusing a disabled element leaves focus
+// on the body, as a browser does.
+async function drivePage() {
+  const doc = { activeElement: null, listeners: {} };
+  const body = { id: "body" };
+  class El {
+    constructor(tag, id) { Object.assign(this, { tagName: tag, id, children: [], attrs: {}, listeners: {}, disabled: false, textContent: "" }); }
+    setAttribute(k, v) { this.attrs[k] = String(v); }
+    getAttribute(k) { return this.attrs[k] ?? null; }
+    addEventListener(t, f) { (this.listeners[t] ||= []).push(f); }
+    async click() { if (this.disabled) return; for (const f of this.listeners.click || []) await f({ target: this }); }
+    focus() { doc.activeElement = this.disabled ? body : this; }
+    append(...xs) { for (const x of xs) if (typeof x === "object") this.children.push(x); }
+    replaceChildren() { this.children = []; }
+    querySelector(sel) {
+      const m = sel.match(/^\[([\w-]+)="([^"]*)"\]$/);
+      return this.children.find((c) => m && c.getAttribute && c.getAttribute(m[1]) === m[2]) || null;
+    }
+  }
+  const byId = Object.fromEntries(["packs", "progress", "sentence", "labels", "after", "prev", "next", "tally"].map((id) => [id, new El("div", id)]));
+  Object.assign(doc, {
+    getElementById: (id) => byId[id] || null,
+    createElement: (tag) => new El(tag),
+    addEventListener: (t, f) => { (doc.listeners[t] ||= []).push(f); },
+  });
+  const store = {};
+  globalThis.document = doc;
+  globalThis.browser = { storage: { local: { get: async (k) => ({ [k]: store[k] }), set: async (o) => { Object.assign(store, o); } } } };
+  const [entry] = dataEntries();
+  const dataUrl = `data:text/javascript;base64,${entry.data.toString("base64")}`;
+  const rulesUrl = new URL("../pages/sorting-game.mjs", import.meta.url).href;
+  const src = readFileSync(join(ROOT, "hosts", "firefox", "pages", "sorting.mjs"), "utf8")
+    .replace('"../data/sorting-sentences.mjs"', JSON.stringify(dataUrl)).replace('"./sorting-game.mjs"', JSON.stringify(rulesUrl));
+  await import(`data:text/javascript;base64,${Buffer.from(src + `\n// ${Math.random()}`).toString("base64")}`);
+  const settle = () => new Promise((r) => setTimeout(r, 0));
+  await settle();
+  return { doc, byId, settle, count: sentences(fixture).length };
+}
+
+{
+  const { doc, byId, settle, count } = await drivePage();
+  ok(count > 1, "the fixture has more than one sentence, so Next is enabled on the first");
+  await byId.labels.children[0].click(); await settle();
+  ok(doc.activeElement === byId.next, "after a sort on a sentence with a next one, focus moves to the Next button");
+  for (let i = 1; i < count; i++) await byId.next.click();
+  ok(byId.next.disabled, "on the last sentence Next is disabled");
+  await byId.labels.children[1].click(); await settle();
+  const pressed = byId.labels.querySelector('[aria-pressed="true"]');
+  ok(pressed && doc.activeElement === pressed, "after a sort on the last sentence, focus moves to the kind just chosen, not to the disabled Next button");
 }
 
 // The package carries the data module the page imports
