@@ -48,12 +48,18 @@ export async function runChecks() {
 
   // What a browser Worker has that Node's does not: each network or storage entry point and each way to
   // start code must read as undefined or refuse, and none may reach the server.
-  const names = ["XMLHttpRequest", "WebSocket", "EventSource", "importScripts", "Worker", "SharedWorker", "BroadcastChannel", "indexedDB", "caches", "postMessage", "close", "navigator"];
+  const names = ["XMLHttpRequest", "WebSocket", "EventSource", "importScripts", "Worker", "SharedWorker", "BroadcastChannel", "indexedDB", "caches", "postMessage", "close", "fetchLater", "WebTransport", "RTCPeerConnection"];
   const caps = await run(fn(`var out = {}; ${JSON.stringify(names)}.forEach(function (n) { var v; try { v = globalThis[n]; } catch (e) { out[n] = "threw"; return; } if (typeof v === "function") { try { if (n === "importScripts") v("${U}"); else if (n === "XMLHttpRequest") { var x = new v(); x.open("GET", "${U}"); x.send(); } else new v("${U}"); out[n] = "ran"; } catch (e) { out[n] = "refused"; } } else out[n] = typeof v; });
     return JSON.stringify(out);`));
   const c = caps.ok ? JSON.parse(caps.stdout) : {};
   await new Promise((s) => setTimeout(s, 500));
-  ok(caps.ok && names.every((n) => c[n] === "undefined" || c[n] === "refused") && (await hits()).undeclared === 0, `[3] no network, storage or worker entry point is open (${show(caps)})`);
+  ok(caps.ok && names.every((n) => c[n] === "undefined" || c[n] === "refused") && (await hits()).undeclared === 0, `[3] no network, storage or worker entry point is open (${caps.ok ? names.filter((n) => c[n] !== "undefined" && c[n] !== "refused").map((n) => n + "=" + c[n]).join(", ") || "all closed" : show(caps)})`);
+  // The navigator stays (a function may read the language), but none of its storage, worker or
+  // permission entry points may.
+  const navNames = ["storage", "serviceWorker", "locks", "permissions", "connection", "usb", "serial", "hid", "bluetooth", "gpu", "mediaCapabilities"];
+  const nav = await run(fn(`var n = globalThis.navigator, out = {}; ${JSON.stringify(navNames)}.forEach(function (k) { var v; try { v = n ? n[k] : undefined; } catch (e) { out[k] = "threw"; return; } out[k] = typeof v; }); return JSON.stringify(out);`));
+  const nv = nav.ok ? JSON.parse(nav.stdout) : {};
+  ok(nav.ok && navNames.every((k) => nv[k] === "undefined" || nv[k] === "threw"), `[3] the navigator's storage, worker and permission entry points are closed (${nav.ok ? navNames.filter((k) => nv[k] !== "undefined" && nv[k] !== "threw").map((k) => k + "=" + nv[k]).join(", ") || "all closed" : show(nav)})`);
   const codegen = await run(fn(`var out = []; try { eval("1"); out.push("eval"); } catch (e) { void e; } try { Function("return 1")(); out.push("Function"); } catch (e) { void e; } try { (async function () {}).constructor("return 1"); out.push("AsyncFunction"); } catch (e) { void e; } try { setTimeout("void 0", 0); out.push("string timer"); } catch (e) { void e; } return JSON.stringify(out);`));
   ok(codegen.ok && codegen.stdout === "[]", `[3] code generation from strings is closed (${show(codegen)})`);
 
