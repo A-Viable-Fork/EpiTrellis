@@ -66,8 +66,9 @@ async function choose(label) {
   sortedHere.add(item.id);
   await browser.storage.local.set({ [keyFor(pack)]: record });
   draw();
-  // Next is disabled on the last sentence, and focus on a disabled button drops to the page body, so
-  // there the focus stays on the kind just chosen.
+  // draw() has just rebuilt the kind buttons, so the one that had focus is gone and focus would fall to the page
+  // body. Next takes it where it can; on the last sentence Next is disabled and focus() on it does nothing, so the
+  // kind just chosen takes it instead.
   if (!$("next").disabled) $("next").focus();
   else ($("labels").querySelector('[aria-pressed="true"]') || $("sentence")).focus();
 }
