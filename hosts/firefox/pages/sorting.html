@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorting game · EpiTrellis</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sorting.css">
+  <script type="module" src="sorting.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Sorting game</h1>
+    <p class="lede">Sort each sentence into the kind of claim it makes. There is no right answer: where your reading differs from the file's label, it is kept as your own choice.</p>
+
+    <fieldset class="packs">
+      <legend>Kinds to sort into</legend>
+      <div id="packs"></div>
+    </fieldset>
+
+    <section class="card" aria-labelledby="progress">
+      <p id="progress" class="muted">Loading…</p>
+      <p id="sentence" class="sentence" tabindex="-1"></p>
+      <div id="labels" class="labels" role="group" aria-label="Kinds"></div>
+      <p id="after" class="after" role="status" aria-live="polite"></p>
+      <div class="nav">
+        <button type="button" id="prev">Previous</button>
+        <button type="button" id="next">Next</button>
+      </div>
+    </section>
+
+    <p id="tally" class="muted" role="status" aria-live="polite"></p>
+    <p class="muted">Keys: a number sorts into the kind with that number; the left and right arrow keys move between sentences.</p>
+  </main>
+</body>
+</html>
