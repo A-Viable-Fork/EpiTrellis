@@ -15,7 +15,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { deflateRawSync } from "node:zlib";
-import { HOST, packageFiles } from "./package-files.mjs";
+import { generate, HOST, packageFiles } from "./package-files.mjs";
 
 const CRC_TABLE = (() => {
   const t = new Uint32Array(256);
@@ -91,6 +91,7 @@ export function zip(entries) {
 export function build(out) {
   const manifest = JSON.parse(readFileSync(join(HOST, "manifest.json"), "utf8"));
   const target = out || join(HOST, "dist", `epitrellis-host-${manifest.version}.xpi`);
+  generate();
   const names = packageFiles();
   const bytes = zip(names.map((name) => ({ name, data: readFileSync(join(HOST, name)) })));
   mkdirSync(dirname(resolve(target)), { recursive: true });

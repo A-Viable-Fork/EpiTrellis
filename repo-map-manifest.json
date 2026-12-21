@@ -129,7 +129,13 @@
     "hosts/firefox/scripts/build-xpi.mjs": "Builds a reproducible .xpi with Node's own zlib and no packages.",
     "hosts/firefox/scripts/check-manifest.mjs": "Checks the manifest and package: permissions, files named, no inline script, no network call, no Worker runner.",
     "hosts/firefox/scripts/test-journal.mjs": "Tests the journal store and message handler against a storage stub that refuses overwrites.",
-    "hosts/firefox/scripts/test-build-xpi.mjs": "Builds the package twice and reads it back: reproducible, byte for byte, no tests or Worker runner inside."
+    "hosts/firefox/scripts/test-build-xpi.mjs": "Builds the package twice and reads it back: reproducible, byte for byte, no tests or Worker runner inside.",
+    "hosts/firefox/pages/sorting.html": "The sorting game: one sentence at a time, sorted into epistack's kinds or the overview's five types.",
+    "hosts/firefox/pages/sorting.mjs": "The sorting game page's script: draws the rules and saves the person's own readings to storage.local.",
+    "hosts/firefox/pages/sorting-game.mjs": "The sorting game's rules: packs, the default pack, one sort, the saved shape, and a count that grades nothing.",
+    "hosts/firefox/pages/sorting.css": "Layout for the sorting game; colors from the pages' shared tokens.",
+    "hosts/firefox/scripts/package-data.mjs": "Turns repository data the pages read into JavaScript modules for the package, each naming its source's SHA-256.",
+    "hosts/firefox/scripts/test-sorting.mjs": "Tests the sorting game's rules and saved shape against the synthetic sentences, and its data module."
   },
   "families": {
     "functions/*/LICENSE": "The function's license.",
