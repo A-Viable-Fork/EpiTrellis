@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- The Worker runner's cases in a real browser (queue job ef21), served by serve-worker-check.mjs. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worker runner check</title>
+<h1>Worker runner check</h1>
+<p id="state">Running.</p>
+<pre id="out"></pre>
+<script type="module">
+  import { runChecks } from "./worker-check.mjs";
+  runChecks().then((r) => {
+    document.getElementById("state").textContent = r.fails ? `${r.fails} check(s) failed` : `${r.lines.length} of ${r.lines.length} checks as expected`;
+    document.getElementById("out").textContent = r.userAgent + "\n\n" + r.lines.join("\n");
+  }, (e) => { document.getElementById("state").textContent = "The check page failed: " + e.message; window.workerCheck = { done: true, fails: 1, lines: ["FAIL " + e.message] }; });
+</script>

@@ -1,7 +1,7 @@
 ---
 Type: reference
 Purpose: "Every document under docs/, trellises/ and spec/, plus README.md and CLAUDE.md, with its type and what it is for, so a reader can find the source of truth for any claim."
-Depends on: [docs/document-style-guide.md, docs/findings/join-intersects-the-wrong-field.md, docs/findings/verdict-is-per-encounter.md, docs/findings/foreign-method-composition.md, docs/findings/foreign-method-input-shapes.md, spec/function.md, docs/design/pocket-revised-v0.2.md, docs/design/workflow-spec-v0.1.md, trellises/parent-decomposition-v1.5.md, trellises/child-receiver-substrate-v0.1.md, trellises/child-capture-dynamics-v0.1.md, trellises/phone-v1.md, docs/design/optional-vocabularies-v0.1.md, docs/design/firefox-constraints-notes-v0.1.md, docs/design/firefox-host-proposals-v0.1.md, docs/design/geckoview-build-notes-v0.1.md]
+Depends on: [docs/document-style-guide.md, docs/findings/join-intersects-the-wrong-field.md, docs/findings/verdict-is-per-encounter.md, docs/findings/foreign-method-composition.md, docs/findings/foreign-method-input-shapes.md, spec/function.md, docs/design/pocket-revised-v0.2.md, docs/design/workflow-spec-v0.1.md, trellises/parent-decomposition-v1.5.md, trellises/child-receiver-substrate-v0.1.md, trellises/child-capture-dynamics-v0.1.md, trellises/phone-v1.md, docs/design/optional-vocabularies-v0.1.md, docs/design/firefox-constraints-notes-v0.1.md, docs/design/firefox-host-proposals-v0.1.md, docs/design/geckoview-build-notes-v0.1.md, docs/design/firefox-worker-check-android-v0.1.md]
 Depended on by: [README.md]
 ---
 
@@ -34,6 +34,7 @@ system, and it carries no typed header.
 | `docs/design/firefox-constraints-notes-v0.1.md` | reference | What Firefox and addons.mozilla.org allow a browser host, each answer marked read with its source |
 | `docs/design/firefox-host-proposals-v0.1.md` | design | The Firefox host: the overview checked against code, and four proposals for ruling |
 | `docs/design/geckoview-build-notes-v0.1.md` | reference | GeckoView for the Android app: how it ships, a build without Gradle, built-in extension messaging, Android floor and licence, each answer marked |
+| `docs/design/firefox-worker-check-android-v0.1.md` | reference | Steps to run the Worker runner's check page in Firefox for Android, which CI cannot reach |
 | `trellises/parent-decomposition-v1.5.md` | reference | The function decomposition and its open sorries |
 | `trellises/child-receiver-substrate-v0.1.md` | reference | Implementation program |
 | `trellises/child-capture-dynamics-v0.1.md` | reference | Contestability program |

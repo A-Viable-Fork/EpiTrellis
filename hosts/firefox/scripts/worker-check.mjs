@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// License: AGPL-3.0 (hosts/LICENSE)
+//
+// The Worker runner's cases in a real browser (queue job ef21): this module runs in a page served by
+// serve-worker-check.mjs, starts one browser Worker per run on worker-runner.js, and drives it through
+// worker-host.mjs, the same host half the extension uses. Desktop Firefox runs it in CI under Playwright
+// (test-worker-firefox.mjs); Firefox for Android runs it by hand
+// (docs/design/firefox-worker-check-android-v0.1.md). Every count of a request comes from the server (/hits), never from what a function says.
+//
+//   runChecks() -> Promise<{ done: true, fails, lines, userAgent }>, also kept on window.workerCheck
+import { runInWorker } from "./background/worker-host.mjs";
+
+const base = location.origin;
+const D = `${base}/declared`, U = `${base}/undeclared`, R = `${base}/redirect`;
+const realFetch = window.fetch.bind(window);
+const spawn = (onMessage) => {
+  const w = new Worker(`${base}/background/worker-runner.js`);
+  w.onmessage = (e) => onMessage(e.data);
+  w.onerror = (e) => { e.preventDefault(); onMessage({ kind: "done", ok: false, error: `worker error: ${e.message}` }); };
+  return { post: (m, t) => w.postMessage(m, t || []), terminate: () => w.terminate() };
+};
+const run = (source, o = {}) => runInWorker({ source, stdin: o.stdin || "", args: o.args || [], egress: o.egress || [], spawn, realFetch, timeoutMs: o.timeoutMs || 8000 });
+const fn = (body) => `async function epitrellisMain(stdin, args) { ${body} }`;
+const hits = async () => (await realFetch(`${base}/hits`, { cache: "no-store" })).json();
+
+export async function runChecks() {
+  const lines = [];
+  let fails = 0;
+  const ok = (c, m) => { lines.push(`${c ? "ok  " : "FAIL"} ${m}`); if (!c) fails++; };
+  const show = (r) => JSON.stringify(r).slice(0, 160);
+
+  const echo = await (await realFetch(`${base}/fixtures/echo-js/run`)).text();
+  const r1 = await run(echo, { stdin: '{"synthetic":true,"event":"finding"}\nnot json\n{"synthetic":true,"event":"x"}\n', args: ["finding"] });
+  ok(r1.ok && r1.stdout === '{"synthetic":true,"event":"finding"}\n', `[1] the echo fixture prints the one finding (${show(r1)})`);
+  const thrown = await run(fn('throw new Error("boom");'));
+  ok(!thrown.ok && /boom/.test(thrown.error), `[1] a thrown error is a failed run (${show(thrown)})`);
+
+  const none = await run(fn(`await fetch("${U}"); return "x";`));
+  ok(!none.ok && (await hits()).undeclared === 0, `[2] with no egress, a fetch is refused and nothing is requested (${show(none)})`);
+  const other = await run(fn(`await fetch("${U}"); return "x";`), { egress: [D] });
+  ok(!other.ok && /destination not declared/.test(other.error) && (await hits()).undeclared === 0, `[2] an undeclared destination is refused by name (${show(other)})`);
+  const near = await run(fn(`await fetch("${D}?x=1"); return "x";`), { egress: [D] });
+  ok(!near.ok && (await hits()).declared === 0, `[2] a destination that only starts like a declared one is refused (${show(near)})`);
+  const yes = await run(fn(`var r = await fetch("${D}"); var j = await r.json(); return JSON.stringify({ status: r.status, echoed: j.echoed }) + "\\n";`), { egress: [D] });
+  ok(yes.ok && yes.stdout === '{"status":200,"echoed":"/declared"}\n' && (await hits()).declared === 1, `[2] a declared destination answers, once (${show(yes)})`);
+  const redir = await run(fn(`await fetch("${R}"); return "x";`), { egress: [R] });
+  ok(!redir.ok && (await hits()).undeclared === 0, `[2] a declared destination that redirects elsewhere does not reach the other address (${show(redir)})`);
+
+  // What a browser Worker has that Node's does not: each network or storage entry point and each way to
+  // start code must read as undefined or refuse, and none may reach the server.
+  const names = ["XMLHttpRequest", "WebSocket", "EventSource", "importScripts", "Worker", "SharedWorker", "BroadcastChannel", "indexedDB", "caches", "postMessage", "close", "navigator"];
+  const caps = await run(fn(`var out = {}; ${JSON.stringify(names)}.forEach(function (n) { var v; try { v = globalThis[n]; } catch (e) { out[n] = "threw"; return; } if (typeof v === "function") { try { if (n === "importScripts") v("${U}"); else if (n === "XMLHttpRequest") { var x = new v(); x.open("GET", "${U}"); x.send(); } else new v("${U}"); out[n] = "ran"; } catch (e) { out[n] = "refused"; } } else out[n] = typeof v; });
+    return JSON.stringify(out);`));
+  const c = caps.ok ? JSON.parse(caps.stdout) : {};
+  await new Promise((s) => setTimeout(s, 500));
+  ok(caps.ok && names.every((n) => c[n] === "undefined" || c[n] === "refused") && (await hits()).undeclared === 0, `[3] no network, storage or worker entry point is open (${show(caps)})`);
+  const codegen = await run(fn(`var out = []; try { eval("1"); out.push("eval"); } catch (e) { void e; } try { Function("return 1")(); out.push("Function"); } catch (e) { void e; } try { (async function () {}).constructor("return 1"); out.push("AsyncFunction"); } catch (e) { void e; } try { setTimeout("void 0", 0); out.push("string timer"); } catch (e) { void e; } return JSON.stringify(out);`));
+  ok(codegen.ok && codegen.stdout === "[]", `[3] code generation from strings is closed (${show(codegen)})`);
+
+  const result = { done: true, fails, lines, userAgent: navigator.userAgent };
+  window.workerCheck = result;
+  return result;
+}

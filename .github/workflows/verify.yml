@@ -78,3 +78,20 @@ jobs:
         run: node hosts/firefox/scripts/test-build-xpi.mjs
       - name: conformance, JavaScript fixtures
         run: python3 hosts/conformance/run.py --functions hosts/conformance/fixtures/functions
+
+  # The Worker runner in a real browser Worker (queue job ef21): desktop Firefox under Playwright runs
+  # the same cases the Node test runs, plus what only a browser Worker has. The only job that installs a
+  # package, pinned, for this job alone; nothing in the repository depends on it.
+  firefox-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: install Playwright and its Firefox
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps firefox
+      - name: Worker runner in Firefox
+        run: node hosts/firefox/scripts/test-worker-firefox.mjs

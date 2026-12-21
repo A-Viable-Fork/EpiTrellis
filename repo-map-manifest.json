@@ -129,7 +129,12 @@
     "hosts/firefox/scripts/build-xpi.mjs": "Builds a reproducible .xpi with Node's own zlib and no packages.",
     "hosts/firefox/scripts/check-manifest.mjs": "Checks the manifest and package: permissions, files named, no inline script, no network call, no Worker runner.",
     "hosts/firefox/scripts/test-journal.mjs": "Tests the journal store and message handler against a storage stub that refuses overwrites.",
-    "hosts/firefox/scripts/test-build-xpi.mjs": "Builds the package twice and reads it back: reproducible, byte for byte, no tests or Worker runner inside."
+    "hosts/firefox/scripts/test-build-xpi.mjs": "Builds the package twice and reads it back: reproducible, byte for byte, no tests or Worker runner inside.",
+    "docs/design/firefox-worker-check-android-v0.1.md": "Procedure: the Worker runner's check page in Firefox for Android, by hand.",
+    "hosts/firefox/scripts/worker-check.mjs": "The Worker runner's cases in a real browser Worker: output, egress, redirects, entry points, code generation.",
+    "hosts/firefox/scripts/worker-check.html": "The page that runs worker-check.mjs and shows each result, for desktop CI and Firefox for Android.",
+    "hosts/firefox/scripts/serve-worker-check.mjs": "Serves the Worker check page, its five files and the counted destinations it fetches.",
+    "hosts/firefox/scripts/test-worker-firefox.mjs": "Runs the Worker check page in desktop Firefox under Playwright; CI's firefox-worker job."
   },
   "families": {
     "functions/*/LICENSE": "The function's license.",
