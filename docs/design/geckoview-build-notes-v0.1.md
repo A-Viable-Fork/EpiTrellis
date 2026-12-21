@@ -1,13 +1,13 @@
 ---
 Type: reference
 Purpose: "How GeckoView is distributed, what linking it into an APK without Gradle would take, how a built-in extension messages the app, and GeckoView's Android floor and licence, read on 2026-12-16 as reference for the embedded-browser way into the Android app; it recommends nothing."
-Depends on: []
+Depends on: [docs/design/firefox-constraints-notes-v0.1.md, docs/design/firefox-host-proposals-v0.1.md]
 Depended on by: [docs/corpus-index.md]
 ---
 
 # GeckoView Build: Reference Notes
 
-v0.1 · 16 December 2026 · reference only; no design recommendation
+v0.1 · 16 December 2026, corrected 17 December 2026 · reference only; no design recommendation
 
 These notes answer four questions behind the second way into the Android app,
 where the app embeds GeckoView (Mozilla's Android browser engine, packaged as a
@@ -54,11 +54,14 @@ describe them, and their current sizes are unknown.
   documentation for how to produce Android GeckoView universal (fat) AARs
   locally", open (https://bugzilla.mozilla.org/show_bug.cgi?id=1759727): the
   per-CPU artifacts are named like `geckoview-nightly-omni-<abi>-<version>.aar`;
-  in the guide attached there, the arm64-v8a AAR was 60,624,426 bytes, and an
-  unpacked AAR held `classes.jar` (about 1.5 MB), `assets/omni.ja` (about 3.8 MB)
-  and, per CPU, `jni/<abi>/libxul.so` (about 126 MB uncompressed for arm64-v8a).
-  The bug's log dates those figures to 2022-03-10, GeckoView 100 (read by the
-  check, queue job ef22v), so the current sizes are unknown. Read 2026-12-16, GeckoView's library build file
+  in the guide attached there, the arm64-v8a AAR was 60,624,426 bytes, and the
+  combined all-CPU AAR that the guide builds held `classes.jar` (about 1.5 MB),
+  `assets/omni.ja` (about 3.8 MB) and, per CPU, `jni/<abi>/libxul.so` (about
+  126 MB uncompressed for arm64-v8a). The bug's log dates those figures to
+  2022-03-10, GeckoView 100, so the current sizes are unknown. Both the dating
+  and the attribution of the three inner sizes to the combined AAR, not the
+  arm64-v8a one, come from Duet A's check of these notes (queue job ef22v) and
+  were not re-read here. Read 2026-12-16, GeckoView's library build file
   (https://searchfox.org/firefox-main/source/mobile/android/geckoview/build.gradle):
   the assets folder "should contain only `omni.ja`" and native libraries come
   from the build's `dist/geckoview/lib`.
@@ -182,7 +185,7 @@ https://raw.githubusercontent.com/mozilla-firefox/firefox/main/mobile/android/do
 Minimum code, inferred from those excerpts: one `manifest.json` with an id,
 `geckoViewAddons` and a background script that calls `sendNativeMessage`; on the
 app side, a `GeckoRuntime`, one `ensureBuiltIn` call, and a `MessageDelegate`
-set on the returned extension. Read (constraints notes, section 2): the same
+set on the returned extension. Read (`docs/design/firefox-constraints-notes-v0.1.md`, section 2): the same
 APIs are unsupported in regular Firefox for Android, where browser-compat-data
 lists them as "Only available to privileged extensions in GeckoView 68 and later".
 

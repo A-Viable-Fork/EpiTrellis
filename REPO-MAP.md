@@ -321,10 +321,12 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/departure-from-epistack.md` | names | `scripts/verify-docs.py` |
 | `docs/departure-from-epistack.md` | names | `trellises/parent-decomposition-v1.5.md` |
 | `docs/design/firefox-constraints-notes-v0.1.md` | names | `docs/corpus-index.md` |
+| `docs/design/firefox-constraints-notes-v0.1.md` | names | `docs/design/geckoview-build-notes-v0.1.md` |
 | `docs/design/firefox-constraints-notes-v0.1.md` | names | `README.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `CLAUDE.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/corpus-index.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/design/firefox-constraints-notes-v0.1.md` |
+| `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/design/geckoview-build-notes-v0.1.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/design/optional-vocabularies-v0.1.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `docs/status-ledger.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `hosts/conformance/adapters/worker` |
@@ -337,6 +339,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `spec/function.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `vocabularies/slots/slots-v0.json` |
 | `docs/design/geckoview-build-notes-v0.1.md` | names | `docs/corpus-index.md` |
+| `docs/design/geckoview-build-notes-v0.1.md` | names | `docs/design/firefox-constraints-notes-v0.1.md` |
 | `docs/design/geckoview-build-notes-v0.1.md` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `CLAUDE.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `docs/corpus-index.md` |
