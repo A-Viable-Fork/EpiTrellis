@@ -71,6 +71,14 @@ for (const rel of files.filter((f) => f.endsWith(".html"))) {
   }
 }
 
+// style.css declares the colour tokens, and the kit's tokens check (infra.json) holds its pairs to the
+// contrast floor in both themes. Every other stylesheet takes its colours from those tokens only, so a
+// literal colour there would escape that check.
+for (const rel of files.filter((f) => f.endsWith(".css") && f !== "pages/style.css")) {
+  const css = readFileSync(join(HOST, rel), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  ok(!/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\s*\(/.test(css), `${rel}: colours come from style.css's tokens only`);
+}
+
 for (const rel of files.filter((f) => /\.(m?js|html)$/.test(f))) {
   const src = stripComments(readFileSync(join(HOST, rel), "utf8"));
   const hits = NETWORK.filter(([re]) => re.test(src)).map(([, name]) => name);
