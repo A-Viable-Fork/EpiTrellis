@@ -182,6 +182,14 @@ The signed agreement Crossref links was not opened.
 
 ## 7. Firefox for Android: installing, signing, APIs and a selection button
 
+**Corrected, 2026-12-21, by Claude Duet B (queue job ef20f),** after Duet A's
+check of this section (queue job ef20v, draft pull request 31): bug 1880777's
+details beyond its title and status are now marked unknown; the adb requirement
+is marked inferred from `--adb-bin`; the two-factor post is quoted as it reads;
+the selection-menu file's use of `mozcaretstatechanged` is restated; the Worker
+placement is marked as an inference; and the forum reply is no longer
+attributed to a person. The earlier wording is in this file's history.
+
 These four questions came from queue job ef20 in the coordination ledger, which
 asked for research behind the "Firefox for Android" section of the Firefox host
 verification and proposals (A-Viable-Fork/EpiTrellis draft pull request 17).
@@ -200,16 +208,20 @@ answers that rest on one are marked inferred.
   and `web-ext run -t firefox-android`. It says "These instructions are for
   temporarily loading an extension." Read 2026-12-16, web-ext command reference
   (https://extensionworkshop.com/documentation/develop/web-ext-command-reference,
-  published 2026-12-02): the `firefox-android` target needs `--android-device`
-  and the adb executable. Inferred: a phone alone cannot load an extension
+  published 2026-12-02): the `firefox-android` target needs `--android-device`,
+  and the page gives adb only as `--adb-bin`, found on the path by default.
+  Inferred from that option: the target needs the adb executable. Inferred: a phone alone cannot load an extension
   temporarily this way; whether adb running inside Termux against the same
   phone's wireless debugging could stand in for the computer is unknown.
-- **Install from file, behind the debug menu.** Read 2026-12-16, Mozilla bug
-  1880777, "The option 'Install add-on from file' is missing on Android < 10",
-  resolved fixed for Firefox 133 (https://bugzilla.mozilla.org/show_bug.cgi?id=1880777):
-  the option appears only after unlocking the debug menu (tap the logo five
-  times on the About Firefox page, then Settings > Advanced), and on Android
-  below 10 it takes ZIP files only. Read 2026-12-16, bug 1876869
+- **Install from file, behind the debug menu.** Mozilla bug 1880777, "The
+  option 'Install add-on from file' is missing on Android < 10"
+  (https://bugzilla.mozilla.org/show_bug.cgi?id=1880777): its title and its
+  resolved fixed status are secondary, read in bug 1876869's related-bugs list;
+  the bug itself was not opened by the check (queue job ef20v), since no search
+  led to it. Unknown until it is read: that the fix shipped in Firefox 133, that
+  the option sits under Settings > Advanced once the debug menu is unlocked
+  (tap the logo five times on the About Firefox page), and that Android below 10
+  takes ZIP files only. Read 2026-12-16, bug 1876869
   (https://bugzilla.mozilla.org/show_bug.cgi?id=1876869): reproduced on Nightly
   124. Which channels show the option is not stated in either bug. Read
   2026-12-16, a test on the owner's Android phone, reported in the project's
@@ -221,8 +233,8 @@ answers that rest on one are marked inferred.
   says it "works in the regular Firefox release, not only in Nightly", which
   the phone test now confirms, and that the file "must be signed by Mozilla".
 - **Unsigned files.** Secondary: Mozilla Discourse thread "Is add-on loading
-  from file possible in Firefox for Android 139.0.4?", reply by dotproto,
-  2025-06-25, stored copy 2026-10-26
+  from file possible in Firefox for Android 139.0.4?", a reply on 2025-06-25,
+  stored copy 2026-10-26
   (https://discourse.mozilla.org/t/is-add-on-loading-from-file-possible-in-firefox-for-android-139-0-4/144353):
   "No, you can't install an unsigned add-on from a file in Firefox for Android",
   while Nightly can install an unsigned zipped add-on from a file. The page does
@@ -260,8 +272,8 @@ answers that rest on one are marked inferred.
   public code repository"; whoever holds the secret "can make API requests on
   behalf of your user account". Read 2026-12-16, Mozilla Add-ons blog,
   2021-03-11 (https://blog.mozilla.org/addons/2021/03/11/two-factor-authentication-required-for-extension-developers):
-  developers must turn on two-factor sign-in for the account used to log in to
-  addons.mozilla.org, while uploads through the external API are not asked for
+  developers must turn on two-factor sign-in "for their Firefox Accounts", the
+  accounts they sign in to addons.mozilla.org with, while uploads through the external API are not asked for
   the second factor.
 - **From Termux.** Read 2026-12-16, termux/termux-packages at commit 8ea4558
   (2026-12-16), `packages/nodejs/build.sh` and `packages/nodejs-lts/build.sh`:
@@ -296,17 +308,19 @@ extension-specific entry, so their support on Android is unknown and is what
 the conformance run in Firefox would settle. Read 2026-12-16, Mozilla bug
 1334891, "Support Web Workers created from content scripts", reopened, stored
 copy 2026-12-09 (https://bugzilla.mozilla.org/show_bug.cgi?id=1334891): a Worker
-created from a content script "seems to use the same origin as the page", so
-the Worker runtime belongs on an extension page or the background, not in a
-content script. The bug names no Android-specific limit.
+created from a content script "seems to use the same origin as the page".
+Inferred, not a recommendation (these notes make none): a Worker started from a
+content script would carry the page's origin, which points the Worker runtime to
+an extension page or the background. The bug names no Android-specific limit.
 
 ### 7.4 A floating button on text selection
 
 - **The browser's own menu.** Read 2026-12-16, Firefox source,
   `mobile/shared/actors/SelectionActionDelegateChild.sys.mjs` on searchfox
   (https://searchfox.org/firefox-main/source/mobile/shared/actors/SelectionActionDelegateChild.sys.mjs):
-  the selection menu on Android is driven by caret-state events
-  (`mozcaretstatechanged`) and `pagehide`; it hides on scrolling, on a press on
+  the selection menu on Android follows caret-state events; the file names
+  `mozcaretstatechanged` only in a comment, and its code tests the `pagehide`
+  and `deactivate` event types and acts on the reason each event carries. It hides on scrolling, on a press on
   the caret, when the selection becomes invisible, and on pagehide or
   deactivation. The file shows no way for page content to suppress the menu.
   Read 2026-12-16, GeckoView javadoc for `BasicSelectionActionDelegate`
