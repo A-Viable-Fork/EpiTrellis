@@ -54,7 +54,12 @@
     "requestFileSystem", "webkitRequestFileSystem", "webkitRequestFileSystemSync",
     "showOpenFilePicker", "showSaveFilePicker", "showDirectoryPicker",
   ];
-  var DENIED_NAVIGATOR = ["storage", "storageBuckets"];
+  // Firefox 155's Worker navigator also hands out these (the Firefox check in CI, queue job ef21): the
+  // service worker container, origin-wide locks, permission queries, serial ports and media queries.
+  var DENIED_NAVIGATOR = [
+    "storage", "storageBuckets", "serviceWorker", "locks", "permissions", "serial", "usb", "hid",
+    "bluetooth", "gpu", "mediaCapabilities", "wakeLock",
+  ];
   var makeFunction = g.Function;
   var ResponseCtor = g.Response;
   var PromiseCtor = g.Promise;
