@@ -3,7 +3,7 @@
     "repomap": {},
     "tokens": {
       "files": [
-        "hosts/firefox/pages/*.css"
+        "hosts/firefox/pages/style.css"
       ]
     }
   },

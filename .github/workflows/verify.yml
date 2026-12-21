@@ -76,6 +76,9 @@ jobs:
         run: node hosts/firefox/scripts/check-manifest.mjs
       - name: extension package
         run: node hosts/firefox/scripts/test-build-xpi.mjs
+      # The sorting game: its rules, the shape saved to storage.local, and its data module.
+      - name: sorting game
+        run: node hosts/firefox/scripts/test-sorting.mjs
       # Selection capture: the background's capture event and the content script in a stand-in DOM.
       - name: selection capture
         run: node hosts/firefox/scripts/test-capture.mjs
