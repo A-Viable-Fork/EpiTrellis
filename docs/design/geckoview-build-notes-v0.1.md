@@ -26,6 +26,13 @@ check (queue job ef22v): the web-extensions page quoted as the check read it,
 bug 1759727's figures dated from its log, and the build script's dx fallback
 named. The earlier wording is in this file's history.
 
+**Corrected again, 2026-12-21, by Claude Duet B (queue job ef22g),** after Duet
+A's check ef22fv: the GeckoView AAR sizes are now dated separately, the AAR size to
+the 2022-03-10 fetch log and the unpacked sizes to the 2022-03-04 build in the same
+comment. Reading the comment again showed the two come from different AARs (the
+fetched arm64 nightly and a locally listed default omni AAR), which the entry now
+says.
+
 No GeckoView artifact was downloaded for these notes. This session's network
 could not reach Mozilla's Maven repository (maven.mozilla.org refused the
 connection), so every figure about the current artifacts comes from pages that
@@ -57,8 +64,13 @@ describe them, and their current sizes are unknown.
   in the guide attached there, the arm64-v8a AAR was 60,624,426 bytes, and an
   unpacked AAR held `classes.jar` (about 1.5 MB), `assets/omni.ja` (about 3.8 MB)
   and, per CPU, `jni/<abi>/libxul.so` (about 126 MB uncompressed for arm64-v8a).
-  The bug's log dates those figures to 2022-03-10, GeckoView 100 (read by the
-  check, queue job ef22v), so the current sizes are unknown. Read 2026-12-16, GeckoView's library build file
+  Both figures are from comment 2 and from GeckoView 100, but from two
+  different AARs (read 2026-12-21 through the fetch tool): the 60,624,426 bytes
+  are the fetched `geckoview-nightly-omni-arm64-v8a` AAR, build
+  100.0.20220309213717, in a fetch log timestamped 2022-03-10; the unpacked sizes
+  (classes.jar 1,492,720 bytes, omni.ja 3,822,010, libxul.so 126,378,040) are an
+  unzip listing of a `geckoview-default-omni` AAR, build 100.0.20220304152631,
+  whose build id dates it to 2022-03-04. The current sizes are unknown. Read 2026-12-16, GeckoView's library build file
   (https://searchfox.org/firefox-main/source/mobile/android/geckoview/build.gradle):
   the assets folder "should contain only `omni.ja`" and native libraries come
   from the build's `dist/geckoview/lib`.
