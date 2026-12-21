@@ -7,19 +7,22 @@
 // the conformance suite and stay out of the package until the owner rules how the runner runs in Firefox.
 //
 // data/ is generated, never committed: generate() writes the modules the pages import (the sorting
-// sentences, from scripts/package-data.mjs), and the build and the manifest check call it before they
-// list the package, so neither can see a stale or missing data module.
+// sentences, from scripts/package-data.mjs; the slots and function list and the eggs case, from
+// scripts/package-contracts.mjs), and the build and the manifest check call it before they list
+// the package, so neither can see a stale or missing data module.
 
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeData } from "./package-data.mjs";
+import { writeContracts } from "./package-contracts.mjs";
 
 export const HOST = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const FOLDERS = ["background", "content", "data", "pages", "vendor"];
 export const LEFT_OUT = new Set(["background/worker-runner.js", "background/worker-host.mjs"]);
 export function generate(host = HOST) {
   writeData(host);
+  writeContracts(host);
 }
 
 const isTest = (rel) => /\.test\.m?js$/.test(rel);
