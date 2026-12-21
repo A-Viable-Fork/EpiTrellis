@@ -44,6 +44,7 @@
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases` | The undeclared-fetch fixture's one case. |
 | `hosts/firefox` | The Firefox host. |
 | `hosts/firefox/background` | The Firefox host's runtime code: the background script, the append-only journal store, the message handler, the address function port, and the Worker runner (not packaged). |
+| `hosts/firefox/content` | The Firefox host's content scripts: the selection capture button. |
 | `hosts/firefox/helper` | Native messaging helper: runs the functions folder for Firefox, with its test. |
 | `hosts/firefox/pages` | The Firefox host's extension pages, opened as tabs; the index lists the pages to come. |
 | `hosts/firefox/scripts` | JavaScript tooling for the Firefox host only: the package build, the manifest check, and tests run under Node. |
@@ -107,12 +108,14 @@
 | `functions/concentration/vendor/src/warrant.py` | The vendored warrant numbers. |
 | `hosts/conformance/run.py` | Runs each function's cases through every adapter its header names, plus identity and tolerance checks per adapter. |
 | `hosts/firefox/background/background.mjs` | The background script: opens the index page from the toolbar button and answers the extension's own pages for the journal. |
+| `hosts/firefox/background/capture.mjs` | The background half of selection capture: the page address through referent.mjs, one capture event appended. |
 | `hosts/firefox/background/journal.mjs` | The journal store over storage.local: append and read only, one key per event, never an overwrite. |
 | `hosts/firefox/background/messages.mjs` | The background's message handler: journal append, read and count, answered only for the extension's own pages. |
 | `hosts/firefox/background/referent.mjs` | JavaScript port of referent_key and capability_reason, matching Python 3.11. |
 | `hosts/firefox/background/referent.test.mjs` | Plain Node test of the JavaScript port against both parity fixtures. |
 | `hosts/firefox/background/worker-host.mjs` | The host half of the Worker runner: posts the run, checks every fetch against the exact egress list. |
 | `hosts/firefox/background/worker-runner.js` | The Worker runner: runs one JavaScript function with no capability but a fetch the host grants by message. |
+| `hosts/firefox/content/selection.js` | Content script: a floating button beside a text selection; reads and sends the text only when pressed. |
 | `hosts/firefox/helper/helper.py` | Native messaging helper: answers list and run requests from Firefox with the loader's discover() and invoke(). |
 | `hosts/firefox/helper/test_helper.py` | Test of the native messaging helper with synthetic frames and the synthetic journal. |
 | `hosts/firefox/pages/case-reader.mjs` | Reads a case in epistack's newline-delimited export format, refusing another format version and computing no grade. |
@@ -129,6 +132,7 @@
 | `hosts/firefox/scripts/package-data.mjs` | Turns repository data the pages read into JavaScript modules for the package, each naming its source's SHA-256. |
 | `hosts/firefox/scripts/package-files.mjs` | Which files go into the extension package; shared by the build and the manifest check. |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | Builds the package twice and reads it back: reproducible, byte for byte, no tests or Worker runner inside. |
+| `hosts/firefox/scripts/test-capture.mjs` | Tests selection capture: the capture event and its senders, and the content script in a stand-in DOM. |
 | `hosts/firefox/scripts/test-contracts.mjs` | Checks the header reader against Python, the function list against the loader, the binding fold, the vendor lock, the case reader and the pages' limits. |
 | `hosts/firefox/scripts/test-journal.mjs` | Tests the journal store and message handler against a storage stub that refuses overwrites. |
 | `hosts/firefox/scripts/test-sorting.mjs` | Tests the sorting game's rules and saved shape against the synthetic sentences, and its data module. |
@@ -233,6 +237,7 @@
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases/fixture.in.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases/fixture.out.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/run` | A synthetic JavaScript fixture function, with its contract header. |
+| `hosts/firefox/MANUAL-TESTS.md` | Manual tests of selection capture in desktop Firefox and Firefox for Android. |
 | `hosts/firefox/manifest.json` | The Firefox host's Manifest V3 manifest: storage and activeTab only, module background, a toolbar button. |
 | `hosts/firefox/pages/contracts.css` | Layout for the Contracts page over the shared tokens. |
 | `hosts/firefox/pages/contracts.html` | The Contracts page: every slot, the function filling it with its hash and declared header, and Replace and Roll back buttons that only append a binding event to the journal. |
@@ -420,6 +425,9 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/background/background.mjs` | imports | `hosts/firefox/background/journal.mjs` |
 | `hosts/firefox/background/background.mjs` | imports | `hosts/firefox/background/messages.mjs` |
 | `hosts/firefox/background/background.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/background/capture.mjs` | imports | `hosts/firefox/background/referent.mjs` |
+| `hosts/firefox/background/capture.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/background/capture.mjs` | names | `spec/function.md` |
 | `hosts/firefox/background/journal.mjs` | names | `CLAUDE.md` |
 | `hosts/firefox/background/journal.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/background/journal.mjs` | names | `spec/function.md` |
@@ -435,6 +443,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/background/worker-runner.js` | names | `docs/design/firefox-constraints-notes-v0.1.md` |
 | `hosts/firefox/background/worker-runner.js` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `hosts/firefox/background/worker-runner.js` | names | `hosts/LICENSE` |
+| `hosts/firefox/content/selection.js` | names | `hosts/LICENSE` |
 | `hosts/firefox/helper/helper.py` | names | `kernel/loader.py` |
 | `hosts/firefox/helper/test_helper.py` | names | `fixtures/synthetic/journal.ndjson` |
 | `hosts/firefox/pages/case-reader.mjs` | names | `hosts/LICENSE` |
@@ -474,6 +483,9 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/scripts/test-build-xpi.mjs` | imports | `hosts/firefox/scripts/build-xpi.mjs` |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/test-capture.mjs` | imports | `hosts/firefox/background/capture.mjs` |
+| `hosts/firefox/scripts/test-capture.mjs` | imports | `hosts/firefox/background/referent.mjs` |
+| `hosts/firefox/scripts/test-capture.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/pages/case-reader.mjs` |
 | `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/pages/contracts-model.mjs` |
 | `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/scripts/contract-header.mjs` |

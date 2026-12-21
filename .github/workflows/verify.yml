@@ -88,5 +88,8 @@ jobs:
           git -C "$RUNNER_TEMP/epistack" fetch -q --depth 1 https://github.com/A-Viable-Fork/epistack "$commit"
           git -C "$RUNNER_TEMP/epistack" checkout -q FETCH_HEAD
           node hosts/firefox/scripts/vendor-lock.mjs --from "epistack-eggs.ndjson=$RUNNER_TEMP/epistack"
+      # Selection capture: the background's capture event and the content script in a stand-in DOM.
+      - name: selection capture
+        run: node hosts/firefox/scripts/test-capture.mjs
       - name: conformance, JavaScript fixtures
         run: python3 hosts/conformance/run.py --functions hosts/conformance/fixtures/functions

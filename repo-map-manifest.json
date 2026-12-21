@@ -42,7 +42,8 @@
     "hosts/conformance/fixtures/must-fail/undeclared-fetch/cases": "The undeclared-fetch fixture's one case.",
     "hosts/firefox/scripts": "JavaScript tooling for the Firefox host only: the package build, the manifest check, and tests run under Node.",
     "hosts/firefox/pages": "The Firefox host's extension pages, opened as tabs; the index lists the pages to come.",
-    "hosts/firefox/vendor": "Files from outside this repository carried in the add-on, each pinned by repository, full commit, command and SHA-256 in lock.json."
+    "hosts/firefox/vendor": "Files from outside this repository carried in the add-on, each pinned by repository, full commit, command and SHA-256 in lock.json.",
+    "hosts/firefox/content": "The Firefox host's content scripts: the selection capture button."
   },
   "docs": {
     "README.md": "What EpiTrellis is and how it runs.",
@@ -151,7 +152,11 @@
     "hosts/firefox/scripts/vendor-lock.mjs": "Holds vendor/ to lock.json, and with --from regenerates a vendored file in a local clone at the pinned commit to compare.",
     "hosts/firefox/scripts/package-contracts.mjs": "Builds the data modules for the Contracts and eggs pages: the slots file, every function with its hash and header, and the case once the lock vouches for it.",
     "hosts/firefox/scripts/test-contracts.mjs": "Checks the header reader against Python, the function list against the loader, the binding fold, the vendor lock, the case reader and the pages' limits.",
-    "hosts/firefox/vendor/epistack-eggs.ndjson": "The eggs worked case as epistack's build/export-ndjson.mjs prints it at the commit lock.json pins; not edited here."
+    "hosts/firefox/vendor/epistack-eggs.ndjson": "The eggs worked case as epistack's build/export-ndjson.mjs prints it at the commit lock.json pins; not edited here.",
+    "hosts/firefox/content/selection.js": "Content script: a floating button beside a text selection; reads and sends the text only when pressed.",
+    "hosts/firefox/background/capture.mjs": "The background half of selection capture: the page address through referent.mjs, one capture event appended.",
+    "hosts/firefox/scripts/test-capture.mjs": "Tests selection capture: the capture event and its senders, and the content script in a stand-in DOM.",
+    "hosts/firefox/MANUAL-TESTS.md": "Manual tests of selection capture in desktop Firefox and Firefox for Android."
   },
   "families": {
     "functions/*/LICENSE": "The function's license.",
