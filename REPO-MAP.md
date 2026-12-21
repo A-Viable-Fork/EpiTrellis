@@ -47,6 +47,7 @@
 | `hosts/firefox/helper` | Native messaging helper: runs the functions folder for Firefox, with its test. |
 | `hosts/firefox/pages` | The Firefox host's extension pages, opened as tabs: the index, the runner check, and the sandboxed runner page. |
 | `hosts/firefox/scripts` | JavaScript tooling for the Firefox host only: the package build, the manifest check, and tests run under Node. |
+| `hosts/firefox/vendor` | Files from outside this repository carried in the add-on, each pinned by repository, full commit, command and SHA-256 in lock.json. |
 | `kernel` | The loader. |
 | `probe` | The referent stability probe and its manual. |
 | `scripts` | The verify scripts CI runs. |
@@ -114,18 +115,30 @@
 | `hosts/firefox/background/worker-runner.js` | The Worker runner: runs one JavaScript function with no capability but a fetch the host grants by message. |
 | `hosts/firefox/helper/helper.py` | Native messaging helper: answers list and run requests from Firefox with the loader's discover() and invoke(). |
 | `hosts/firefox/helper/test_helper.py` | Test of the native messaging helper with synthetic frames and the synthetic journal. |
+| `hosts/firefox/pages/case-reader.mjs` | Reads a case in epistack's newline-delimited export format, refusing another format version and computing no grade. |
+| `hosts/firefox/pages/contracts-model.mjs` | The Contracts page's rules: binding event builders, the fold that says which function fills each slot, and how egress is stated per runtime. |
+| `hosts/firefox/pages/contracts.mjs` | Draws the Contracts page from the packaged slots and function list and the journal's binding events; writes only by asking the background to append. |
+| `hosts/firefox/pages/eggs.mjs` | Draws the eggs case page from the packaged case; reads only. |
 | `hosts/firefox/pages/index.mjs` | The index page's script: asks the background how many events the journal holds. |
 | `hosts/firefox/pages/runner-check.mjs` | The runner check page's script: three built-in functions, no fetch granted, each result against what was expected. |
 | `hosts/firefox/pages/runner-page.js` | The sandboxed runner page's script: relays each run to one Worker on the runner, refusing where it finds an extension API or a real origin. |
 | `hosts/firefox/pages/sandbox-runner.mjs` | The extension side of the sandboxed runner: embeds the page, posts runs to it and keeps every fetch decision. |
+| `hosts/firefox/pages/sorting-game.mjs` | The sorting game's rules: packs, the default pack, one sort, the saved shape, and a count that grades nothing. |
+| `hosts/firefox/pages/sorting.mjs` | The sorting game page's script: draws the rules and saves the person's own readings to storage.local. |
 | `hosts/firefox/scripts/build-xpi.mjs` | Builds a reproducible .xpi with Node's own zlib and no packages. |
 | `hosts/firefox/scripts/check-manifest.mjs` | Checks the manifest and package: permissions, the sandbox and its policy, files named, no inline script, no network call, where the Worker runner may be named. |
+| `hosts/firefox/scripts/contract-header.mjs` | A copy of kernel/loader.py's contract header reader for the package build, held to the Python one by test-contracts.mjs. |
+| `hosts/firefox/scripts/package-contracts.mjs` | Builds the data modules for the Contracts and eggs pages: the slots file, every function with its hash and header, and the case once the lock vouches for it. |
+| `hosts/firefox/scripts/package-data.mjs` | Turns repository data the pages read into JavaScript modules for the package, each naming its source's SHA-256. |
 | `hosts/firefox/scripts/package-files.mjs` | Which files go into the extension package; shared by the build and the manifest check. |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | Builds the package twice and reads it back: reproducible, byte for byte, no tests inside, the Worker runner and its sandboxed page inside. |
+| `hosts/firefox/scripts/test-contracts.mjs` | Checks the header reader against Python, the function list against the loader, the binding fold, the vendor lock, the case reader and the pages' limits. |
 | `hosts/firefox/scripts/test-journal.mjs` | Tests the journal store and message handler against a storage stub that refuses overwrites. |
 | `hosts/firefox/scripts/test-sandbox-runner.broken-worker.cjs` | A Worker file that throws on load, for the sandboxed runner's failure test. |
 | `hosts/firefox/scripts/test-sandbox-runner.mjs` | Tests the Worker runner behind the sandboxed page, with the page and the extension side stood in: runs, egress, refusals, forged messages, failures. |
+| `hosts/firefox/scripts/test-sorting.mjs` | Tests the sorting game's rules and saved shape against the synthetic sentences, and its data module. |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | Tests the Worker runner under Node: output, egress, the must-fail fixture, and escapes. |
+| `hosts/firefox/scripts/vendor-lock.mjs` | Holds vendor/ to lock.json, and with --from regenerates a vendored file in a local clone at the pinned commit to compare. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
 | `probe/probe.py` | The referent stability probe. |
 | `scripts/new-function.py` | Starts a new function: run with its contract header, a LICENSE, and one empty case. |
@@ -226,10 +239,19 @@
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/cases/fixture.out.ndjson` | A fixture function's case: input, optional arguments, expected output; synthetic. |
 | `hosts/conformance/fixtures/must-fail/undeclared-fetch/run` | A synthetic JavaScript fixture function, with its contract header. |
 | `hosts/firefox/manifest.json` | The Firefox host's Manifest V3 manifest: storage and activeTab only, module background, a toolbar button, and the sandboxed runner page. |
+| `hosts/firefox/pages/contracts.css` | Layout for the Contracts page over the shared tokens. |
+| `hosts/firefox/pages/contracts.html` | The Contracts page: every slot, the function filling it with its hash and declared header, and Replace and Roll back buttons that only append a binding event to the journal. |
+| `hosts/firefox/pages/eggs.css` | Layout for the eggs case page over the shared tokens. |
+| `hosts/firefox/pages/eggs.html` | The preloaded eggs case: epistack's claims grouped by kind, each with the grade epistack's kernel earned for it, filterable by store. |
 | `hosts/firefox/pages/index.html` | The index page: the journal's size and the pages to come. |
 | `hosts/firefox/pages/runner-check.html` | The runner check page: runs three built-in functions in the sandboxed runner, for the manual test in Firefox. |
 | `hosts/firefox/pages/runner.html` | The sandboxed runner page: no extension API, no storage; loads only its script. |
+| `hosts/firefox/pages/sorting.css` | Layout for the sorting game; colors from the pages' shared tokens. |
+| `hosts/firefox/pages/sorting.html` | The sorting game: one sentence at a time, sorted into epistack's kinds or the overview's five types. |
 | `hosts/firefox/pages/style.css` | Tokens and styles for the host's pages: both themes, reduced motion, visible focus. |
+| `hosts/firefox/vendor/LICENSE` | Says that each vendored file keeps its own license, named in lock.json; the eggs case is CC-BY-4.0 from epistack. |
+| `hosts/firefox/vendor/epistack-eggs.ndjson` | The eggs worked case as epistack's build/export-ndjson.mjs prints it at the commit lock.json pins; not edited here. |
+| `hosts/firefox/vendor/lock.json` | Pins each vendored file: source repository, full commit, the command run there, format, SHA-256, size and license. |
 | `infra.json` | Which of the shared kit's checks this repository runs. |
 | `infra.lock.json` | Pins the vendored kit in .infra/ to a Repo-Infrastructure commit; written by its vendor tool. |
 | `probe/MANUAL.md` | The probe's operator manual. |
@@ -422,6 +444,13 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/background/worker-runner.js` | names | `hosts/LICENSE` |
 | `hosts/firefox/helper/helper.py` | names | `kernel/loader.py` |
 | `hosts/firefox/helper/test_helper.py` | names | `fixtures/synthetic/journal.ndjson` |
+| `hosts/firefox/pages/case-reader.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/pages/contracts-model.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/pages/contracts-model.mjs` | names | `vocabularies/slots/slots-v0.json` |
+| `hosts/firefox/pages/contracts.mjs` | imports | `hosts/firefox/pages/contracts-model.mjs` |
+| `hosts/firefox/pages/contracts.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/pages/eggs.mjs` | imports | `hosts/firefox/pages/case-reader.mjs` |
+| `hosts/firefox/pages/eggs.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/pages/index.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/pages/runner-check.mjs` | imports | `hosts/firefox/pages/sandbox-runner.mjs` |
 | `hosts/firefox/pages/runner-check.mjs` | names | `hosts/LICENSE` |
@@ -430,14 +459,44 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/pages/sandbox-runner.mjs` | imports | `hosts/firefox/background/worker-host.mjs` |
 | `hosts/firefox/pages/sandbox-runner.mjs` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `hosts/firefox/pages/sandbox-runner.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/pages/sorting-game.mjs` | names | `fixtures/synthetic/sorting-sentences.json` |
+| `hosts/firefox/pages/sorting-game.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/pages/sorting.mjs` | imports | `hosts/firefox/pages/sorting-game.mjs` |
+| `hosts/firefox/pages/sorting.mjs` | names | `fixtures/synthetic/sorting-sentences.json` |
+| `hosts/firefox/pages/sorting.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/build-xpi.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
 | `hosts/firefox/scripts/build-xpi.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/check-manifest.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
 | `hosts/firefox/scripts/check-manifest.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/check-manifest.mjs` | names | `infra.json` |
+| `hosts/firefox/scripts/contract-header.mjs` | names | `docs/design/firefox-host-proposals-v0.1.md` |
+| `hosts/firefox/scripts/contract-header.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/contract-header.mjs` | names | `kernel/loader.py` |
+| `hosts/firefox/scripts/package-contracts.mjs` | imports | `hosts/firefox/scripts/contract-header.mjs` |
+| `hosts/firefox/scripts/package-contracts.mjs` | imports | `hosts/firefox/scripts/vendor-lock.mjs` |
+| `hosts/firefox/scripts/package-contracts.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/package-contracts.mjs` | names | `kernel/loader.py` |
+| `hosts/firefox/scripts/package-contracts.mjs` | names | `LICENSE` |
+| `hosts/firefox/scripts/package-contracts.mjs` | names | `scripts/verify-slots.py` |
+| `hosts/firefox/scripts/package-contracts.mjs` | names | `vocabularies/slots/slots-v0.json` |
+| `hosts/firefox/scripts/package-data.mjs` | names | `fixtures/LICENSE` |
+| `hosts/firefox/scripts/package-data.mjs` | names | `fixtures/synthetic/sorting-sentences.json` |
+| `hosts/firefox/scripts/package-data.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/package-files.mjs` | imports | `hosts/firefox/scripts/package-contracts.mjs` |
+| `hosts/firefox/scripts/package-files.mjs` | imports | `hosts/firefox/scripts/package-data.mjs` |
 | `hosts/firefox/scripts/package-files.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | imports | `hosts/firefox/scripts/build-xpi.mjs` |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/pages/case-reader.mjs` |
+| `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/pages/contracts-model.mjs` |
+| `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/scripts/contract-header.mjs` |
+| `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/scripts/package-contracts.mjs` |
+| `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
+| `hosts/firefox/scripts/test-contracts.mjs` | imports | `hosts/firefox/scripts/vendor-lock.mjs` |
+| `hosts/firefox/scripts/test-contracts.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/test-contracts.mjs` | names | `kernel/loader.py` |
+| `hosts/firefox/scripts/test-contracts.mjs` | names | `LICENSE` |
 | `hosts/firefox/scripts/test-journal.mjs` | imports | `hosts/firefox/background/journal.mjs` |
 | `hosts/firefox/scripts/test-journal.mjs` | imports | `hosts/firefox/background/messages.mjs` |
 | `hosts/firefox/scripts/test-journal.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
@@ -445,8 +504,15 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/scripts/test-sandbox-runner.mjs` | imports | `hosts/firefox/pages/sandbox-runner.mjs` |
 | `hosts/firefox/scripts/test-sandbox-runner.mjs` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `hosts/firefox/scripts/test-sandbox-runner.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/test-sorting.mjs` | imports | `hosts/firefox/pages/sorting-game.mjs` |
+| `hosts/firefox/scripts/test-sorting.mjs` | imports | `hosts/firefox/scripts/package-data.mjs` |
+| `hosts/firefox/scripts/test-sorting.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
+| `hosts/firefox/scripts/test-sorting.mjs` | names | `fixtures/synthetic/sorting-sentences.json` |
+| `hosts/firefox/scripts/test-sorting.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | imports | `hosts/firefox/background/worker-host.mjs` |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | names | `hosts/firefox/background/worker-runner.js` |
+| `hosts/firefox/scripts/vendor-lock.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/vendor-lock.mjs` | names | `LICENSE` |
 | `kernel/loader.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `kernel/loader.py` | names | `LICENSE` |
 | `probe/probe.py` | names | `scripts/verify-privacy.py` |

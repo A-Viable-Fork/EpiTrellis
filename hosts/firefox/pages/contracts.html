@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contracts · EpiTrellis</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="contracts.css">
+  <script type="module" src="contracts.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Contracts</h1>
+    <p class="lede">Each slot is a place a function can go. A slot no function fills yet is shown empty. Replace and Roll back only write your choice into the journal; nothing runs a function from this page yet.</p>
+    <p id="journal" class="muted" role="status" aria-live="polite">Reading the journal…</p>
+    <div id="slots"></div>
+    <section aria-labelledby="unslotted-h">
+      <h2 id="unslotted-h">Functions in no slot</h2>
+      <ul id="unslotted" class="plain"></ul>
+    </section>
+    <p class="muted" id="built"></p>
+  </main>
+</body>
+</html>

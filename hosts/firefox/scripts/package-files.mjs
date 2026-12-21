@@ -5,13 +5,25 @@
 // never disagree. The package is manifest.json and the background/, content/, pages/ and vendor/ folders,
 // less tests. The Worker runner (worker-runner.js and worker-host.mjs) is packaged: it runs in the
 // sandboxed runner page (pages/runner.html), as ruled 2026-12-16 for EpiTrellis PR #23.
+//
+// data/ is generated, never committed: generate() writes the modules the pages import (the sorting
+// sentences, from scripts/package-data.mjs; the slots and function list and the eggs case, from
+// scripts/package-contracts.mjs), and the build and the manifest check call it before they list
+// the package, so neither can see a stale or missing data module.
 
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeData } from "./package-data.mjs";
+import { writeContracts } from "./package-contracts.mjs";
 
 export const HOST = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-export const FOLDERS = ["background", "content", "pages", "vendor"];
+export const FOLDERS = ["background", "content", "data", "pages", "vendor"];
+export function generate(host = HOST) {
+  writeData(host);
+  writeContracts(host);
+}
+
 const isTest = (rel) => /\.test\.m?js$/.test(rel);
 
 function walk(dir, out) {

@@ -7,12 +7,15 @@ Depended on by: [docs/corpus-index.md]
 
 # Firefox Constraints: Reference Notes
 
-v0.1 · 16 December 2026 · reference only; no design recommendation
+v0.1 · 16 December 2026, section 7 added the same day · reference only; no design recommendation
 
-These notes answer six questions a Firefox host for this repository runs into.
+These notes answer six questions a Firefox host for this repository runs into,
+and section 7 answers four more about Firefox for Android.
 Each answer carries a mark: **read** (the page was opened on the date given,
-with its URL), **inferred** (a reading of read text, with the step named), or
-**unknown**. Where the fetch tool served a stored copy, the copy's own date is
+with its URL, or the behaviour was tested on a device on the date given, with
+who tested it), **secondary** (a page that reports on the platform rather than
+the platform's own page or code, opened the same way), **inferred** (a reading
+of read text, with the step named), or **unknown**. Where the fetch tool served a stored copy, the copy's own date is
 given too. The questions came from the "Risks found" list in the Firefox host
 verification draft (A-Viable-Fork/EpiTrellis draft pull request 6), where both
 risks were recalled and unchecked.
@@ -176,6 +179,163 @@ Read 2026-12-16:
 
 The formal licence of the dataset is unknown: none of the four pages names one.
 The signed agreement Crossref links was not opened.
+
+## 7. Firefox for Android: installing, signing, APIs and a selection button
+
+**Corrected, 2026-12-21, by Claude Duet B (queue job ef20f),** after Duet A's
+check of this section (queue job ef20v, draft pull request 31): bug 1880777's
+details beyond its title and status are now marked unknown; the adb requirement
+is marked inferred from `--adb-bin`; the two-factor post is quoted as it reads;
+the selection-menu file's use of `mozcaretstatechanged` is restated; the Worker
+placement is marked as an inference; and the forum reply is no longer
+attributed to a person. The earlier wording is in this file's history.
+
+These four questions came from queue job ef20 in the coordination ledger, which
+asked for research behind the "Firefox for Android" section of the Firefox host
+verification and proposals (A-Viable-Fork/EpiTrellis draft pull request 17).
+That section records the install gap as recalled and unchecked. A note on the
+marks: in mdn/browser-compat-data, an Android entry written as "mirror" copies
+the desktop Firefox entry at build time, so it says nothing Android-specific;
+answers that rest on one are marked inferred.
+
+### 7.1 Installing a self-built extension with only an Android phone
+
+- **Temporary loading needs a computer.** Read 2026-12-16, Extension Workshop,
+  "Developing extensions for Firefox for Android", last update 2026-10-18
+  (https://extensionworkshop.com/documentation/develop/developing-extensions-for-firefox-for-android,
+  stored copy 2026-12-16): the steps run "On your development computer", with
+  adb installed, the device attached "using a USB cable", USB debugging enabled
+  and `web-ext run -t firefox-android`. It says "These instructions are for
+  temporarily loading an extension." Read 2026-12-16, web-ext command reference
+  (https://extensionworkshop.com/documentation/develop/web-ext-command-reference,
+  published 2026-12-02): the `firefox-android` target needs `--android-device`,
+  and the page gives adb only as `--adb-bin`, found on the path by default.
+  Inferred from that option: the target needs the adb executable. Inferred: a phone alone cannot load an extension
+  temporarily this way; whether adb running inside Termux against the same
+  phone's wireless debugging could stand in for the computer is unknown.
+- **Install from file, behind the debug menu.** Mozilla bug 1880777, "The
+  option 'Install add-on from file' is missing on Android < 10"
+  (https://bugzilla.mozilla.org/show_bug.cgi?id=1880777): its title and its
+  resolved fixed status are secondary, read in bug 1876869's related-bugs list;
+  the bug itself was not opened by the check (queue job ef20v), since no search
+  led to it. Unknown until it is read: that the fix shipped in Firefox 133, that
+  the option sits under Settings > Advanced once the debug menu is unlocked
+  (tap the logo five times on the About Firefox page), and that Android below 10
+  takes ZIP files only. Read 2026-12-16, bug 1876869
+  (https://bugzilla.mozilla.org/show_bug.cgi?id=1876869): reproduced on Nightly
+  124. Which channels show the option is not stated in either bug. Read
+  2026-12-16, a test on the owner's Android phone, reported in the project's
+  Phone thread: after the five taps on the About Firefox page, release Firefox
+  for Android shows the install-from-file option in Settings. That test did not
+  install a file, so whether release takes an unsigned one is not shown by it.
+  Secondary: ghacks, 2023-12-18, updated 2026-11-08
+  (https://www.ghacks.net/2023/12/18/firefox-nightly-for-android-lets-you-install-add-ons-from-files)
+  says it "works in the regular Firefox release, not only in Nightly", which
+  the phone test now confirms, and that the file "must be signed by Mozilla".
+- **Unsigned files.** Secondary: Mozilla Discourse thread "Is add-on loading
+  from file possible in Firefox for Android 139.0.4?", a reply on 2025-06-25,
+  stored copy 2026-10-26
+  (https://discourse.mozilla.org/t/is-add-on-loading-from-file-possible-in-firefox-for-android-139-0-4/144353):
+  "No, you can't install an unsigned add-on from a file in Firefox for Android",
+  while Nightly can install an unsigned zipped add-on from a file. The page does
+  not show the poster's role. Whether Beta accepts unsigned files is unknown.
+- **Custom add-on collections.** Read 2026-12-16, Mozilla support article
+  "Extended add-on support" (https://support.mozilla.org/en-US/kb/extended-add-support,
+  no update date, marked no longer maintained): Beta or Nightly only, enabled
+  from the debug menu with an addons.mozilla.org user ID and collection name,
+  and "you will only be able to add add-ons that are listed on
+  https://addons.mozilla.org/". Inferred: a collection cannot carry a
+  self-distributed (unlisted) extension.
+
+### 7.2 Getting a package signed for self-distribution
+
+- **The route.** Read 2026-12-16, Extension Workshop, "Signing and distributing
+  your add-on", last update 2024-08-21, stored copy 2026-12-16
+  (https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/):
+  self-distributed ("unlisted") extensions are still signed through
+  addons.mozilla.org; "all add-ons undergo automated validation before they are
+  signed"; signing can take up to 24 hours, longer if a manual review is
+  triggered; self-distributed add-ons are "subject to be manually reviewed at
+  any time after submission"; all submissions are subject to the Add-on
+  Policies and the Distribution Agreement. Ways to sign: web upload,
+  `web-ext sign` (version 8 and later handles first submissions and updates of
+  self-distributed extensions), or the addons.mozilla.org APIs.
+- **The command and its credentials.** Read 2026-12-16, web-ext command
+  reference (above): `web-ext sign --channel unlisted` downloads a signed copy;
+  `--api-key` and `--api-secret` are the addons.mozilla.org JWT issuer and
+  secret, also read from `WEB_EXT_API_KEY` and `WEB_EXT_API_SECRET`;
+  `--approval-timeout` defaults to 15 minutes; web-ext 10 "Now requires Node.js
+  22 or later". Read 2026-12-16, addons-server API authentication documentation,
+  stored copy 2026-12-16 (https://mozilla.github.io/addons-server/topics/api/auth.html):
+  the key and secret come from the API Credentials Management Page on
+  addons.mozilla.org; "Keep your API keys secret and never commit them to a
+  public code repository"; whoever holds the secret "can make API requests on
+  behalf of your user account". Read 2026-12-16, Mozilla Add-ons blog,
+  2021-03-11 (https://blog.mozilla.org/addons/2021/03/11/two-factor-authentication-required-for-extension-developers):
+  developers must turn on two-factor sign-in "for their Firefox Accounts", the
+  accounts they sign in to addons.mozilla.org with, while uploads through the external API are not asked for
+  the second factor.
+- **From Termux.** Read 2026-12-16, termux/termux-packages at commit 8ea4558
+  (2026-12-16), `packages/nodejs/build.sh` and `packages/nodejs-lts/build.sh`:
+  Termux packages Node.js 26.15.0 and 24.24.0, both above web-ext 10's floor.
+  Whether web-ext and its dependencies install and run under Termux is unknown;
+  nothing read tests it.
+- **From CI.** Inferred from the two pages above: `web-ext sign` needs only
+  Node.js, the network and the two values, which a CI job can take as secrets;
+  no page read names a CI service.
+
+### 7.3 Android support for the first milestone's APIs
+
+Read 2026-12-16, mdn/browser-compat-data at commit d7167e4 (2026-12-16), the
+`firefox_android` entries:
+
+| Feature | Firefox for Android | Mark |
+|---|---|---|
+| `content_scripts` in the manifest | mirror of desktop (48) | inferred |
+| background `scripts` | mirror of desktop (48) | inferred |
+| background `service_worker` | mirror of desktop (not supported) | inferred |
+| `storage.local` get and set | 48 | read |
+| `tabs.create` | 54 | read |
+| `runtime.getURL`, `runtime.sendMessage` | 48 | read |
+| `runtime.connectNative` | not supported, "Only available to privileged extensions in GeckoView 68 and later" | read |
+| `scripting.executeScript` | mirror of desktop (102) | inferred |
+| `menus`, `commands`, `sidebarAction` | not supported | read |
+| `Worker` constructor (web API) | mirror of desktop | inferred |
+| `Selection`, `selectionchange` event | mirror of desktop | inferred |
+
+Workers started from extension pages: browser-compat-data has no
+extension-specific entry, so their support on Android is unknown and is what
+the conformance run in Firefox would settle. Read 2026-12-16, Mozilla bug
+1334891, "Support Web Workers created from content scripts", reopened, stored
+copy 2026-12-09 (https://bugzilla.mozilla.org/show_bug.cgi?id=1334891): a Worker
+created from a content script "seems to use the same origin as the page".
+Inferred, not a recommendation (these notes make none): a Worker started from a
+content script would carry the page's origin, which points the Worker runtime to
+an extension page or the background. The bug names no Android-specific limit.
+
+### 7.4 A floating button on text selection
+
+- **The browser's own menu.** Read 2026-12-16, Firefox source,
+  `mobile/shared/actors/SelectionActionDelegateChild.sys.mjs` on searchfox
+  (https://searchfox.org/firefox-main/source/mobile/shared/actors/SelectionActionDelegateChild.sys.mjs):
+  the selection menu on Android follows caret-state events; the file names
+  `mozcaretstatechanged` only in a comment, and its code tests the `pagehide`
+  and `deactivate` event types and acts on the reason each event carries. It hides on scrolling, on a press on
+  the caret, when the selection becomes invisible, and on pagehide or
+  deactivation. The file shows no way for page content to suppress the menu.
+  Read 2026-12-16, GeckoView javadoc for `BasicSelectionActionDelegate`
+  (https://mozilla.github.io/geckoview/javadoc/mozilla-central/org/mozilla/geckoview/BasicSelectionActionDelegate.html):
+  the default delegate can use a floating toolbar; the page lists no default
+  actions.
+- **What a content script can do.** Inferred from 7.3: `selectionchange` and
+  `Selection.getRangeAt` mirror desktop, so a content script can see the
+  selection and place its own element near it. Unknown: whether tapping that
+  element collapses the selection before the script reads it, whether the
+  element and the browser's floating menu overlap, and whether either breaks
+  the page's own selection handling. Nothing read answers these; a test on a
+  phone would.
+- **No menu entry.** Read (7.3): `menus` is not supported on Android, so an
+  extension cannot add an item to the selection menu itself.
 
 ## What these notes do not settle
 

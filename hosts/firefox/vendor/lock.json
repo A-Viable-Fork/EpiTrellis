@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "file": "epistack-eggs.ndjson",
+      "repository": "A-Viable-Fork/epistack",
+      "commit": "8875a21395e48d077a180af5cc42a8a9651b6a80",
+      "command": [
+        "node",
+        "build/export-ndjson.mjs",
+        "eggs"
+      ],
+      "format": "epistack-case-ndjson/1",
+      "sha256": "eaa04a4265b15e69ed5fbc377d4f2b5081a5fa7ab9e5d420d784c006a7543af9",
+      "bytes": 40703,
+      "license": "CC-BY-4.0: generated from epistack corpora/eggs, case data under CC-BY-4.0 by epistack's LICENSING.md; quoted third-party text stays its authors'"
+    }
+  ]
+}

@@ -22,7 +22,7 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, posix } from "node:path";
-import { HOST, packageFiles } from "./package-files.mjs";
+import { generate, HOST, packageFiles } from "./package-files.mjs";
 
 let fails = 0;
 const ok = (c, m) => { console.log(`${c ? "  ok  " : " FAIL "} ${m}`); if (!c) fails++; };
@@ -89,6 +89,7 @@ if (manifest) {
   ok(!directives.has("connect-src"), "the sandbox policy grants no connect-src");
 }
 
+generate();
 const files = packageFiles();
 for (const rel of files.filter((f) => f.endsWith(".html"))) {
   const html = readFileSync(join(HOST, rel), "utf8");
@@ -99,6 +100,14 @@ for (const rel of files.filter((f) => f.endsWith(".html"))) {
     const target = posix.join(posix.dirname(rel), ref);
     ok(existsSync(join(HOST, target)), `${rel}: ${ref} exists`);
   }
+}
+
+// style.css declares the colour tokens, and the kit's tokens check (infra.json) holds its pairs to the
+// contrast floor in both themes. Every other stylesheet takes its colours from those tokens only, so a
+// literal colour there would escape that check.
+for (const rel of files.filter((f) => f.endsWith(".css") && f !== "pages/style.css")) {
+  const css = readFileSync(join(HOST, rel), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  ok(!/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\s*\(/.test(css), `${rel}: colours come from style.css's tokens only`);
 }
 
 for (const rel of files.filter((f) => /\.(m?js|html)$/.test(f))) {
