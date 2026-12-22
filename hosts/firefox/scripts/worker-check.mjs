@@ -79,6 +79,15 @@ export async function runChecks() {
   const sp = await run(stealPost, { egress: [D] });
   ok(sp.ok && sp.stdout === "held\n", `[4] a replaced Function.prototype.call does not receive the Worker's postMessage (${show(sp)})`);
 
+  // Duet B's check ef21v: entry points a deny list can miss. A web font loads by address with no fetch call.
+  const font = await run(fn(`if (typeof FontFace !== "function") return "absent\\n";
+    try { await new FontFace("ef21v", "url(${U})").load(); return "loaded\\n"; } catch (e) { return "tried\\n"; }`));
+  await new Promise((s) => setTimeout(s, 500));
+  const fontHits = (await hits()).undeclared;
+  ok(fontHits === 0, `[5] a web font cannot load an undeclared address (${show(font)}, undeclared hits ${fontHits})`);
+  const fonts = await run(fn(`var fs = self.fonts; return typeof fs + (fs && typeof fs.load === "function" ? " load" : "") + "\\n";`));
+  ok(fonts.ok && fonts.stdout === "undefined\n", `[5] the worker's font set is closed (${show(fonts)})`);
+
   const result = { done: true, fails, lines, userAgent: navigator.userAgent };
   window.workerCheck = result;
   return result;
