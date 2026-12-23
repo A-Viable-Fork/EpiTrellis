@@ -20,7 +20,7 @@
 // real capability: the runner captures what it needs (its message port, the Function constructor,
 // Response, Promise) in this closure, then strips the global object, and only then builds the function
 // with the Function constructor, whose body sees the global object and nothing else. Stripped: every
-// network primitive (fetch becomes the routed fetch below), every way to start another worker, the
+// network primitive (fetch becomes the routed fetch below), web fonts and notifications, every way to start another worker, the
 // module system and the process object under Node, every storage entry point and the storage manager,
 // and every symbol-keyed property of the global object (Node keeps its HTTP client's dispatcher under
 // one, and its request() reaches any address). Each is removed from the global object and its
@@ -54,6 +54,9 @@
     "requestFileSystem", "webkitRequestFileSystem", "webkitRequestFileSystemSync",
     "showOpenFilePicker", "showSaveFilePicker", "showDirectoryPicker",
   ];
+  // A web font loads by address with no fetch call, so the font set and the FontFace constructor are closed with the
+  // network entry points (Duet B's check ef21v); a notification is a way out of the worker that no egress declares.
+  var DENIED_OTHER = ["FontFace", "FontFaceSet", "FontFaceSetLoadEvent", "fonts", "Notification"];
   // Firefox 155's Worker navigator also hands out these (the Firefox check in CI, queue job ef21): the
   // service worker container, origin-wide locks, permission queries, serial ports and media queries.
   var DENIED_NAVIGATOR = [
@@ -117,6 +120,7 @@
     pin(g, n, n === "fetch" ? routedFetch : (n === "process" || n === "require" || n === "module") ? undefined : deny(n));
   }
   for (var st = 0; st < DENIED_STORAGE.length; st++) { pin(g, DENIED_STORAGE[st], undefined); }
+  for (var ot = 0; ot < DENIED_OTHER.length; ot++) { pin(g, DENIED_OTHER[ot], undefined); }
   var nav = g.navigator;
   if (nav && (typeof nav === "object" || typeof nav === "function")) {
     for (var sn = 0; sn < DENIED_NAVIGATOR.length; sn++) { try { pin(nav, DENIED_NAVIGATOR[sn], undefined); } catch (e) { void e; } }

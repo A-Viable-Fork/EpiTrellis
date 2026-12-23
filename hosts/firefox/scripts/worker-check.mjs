@@ -88,6 +88,13 @@ export async function runChecks() {
   const fonts = await run(fn(`var fs = self.fonts; return typeof fs + (fs && typeof fs.load === "function" ? " load" : "") + "\\n";`));
   ok(fonts.ok && fonts.stdout === "undefined\n", `[5] the worker's font set is closed (${show(fonts)})`);
 
+  // ef21f2: a deny list misses what it does not name, so every name still readable on the stripped global object
+  // must be one a person reviewed (worker-globals-reviewed.json); a name a newer Firefox adds fails until reviewed.
+  const reviewed = new Set((await (await window.fetch(new URL("./worker-globals-reviewed.json", import.meta.url))).json()).names);
+  const open = await run(fn(`var out = [], seen = {}; for (var o = self; o && o !== Object.prototype; o = Object.getPrototypeOf(o)) { var ns = Object.getOwnPropertyNames(o); for (var i = 0; i < ns.length; i++) { var d = Object.getOwnPropertyDescriptor(o, ns[i]); if (!seen[ns[i]] && d && (d.get || d.value !== undefined)) { seen[ns[i]] = 1; out.push(ns[i]); } } } return JSON.stringify(out);`));
+  const unreviewed = open.ok ? JSON.parse(open.stdout).filter((n) => !reviewed.has(n)) : ["(the listing did not run)"];
+  ok(unreviewed.length === 0, `[6] every name left readable on the worker's global object was reviewed (${unreviewed.length ? "not reviewed: " + unreviewed.join(", ") : (open.ok ? JSON.parse(open.stdout).length : 0) + " names, all reviewed"})`);
+
   const result = { done: true, fails, lines, userAgent: navigator.userAgent };
   window.workerCheck = result;
   return result;

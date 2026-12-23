@@ -128,7 +128,7 @@
 | `hosts/firefox/scripts/package-contracts.mjs` | Builds the data modules for the Contracts and eggs pages: the slots file, every function with its hash and header, and the case once the lock vouches for it. |
 | `hosts/firefox/scripts/package-data.mjs` | Turns repository data the pages read into JavaScript modules for the package, each naming its source's SHA-256. |
 | `hosts/firefox/scripts/package-files.mjs` | Which files go into the extension package; shared by the build and the manifest check. |
-| `hosts/firefox/scripts/serve-worker-check.mjs` | Serves the Worker check page, its five files and the counted destinations it fetches. |
+| `hosts/firefox/scripts/serve-worker-check.mjs` | Serves the Worker check page, its six files and the counted destinations it fetches. |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | Builds the package twice and reads it back: reproducible, byte for byte, no tests or Worker runner inside. |
 | `hosts/firefox/scripts/test-contracts.mjs` | Checks the header reader against Python, the function list against the loader, the binding fold, the vendor lock, the case reader and the pages' limits. |
 | `hosts/firefox/scripts/test-journal.mjs` | Tests the journal store and message handler against a storage stub that refuses overwrites. |
@@ -136,7 +136,7 @@
 | `hosts/firefox/scripts/test-worker-firefox.mjs` | Runs the Worker check page in desktop Firefox under Playwright; CI's firefox-worker job. |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | Tests the Worker runner under Node: output, egress, the must-fail fixture, and escapes. |
 | `hosts/firefox/scripts/vendor-lock.mjs` | Holds vendor/ to lock.json, and with --from regenerates a vendored file in a local clone at the pinned commit to compare. |
-| `hosts/firefox/scripts/worker-check.mjs` | The Worker runner's cases in a real browser Worker: output, egress, redirects, entry points, code generation. |
+| `hosts/firefox/scripts/worker-check.mjs` | The Worker runner's cases in a real browser Worker: output, egress, redirects, entry points, code generation, web fonts, unreviewed names. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
 | `probe/probe.py` | The referent stability probe. |
 | `scripts/new-function.py` | Starts a new function: run with its contract header, a LICENSE, and one empty case. |
@@ -247,6 +247,7 @@
 | `hosts/firefox/pages/sorting.html` | The sorting game: one sentence at a time, sorted into epistack's kinds or the overview's five types. |
 | `hosts/firefox/pages/style.css` | Tokens and styles for the host's pages: both themes, reduced motion, visible focus. |
 | `hosts/firefox/scripts/worker-check.html` | The page that runs worker-check.mjs and shows each result, for desktop CI and Firefox for Android. |
+| `hosts/firefox/scripts/worker-globals-reviewed.json` | The names left readable on the Worker's global object that a person reviewed; worker-check.mjs fails on any other. |
 | `hosts/firefox/vendor/LICENSE` | Says that each vendored file keeps its own license, named in lock.json; the eggs case is CC-BY-4.0 from epistack. |
 | `hosts/firefox/vendor/epistack-eggs.ndjson` | The eggs worked case as epistack's build/export-ndjson.mjs prints it at the commit lock.json pins; not edited here. |
 | `hosts/firefox/vendor/lock.json` | Pins each vendored file: source repository, full commit, the command run there, format, SHA-256, size and license. |

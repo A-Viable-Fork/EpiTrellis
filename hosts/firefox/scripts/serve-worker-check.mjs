@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // License: AGPL-3.0 (hosts/LICENSE)
 //
-// Serves the Worker check page (worker-check.html) and the five files it needs, plus the counted
+// Serves the Worker check page (worker-check.html) and the six files it needs, plus the counted
 // destinations its cases fetch: /declared, /undeclared, /redirect (to /undeclared) and /hits, which
 // reports how often each was requested. Serves nothing else, and nothing that is not in this repository.
 //
@@ -19,6 +19,7 @@ const FILES = {
   "/": [join(HERE, "worker-check.html"), "text/html; charset=utf-8"],
   "/worker-check.html": [join(HERE, "worker-check.html"), "text/html; charset=utf-8"],
   "/worker-check.mjs": [join(HERE, "worker-check.mjs"), "text/javascript"],
+  "/worker-globals-reviewed.json": [join(HERE, "worker-globals-reviewed.json"), "application/json"],
   "/background/worker-host.mjs": [join(ROOT, "hosts", "firefox", "background", "worker-host.mjs"), "text/javascript"],
   "/background/worker-runner.js": [join(ROOT, "hosts", "firefox", "background", "worker-runner.js"), "text/javascript"],
   "/fixtures/echo-js/run": [join(ROOT, "hosts", "conformance", "fixtures", "functions", "echo-js", "run"), "text/plain; charset=utf-8"],
