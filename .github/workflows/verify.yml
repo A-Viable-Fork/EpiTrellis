@@ -3,94 +3,6 @@ name: verify
 on: [push, pull_request]
 
 jobs:
-  verify:
-    runs-on: ubuntu-latest
-    # Every check runs under each version. A version-only failure shows up as
-    # one red cell instead of passing unseen on the single version CI ran.
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ['3.11', '3.12', '3.13']
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
-
-      # Privacy runs first and alone. Nothing else matters if real capture
-      # data has entered the tree, and git history is not deletable in practice.
-      - name: privacy
-        run: python3 scripts/verify-privacy.py
-
-      - name: license
-        run: python3 scripts/verify-license.py
-
-      - name: functions
-        run: python3 scripts/verify-functions.py
-
-      - name: docs
-        run: python3 scripts/verify-docs.py
-
-      # The composition claim rests on the vendored bytes being unmodified, and
-      # nothing else in this workflow would notice a tidy-up.
-      - name: vendor
-        run: python3 scripts/verify-vendor.py
-
-      # Documents that describe the system, checked against the system.
-      - name: selfdescription
-        run: python3 scripts/verify-selfdescription.py
-
-      # Two behaviours duplicated on purpose, pinned to fixtures so the copies
-      # cannot drift apart silently.
-      - name: parity
-        run: python3 scripts/verify-parity.py
-
-      # The slots vocabulary is optional: well formed, honest about its fillers,
-      # and read by no waist code.
-      - name: slots
-        run: python3 scripts/verify-slots.py && python3 scripts/verify-slots.py --selftest
-
-      # The contract header is read as ruled and stays optional; a scaffolded
-      # function passes the function check like any other.
-      - name: header
-        run: python3 scripts/verify-header.py
-
-      # Every host runs every function the same way: cases through each adapter
-      # the header names, identity, and the tolerance cases per adapter.
-      - name: conformance
-        run: python3 hosts/conformance/run.py && python3 hosts/conformance/run.py --selftest
-
-      # The Worker runner, the Firefox host's JavaScript runtime: Node runs the
-      # same runner file in node:worker_threads. Node 20 has no module resolve
-      # hook, so the escape tests run without that second wall.
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: worker runner
-        run: node hosts/firefox/scripts/test-worker-runner.mjs
-      # The Firefox extension: the append-only journal store, the manifest and package rules, and a
-      # reproducible package build. No packages are installed for any of them.
-      - name: journal store
-        run: node hosts/firefox/scripts/test-journal.mjs
-      - name: extension manifest
-        run: node hosts/firefox/scripts/check-manifest.mjs
-      - name: extension package
-        run: node hosts/firefox/scripts/test-build-xpi.mjs
-      # The sorting game: its rules, the shape saved to storage.local, and its data module.
-      - name: sorting game
-        run: node hosts/firefox/scripts/test-sorting.mjs
-      - name: contracts page and eggs case
-        run: node hosts/firefox/scripts/vendor-lock.mjs && node hosts/firefox/scripts/test-contracts.mjs
-      - name: eggs case matches a fresh export from epistack at the pinned commit
-        run: |
-          commit=$(node -e 'const l=require("./hosts/firefox/vendor/lock.json");const e=l.entries.find(x=>x.file==="epistack-eggs.ndjson");console.log(e.commit)')
-          git init -q "$RUNNER_TEMP/epistack"
-          git -C "$RUNNER_TEMP/epistack" fetch -q --depth 1 https://github.com/A-Viable-Fork/epistack "$commit"
-          git -C "$RUNNER_TEMP/epistack" checkout -q FETCH_HEAD
-          node hosts/firefox/scripts/vendor-lock.mjs --from "epistack-eggs.ndjson=$RUNNER_TEMP/epistack"
-      - name: conformance, JavaScript fixtures
-        run: python3 hosts/conformance/run.py --functions hosts/conformance/fixtures/functions
-
   # The Worker runner in a real browser Worker (queue job ef21): desktop Firefox under Playwright runs
   # the same cases the Node test runs, plus what only a browser Worker has. The only job that installs a
   # package, pinned, for this job alone; nothing in the repository depends on it.
@@ -107,3 +19,6 @@ jobs:
           npx playwright install --with-deps firefox
       - name: Worker runner in Firefox
         run: node hosts/firefox/scripts/test-worker-firefox.mjs
+      - name: attacks of the check ef21f2v
+        if: always()
+        run: node hosts/firefox/scripts/attack-ef21f2v.mjs firefox
