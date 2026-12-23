@@ -1,6 +1,6 @@
 {
  "note": "Names readable on the Worker's global object after the runner strips it, in desktop Firefox under Playwright (queue job ef21f2). Each was reviewed as reaching no address by itself: a name here is either inert (language built-ins, data types, codecs, canvas and WebGL drawing, streams), a closed entry point the runner pins to a refusing stand-in, or an interface whose only way in (caches, indexedDB, navigator.storage, navigator.serviceWorker, locks) is closed. A name Firefox adds that is not here fails the Worker check until someone reviews it.",
- "reviewedOn": "Firefox 148.0.2",
+ "reviewedOn": "Firefox 148.0.2 (local) and 155.0 (CI)",
  "names": [
   "AbortController",
   "AbortSignal",
@@ -76,6 +76,7 @@
   "IDBKeyRange",
   "IDBObjectStore",
   "IDBOpenDBRequest",
+  "IDBRecord",
   "IDBRequest",
   "IDBTransaction",
   "IDBVersionChangeEvent",
@@ -128,6 +129,8 @@
   "RTCDataChannel",
   "RTCEncodedAudioFrame",
   "RTCEncodedVideoFrame",
+  "RTCError",
+  "RTCErrorEvent",
   "RTCRtpScriptTransformer",
   "RTCTransformEvent",
   "RangeError",
@@ -140,9 +143,13 @@
   "ReferenceError",
   "Reflect",
   "RegExp",
+  "ReportBody",
+  "ReportingObserver",
   "Request",
   "Response",
   "Scheduler",
+  "Serial",
+  "SerialPort",
   "ServiceWorker",
   "ServiceWorkerContainer",
   "ServiceWorkerRegistration",
@@ -208,8 +215,10 @@
   "WebTransport",
   "WebTransportBidirectionalStream",
   "WebTransportDatagramDuplexStream",
+  "WebTransportDatagramsWritable",
   "WebTransportError",
   "WebTransportReceiveStream",
+  "WebTransportSendGroup",
   "WebTransportSendStream",
   "Worker",
   "WorkerGlobalScope",
@@ -274,5 +283,6 @@
   "structuredClone",
   "trustedTypes",
   "unescape"
- ]
+ ],
+ "added155": "Nine names Firefox 155 adds, each reviewed: IDBRecord (indexedDB is closed), RTCError and RTCErrorEvent (error types), ReportBody and ReportingObserver (local reports, no address), Serial and SerialPort (navigator.serial is closed and neither constructs), WebTransportDatagramsWritable and WebTransportSendGroup (WebTransport is closed)."
 }
