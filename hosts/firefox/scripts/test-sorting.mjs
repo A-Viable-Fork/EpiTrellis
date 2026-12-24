@@ -122,20 +122,24 @@ const AT = "2026-12-16T23:59:00.000Z";
 }
 
 // Focus after a sort, read by driving the page (queue job ef29f, replacing a check of the page's source text).
-// A small stand-in DOM, written here, holds only what sorting.mjs touches; focusing a disabled element leaves focus
-// on the body, as a browser does.
+// A small stand-in DOM, written here, holds only what sorting.mjs touches. Focus follows the HTML standard: focus() on
+// an element that is not a focusable area, such as a disabled button, changes nothing (the focusing steps return when
+// no focusable area or fallback is found; a focusable area must not be actually disabled; read 2026-12-21,
+// html.spec.whatwg.org, interaction.html, stored copy). Removing the focused element sends focus to the body (the
+// focus fixup rule; recalled, not read here). (ef29g, replacing a model in which a disabled focus() moved focus to the
+// body.)
 async function drivePage() {
-  const doc = { activeElement: null, listeners: {} };
   const body = { id: "body" };
+  const doc = { activeElement: body, listeners: {} };
   class El {
     constructor(tag, id) { Object.assign(this, { tagName: tag, id, children: [], attrs: {}, listeners: {}, disabled: false, textContent: "" }); }
     setAttribute(k, v) { this.attrs[k] = String(v); }
     getAttribute(k) { return this.attrs[k] ?? null; }
     addEventListener(t, f) { (this.listeners[t] ||= []).push(f); }
     async click() { if (this.disabled) return; for (const f of this.listeners.click || []) await f({ target: this }); }
-    focus() { doc.activeElement = this.disabled ? body : this; }
+    focus() { if (!this.disabled) doc.activeElement = this; }
     append(...xs) { for (const x of xs) if (typeof x === "object") this.children.push(x); }
-    replaceChildren() { this.children = []; }
+    replaceChildren() { if (this.children.includes(doc.activeElement)) doc.activeElement = body; this.children = []; }
     querySelector(sel) {
       const m = sel.match(/^\[([\w-]+)="([^"]*)"\]$/);
       return this.children.find((c) => m && c.getAttribute && c.getAttribute(m[1]) === m[2]) || null;
@@ -158,11 +162,11 @@ async function drivePage() {
   await import(`data:text/javascript;base64,${Buffer.from(src + `\n// ${Math.random()}`).toString("base64")}`);
   const settle = () => new Promise((r) => setTimeout(r, 0));
   await settle();
-  return { doc, byId, settle, count: sentences(fixture).length };
+  return { doc, byId, body, settle, count: sentences(fixture).length };
 }
 
 {
-  const { doc, byId, settle, count } = await drivePage();
+  const { doc, byId, body, settle, count } = await drivePage();
   ok(count > 1, "the fixture has more than one sentence, so Next is enabled on the first");
   await byId.labels.children[0].click(); await settle();
   ok(doc.activeElement === byId.next, "after a sort on a sentence with a next one, focus moves to the Next button");
@@ -171,6 +175,16 @@ async function drivePage() {
   await byId.labels.children[1].click(); await settle();
   const pressed = byId.labels.querySelector('[aria-pressed="true"]');
   ok(pressed && doc.activeElement === pressed, "after a sort on the last sentence, focus moves to the kind just chosen, not to the disabled Next button");
+  // Focus starts on the pressed kind (ef29g): a second sort on the last sentence rebuilds the kind buttons, removing
+  // the focused one, so without the page's own focus call it would fall to the body.
+  pressed.focus();
+  ok(doc.activeElement === pressed, "the stand-in lets a kind button take focus");
+  byId.next.focus();
+  ok(doc.activeElement === pressed, "focus() on the disabled Next button leaves focus where it was");
+  await byId.labels.children[0].click(); await settle();
+  const again = byId.labels.querySelector('[aria-pressed="true"]');
+  ok(again && again !== pressed && doc.activeElement === again, "a second sort on the last sentence, from focus on the pressed kind, moves focus to the new pressed kind");
+  ok(doc.activeElement !== body, "focus does not fall to the body after the kind buttons are rebuilt");
 }
 
 // The package carries the data module the page imports

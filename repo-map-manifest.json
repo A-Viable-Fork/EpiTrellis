@@ -158,7 +158,13 @@
     "hosts/firefox/pages/runner-check.html": "The runner check page: runs three built-in functions in the sandboxed runner, for the manual test in Firefox.",
     "hosts/firefox/pages/runner-check.mjs": "The runner check page's script: three built-in functions, no fetch granted, each result against what was expected.",
     "hosts/firefox/scripts/test-sandbox-runner.mjs": "Tests the Worker runner behind the sandboxed page, with the page and the extension side stood in: runs, egress, refusals, forged messages, failures.",
-    "hosts/firefox/scripts/test-sandbox-runner.broken-worker.cjs": "A Worker file that throws on load, for the sandboxed runner's failure test."
+    "hosts/firefox/scripts/test-sandbox-runner.broken-worker.cjs": "A Worker file that throws on load, for the sandboxed runner's failure test.",
+    "docs/design/firefox-worker-check-android-v0.1.md": "Procedure: the Worker runner's check page in Firefox for Android, by hand.",
+    "hosts/firefox/scripts/worker-check.mjs": "The Worker runner's cases in a real browser Worker: output, egress, redirects, entry points, code generation, web fonts, unreviewed names.",
+    "hosts/firefox/scripts/worker-globals-reviewed.json": "The names left readable on the Worker's global object that a person reviewed; worker-check.mjs fails on any other.",
+    "hosts/firefox/scripts/worker-check.html": "The page that runs worker-check.mjs and shows each result, for desktop CI and Firefox for Android.",
+    "hosts/firefox/scripts/serve-worker-check.mjs": "Serves the Worker check page, its six files and the counted destinations it fetches.",
+    "hosts/firefox/scripts/test-worker-firefox.mjs": "Runs the Worker check page in desktop Firefox under Playwright; CI's firefox-worker job."
   },
   "families": {
     "functions/*/LICENSE": "The function's license.",

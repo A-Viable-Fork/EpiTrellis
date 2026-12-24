@@ -20,7 +20,7 @@
 // real capability: the runner captures what it needs (its message port, the Function constructor,
 // Response, Promise) in this closure, then strips the global object, and only then builds the function
 // with the Function constructor, whose body sees the global object and nothing else. Stripped: every
-// network primitive (fetch becomes the routed fetch below), every way to start another worker, the
+// network primitive (fetch becomes the routed fetch below), web fonts and notifications, every way to start another worker, the
 // module system and the process object under Node, every storage entry point and the storage manager,
 // and every symbol-keyed property of the global object (Node keeps its HTTP client's dispatcher under
 // one, and its request() reaches any address). Each is removed from the global object and its
@@ -54,12 +54,23 @@
     "requestFileSystem", "webkitRequestFileSystem", "webkitRequestFileSystemSync",
     "showOpenFilePicker", "showSaveFilePicker", "showDirectoryPicker",
   ];
-  var DENIED_NAVIGATOR = ["storage", "storageBuckets"];
+  // A web font loads by address with no fetch call, so the font set and the FontFace constructor are closed with the
+  // network entry points (Duet B's check ef21v); a notification is a way out of the worker that no egress declares.
+  var DENIED_OTHER = ["FontFace", "FontFaceSet", "FontFaceSetLoadEvent", "fonts", "Notification"];
+  // Firefox 155's Worker navigator also hands out these (the Firefox check in CI, queue job ef21): the
+  // service worker container, origin-wide locks, permission queries, serial ports and media queries.
+  var DENIED_NAVIGATOR = [
+    "storage", "storageBuckets", "serviceWorker", "locks", "permissions", "serial", "usb", "hid",
+    "bluetooth", "gpu", "mediaCapabilities", "wakeLock",
+  ];
   var makeFunction = g.Function;
   var ResponseCtor = g.Response;
   var PromiseCtor = g.Promise;
-  var post = port ? function (m) { port.postMessage(m); } : (function (pm) { return function (m) { pm.call(g, m); }; })(g.postMessage);
-  var listen = port ? function (h) { port.on("message", h); } : (function (add) { return function (h) { add.call(g, "message", function (e) { h(e.data); }); }; })(g.addEventListener);
+  // The runner's own calls never go through Function.prototype.apply or .call once a function exists:
+  // it may replace them and receive the original timer or postMessage (ef21f; Knowledge-Game ef19v).
+  var rApply = Reflect.apply;
+  var post = port ? function (m) { port.postMessage(m); } : (function (pm) { return function (m) { rApply(pm, g, [m]); }; })(g.postMessage);
+  var listen = port ? function (h) { port.on("message", h); } : (function (add) { return function (h) { rApply(add, g, ["message", function (e) { h(e.data); }]); }; })(g.addEventListener);
   var egress = null;
   var pending = {};
   var nextId = 1;
@@ -85,7 +96,8 @@
   function routedFetch(url, init) {
     var u = String(url);
     if (!egress || egress.length === 0) { throw new Error("worker-runner: fetch is not available (no egress declared)"); }
-    if (egress.indexOf(u) === -1) { throw new Error("worker-runner: destination not declared: " + u); }
+    var listed = false; for (var ei = 0; ei < egress.length; ei++) { if (egress[ei] === u) { listed = true; break; } }
+    if (!listed) { throw new Error("worker-runner: destination not declared: " + u); }
     var i = init || {};
     var req = { kind: "fetch", id: nextId++, url: u, init: { method: i.method, headers: plainHeaders(i.headers), body: typeof i.body === "string" ? i.body : undefined } };
     return new PromiseCtor(function (resolve, reject) {
@@ -108,6 +120,7 @@
     pin(g, n, n === "fetch" ? routedFetch : (n === "process" || n === "require" || n === "module") ? undefined : deny(n));
   }
   for (var st = 0; st < DENIED_STORAGE.length; st++) { pin(g, DENIED_STORAGE[st], undefined); }
+  for (var ot = 0; ot < DENIED_OTHER.length; ot++) { pin(g, DENIED_OTHER[ot], undefined); }
   var nav = g.navigator;
   if (nav && (typeof nav === "object" || typeof nav === "function")) {
     for (var sn = 0; sn < DENIED_NAVIGATOR.length; sn++) { try { pin(nav, DENIED_NAVIGATOR[sn], undefined); } catch (e) { void e; } }
@@ -127,7 +140,7 @@
     ["setTimeout", "setInterval"].forEach(function (name) {
       var orig = g[name];
       if (typeof orig !== "function") return;
-      pin(g, name, function (fn) { if (typeof fn !== "function") { throw new Error("worker-runner: " + name + " with a string is not available"); } return orig.apply(g, arguments); });
+      pin(g, name, function (fn) { if (typeof fn !== "function") { throw new Error("worker-runner: " + name + " with a string is not available"); } return rApply(orig, g, arguments); });
     });
   }
   function fail(err) { post({ kind: "done", ok: false, error: String((err && err.message) || err) }); }
