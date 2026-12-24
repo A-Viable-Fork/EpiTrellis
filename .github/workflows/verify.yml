@@ -68,6 +68,9 @@ jobs:
           node-version: 20
       - name: worker runner
         run: node hosts/firefox/scripts/test-worker-runner.mjs
+      # The same runner behind the sandboxed runner page, with the page and the extension side stood in.
+      - name: worker runner in the sandboxed page
+        run: node hosts/firefox/scripts/test-sandbox-runner.mjs
       # The Firefox extension: the append-only journal store, the manifest and package rules, and a
       # reproducible package build. No packages are installed for any of them.
       - name: journal store

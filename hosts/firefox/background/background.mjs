@@ -3,8 +3,8 @@
 //
 // The Firefox host's background script. It opens the index page as a tab from the toolbar button (on
 // Android the button is a menu item, and pages open as tabs there too), and answers the extension's own
-// pages for the journal. It runs no function: the Worker runner beside this file is not wired in, since
-// how it runs in Firefox waits on the owner's ruling.
+// pages for the journal. It runs no function itself: functions run in the Worker runner, which an
+// extension page starts inside the sandboxed runner page (pages/sandbox-runner.mjs and pages/runner.html).
 //
 // Listeners are added at the top level, as an event page needs, so Firefox can wake this script for them.
 

@@ -3,8 +3,8 @@
 //
 // Which files go into the extension package, shared by build-xpi.mjs and check-manifest.mjs so the two
 // never disagree. The package is manifest.json and the background/, content/, pages/ and vendor/ folders,
-// less tests and less the Worker runner: worker-runner.js and worker-host.mjs stay in the repository for
-// the conformance suite and stay out of the package until the owner rules how the runner runs in Firefox.
+// less tests. The Worker runner (worker-runner.js and worker-host.mjs) is packaged: it runs in the
+// sandboxed runner page (pages/runner.html), as ruled 2026-12-16 for EpiTrellis PR #23.
 //
 // data/ is generated, never committed: generate() writes the modules the pages import (the sorting
 // sentences, from scripts/package-data.mjs; the slots and function list and the eggs case, from
@@ -19,7 +19,6 @@ import { writeContracts } from "./package-contracts.mjs";
 
 export const HOST = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const FOLDERS = ["background", "content", "data", "pages", "vendor"];
-export const LEFT_OUT = new Set(["background/worker-runner.js", "background/worker-host.mjs"]);
 export function generate(host = HOST) {
   writeData(host);
   writeContracts(host);
@@ -44,7 +43,7 @@ export function packageFiles(host = HOST) {
     walk(dir, found);
     for (const path of found) {
       const rel = relative(host, path).split(sep).join("/");
-      if (isTest(rel) || LEFT_OUT.has(rel)) continue;
+      if (isTest(rel)) continue;
       files.push(rel);
     }
   }
