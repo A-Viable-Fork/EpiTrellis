@@ -128,12 +128,15 @@
 | `hosts/firefox/scripts/package-contracts.mjs` | Builds the data modules for the Contracts and eggs pages: the slots file, every function with its hash and header, and the case once the lock vouches for it. |
 | `hosts/firefox/scripts/package-data.mjs` | Turns repository data the pages read into JavaScript modules for the package, each naming its source's SHA-256. |
 | `hosts/firefox/scripts/package-files.mjs` | Which files go into the extension package; shared by the build and the manifest check. |
+| `hosts/firefox/scripts/serve-worker-check.mjs` | Serves the Worker check page, its six files and the counted destinations it fetches. |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | Builds the package twice and reads it back: reproducible, byte for byte, no tests or Worker runner inside. |
 | `hosts/firefox/scripts/test-contracts.mjs` | Checks the header reader against Python, the function list against the loader, the binding fold, the vendor lock, the case reader and the pages' limits. |
 | `hosts/firefox/scripts/test-journal.mjs` | Tests the journal store and message handler against a storage stub that refuses overwrites. |
 | `hosts/firefox/scripts/test-sorting.mjs` | Tests the sorting game's rules and saved shape against the synthetic sentences, and its data module. |
+| `hosts/firefox/scripts/test-worker-firefox.mjs` | Runs the Worker check page in desktop Firefox under Playwright; CI's firefox-worker job. |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | Tests the Worker runner under Node: output, egress, the must-fail fixture, and escapes. |
 | `hosts/firefox/scripts/vendor-lock.mjs` | Holds vendor/ to lock.json, and with --from regenerates a vendored file in a local clone at the pinned commit to compare. |
+| `hosts/firefox/scripts/worker-check.mjs` | The Worker runner's cases in a real browser Worker: output, egress, redirects, entry points, code generation, web fonts, unreviewed names. |
 | `kernel/loader.py` | Discovers functions by presence, identifies them by hash, runs them as subprocesses. |
 | `probe/probe.py` | The referent stability probe. |
 | `scripts/new-function.py` | Starts a new function: run with its contract header, a LICENSE, and one empty case. |
@@ -177,6 +180,7 @@
 | `docs/departure-from-epistack.md` | Where and why this repository departs from EpiStack. |
 | `docs/design/firefox-constraints-notes-v0.1.md` | Reference: Firefox constraints for a browser host. |
 | `docs/design/firefox-host-proposals-v0.1.md` | Design: the Firefox host, verification and proposals for ruling. |
+| `docs/design/firefox-worker-check-android-v0.1.md` | Procedure: the Worker runner's check page in Firefox for Android, by hand. |
 | `docs/design/geckoview-build-notes-v0.1.md` | Reference: embedding GeckoView in the Android app without Gradle. |
 | `docs/design/optional-vocabularies-v0.1.md` | Design: optional vocabularies. |
 | `docs/design/pocket-revised-v0.2.md` | Design: the pocket, revised. |
@@ -242,6 +246,8 @@
 | `hosts/firefox/pages/sorting.css` | Layout for the sorting game; colors from the pages' shared tokens. |
 | `hosts/firefox/pages/sorting.html` | The sorting game: one sentence at a time, sorted into epistack's kinds or the overview's five types. |
 | `hosts/firefox/pages/style.css` | Tokens and styles for the host's pages: both themes, reduced motion, visible focus. |
+| `hosts/firefox/scripts/worker-check.html` | The page that runs worker-check.mjs and shows each result, for desktop CI and Firefox for Android. |
+| `hosts/firefox/scripts/worker-globals-reviewed.json` | The names left readable on the Worker's global object that a person reviewed; worker-check.mjs fails on any other. |
 | `hosts/firefox/vendor/LICENSE` | Says that each vendored file keeps its own license, named in lock.json; the eggs case is CC-BY-4.0 from epistack. |
 | `hosts/firefox/vendor/epistack-eggs.ndjson` | The eggs worked case as epistack's build/export-ndjson.mjs prints it at the commit lock.json pins; not edited here. |
 | `hosts/firefox/vendor/lock.json` | Pins each vendored file: source repository, full commit, the command run there, format, SHA-256, size and license. |
@@ -292,6 +298,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/corpus-index.md` | names | `docs/departure-from-epistack.md` |
 | `docs/corpus-index.md` | names | `docs/design/firefox-constraints-notes-v0.1.md` |
 | `docs/corpus-index.md` | names | `docs/design/firefox-host-proposals-v0.1.md` |
+| `docs/corpus-index.md` | names | `docs/design/firefox-worker-check-android-v0.1.md` |
 | `docs/corpus-index.md` | names | `docs/design/geckoview-build-notes-v0.1.md` |
 | `docs/corpus-index.md` | names | `docs/design/optional-vocabularies-v0.1.md` |
 | `docs/corpus-index.md` | names | `docs/design/pocket-revised-v0.2.md` |
@@ -336,6 +343,10 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `probe/probe.py` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `spec/function.md` |
 | `docs/design/firefox-host-proposals-v0.1.md` | names | `vocabularies/slots/slots-v0.json` |
+| `docs/design/firefox-worker-check-android-v0.1.md` | names | `.github/workflows/verify.yml` |
+| `docs/design/firefox-worker-check-android-v0.1.md` | names | `docs/corpus-index.md` |
+| `docs/design/firefox-worker-check-android-v0.1.md` | names | `hosts/firefox/scripts/serve-worker-check.mjs` |
+| `docs/design/firefox-worker-check-android-v0.1.md` | names | `hosts/firefox/scripts/test-worker-firefox.mjs` |
 | `docs/design/geckoview-build-notes-v0.1.md` | names | `docs/corpus-index.md` |
 | `docs/design/geckoview-build-notes-v0.1.md` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `docs/design/optional-vocabularies-v0.1.md` | names | `CLAUDE.md` |
@@ -471,6 +482,7 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/scripts/package-files.mjs` | imports | `hosts/firefox/scripts/package-contracts.mjs` |
 | `hosts/firefox/scripts/package-files.mjs` | imports | `hosts/firefox/scripts/package-data.mjs` |
 | `hosts/firefox/scripts/package-files.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/serve-worker-check.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | imports | `hosts/firefox/scripts/build-xpi.mjs` |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
 | `hosts/firefox/scripts/test-build-xpi.mjs` | names | `hosts/LICENSE` |
@@ -492,10 +504,14 @@ Extracted from code and Markdown files outside any family: `imports` (a relative
 | `hosts/firefox/scripts/test-sorting.mjs` | imports | `hosts/firefox/scripts/package-files.mjs` |
 | `hosts/firefox/scripts/test-sorting.mjs` | names | `fixtures/synthetic/sorting-sentences.json` |
 | `hosts/firefox/scripts/test-sorting.mjs` | names | `hosts/LICENSE` |
+| `hosts/firefox/scripts/test-worker-firefox.mjs` | imports | `hosts/firefox/scripts/serve-worker-check.mjs` |
+| `hosts/firefox/scripts/test-worker-firefox.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | imports | `hosts/firefox/background/worker-host.mjs` |
 | `hosts/firefox/scripts/test-worker-runner.mjs` | names | `hosts/firefox/background/worker-runner.js` |
 | `hosts/firefox/scripts/vendor-lock.mjs` | names | `hosts/LICENSE` |
 | `hosts/firefox/scripts/vendor-lock.mjs` | names | `LICENSE` |
+| `hosts/firefox/scripts/worker-check.mjs` | names | `docs/design/firefox-worker-check-android-v0.1.md` |
+| `hosts/firefox/scripts/worker-check.mjs` | names | `hosts/LICENSE` |
 | `kernel/loader.py` | names | `docs/design/firefox-host-proposals-v0.1.md` |
 | `kernel/loader.py` | names | `LICENSE` |
 | `probe/probe.py` | names | `scripts/verify-privacy.py` |

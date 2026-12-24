@@ -151,7 +151,13 @@
     "hosts/firefox/scripts/vendor-lock.mjs": "Holds vendor/ to lock.json, and with --from regenerates a vendored file in a local clone at the pinned commit to compare.",
     "hosts/firefox/scripts/package-contracts.mjs": "Builds the data modules for the Contracts and eggs pages: the slots file, every function with its hash and header, and the case once the lock vouches for it.",
     "hosts/firefox/scripts/test-contracts.mjs": "Checks the header reader against Python, the function list against the loader, the binding fold, the vendor lock, the case reader and the pages' limits.",
-    "hosts/firefox/vendor/epistack-eggs.ndjson": "The eggs worked case as epistack's build/export-ndjson.mjs prints it at the commit lock.json pins; not edited here."
+    "hosts/firefox/vendor/epistack-eggs.ndjson": "The eggs worked case as epistack's build/export-ndjson.mjs prints it at the commit lock.json pins; not edited here.",
+    "docs/design/firefox-worker-check-android-v0.1.md": "Procedure: the Worker runner's check page in Firefox for Android, by hand.",
+    "hosts/firefox/scripts/worker-check.mjs": "The Worker runner's cases in a real browser Worker: output, egress, redirects, entry points, code generation, web fonts, unreviewed names.",
+    "hosts/firefox/scripts/worker-globals-reviewed.json": "The names left readable on the Worker's global object that a person reviewed; worker-check.mjs fails on any other.",
+    "hosts/firefox/scripts/worker-check.html": "The page that runs worker-check.mjs and shows each result, for desktop CI and Firefox for Android.",
+    "hosts/firefox/scripts/serve-worker-check.mjs": "Serves the Worker check page, its six files and the counted destinations it fetches.",
+    "hosts/firefox/scripts/test-worker-firefox.mjs": "Runs the Worker check page in desktop Firefox under Playwright; CI's firefox-worker job."
   },
   "families": {
     "functions/*/LICENSE": "The function's license.",
